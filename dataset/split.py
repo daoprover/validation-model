@@ -2,10 +2,13 @@ import argparse
 import shutil
 from pathlib import Path
 
-try:
-    from dataset.group_split import grouped_train_validation_split
-except ModuleNotFoundError:
-    from group_split import grouped_train_validation_split
+import sys
+
+# Allow ``python dataset/split.py`` from the repository root.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from dataset.group_split import grouped_train_validation_split
+from utils.labels import binary_label
 
 
 def split_dataset(source, destination, seed=42, move=False):
@@ -22,8 +25,7 @@ def split_dataset(source, destination, seed=42, move=False):
     transaction_sets = []
     for path in files:
         graph = nx.read_gexf(path)
-        raw_label = graph.graph.get("name")
-        labels.append("anomaly" if raw_label != "white" else "white")
+        labels.append(binary_label(graph.graph.get("name"), path))
         transaction_sets.append({
             str(node)
             for node, attrs in graph.nodes(data=True)

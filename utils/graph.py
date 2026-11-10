@@ -118,7 +118,12 @@ class GraphHelper:
                     timestamp=timestamp,
                 )
 
+        # Only address nodes aggregate over several transactions. Transaction
+        # nodes already hold their average output value and must not be
+        # overwritten with input + output (which double-counts the flow).
         for _, attrs in graph.nodes(data=True):
+            if attrs.get("node_type") != 0:
+                continue
             count = attrs["num_transactions"]
             attrs["avg_transaction_value"] = (
                 (attrs["total_sent"] + attrs["total_received"]) / count if count else 0.0
@@ -187,7 +192,17 @@ class GraphHelper:
         plt.title("Bitcoin Address/Transaction Graph")
         plt.show()
 
-    def get_transactions(self, address):
+    def get_transactions(self, address, max_transactions=None, page_sleep=0.0):
+        """Fetch the full history of ``address``.
+
+        Returns ``[]`` on API errors and for addresses whose history exceeds
+        ``max_transactions``. Such addresses (mining pools, exchanges) would
+        otherwise need hundreds of unthrottled page requests and produce
+        graphs orders of magnitude larger than the rest of the dataset; a
+        truncated history would silently corrupt the aggregate features.
+        """
+        import time
+
         import requests
 
         url = f"https://blockchain.info/rawaddr/{address}"
@@ -195,6 +210,8 @@ class GraphHelper:
         offset = 0
         expected_count = None
         while expected_count is None or offset < expected_count:
+            if offset and page_sleep:
+                time.sleep(page_sleep)
             try:
                 response = requests.get(
                     url,
@@ -209,11 +226,28 @@ class GraphHelper:
             payload = response.json()
             page = payload.get("txs", [])
             expected_count = int(payload.get("n_tx", len(page)))
+            if max_transactions is not None and expected_count > max_transactions:
+                self.logger.warning(
+                    "Skipping %s: %s transactions exceeds max_transactions=%s",
+                    address,
+                    expected_count,
+                    max_transactions,
+                )
+                return []
             transactions.extend(page)
             if not page:
                 break
             offset += len(page)
         return transactions
+
+    @staticmethod
+    def is_coinbase(tx):
+        """A coinbase input spends the null outpoint (index 0xFFFFFFFF, no address)."""
+        inputs = tx.get("inputs", [])
+        if len(inputs) != 1:
+            return False
+        previous_output = inputs[0].get("prev_out") or {}
+        return previous_output.get("n") == 0xFFFFFFFF and not previous_output.get("addr")
 
     def get_white_addresses(self, block_id):
         import requests
@@ -229,6 +263,10 @@ class GraphHelper:
         addresses = []
         seen = set()
         for tx in response.json().get("tx", []):
+            # The coinbase transaction pays the mining pool. Sampling it would
+            # fill the "white" class with pool payout addresses.
+            if self.is_coinbase(tx):
+                continue
             candidates = [
                 tx_input.get("prev_out", {}).get("addr")
                 for tx_input in tx.get("inputs", [])

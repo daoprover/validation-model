@@ -57,6 +57,20 @@ class TransactionGraphTests(unittest.TestCase):
         self.assertEqual(graph.nodes["address:alice"]["total_sent"], 140)
         self.assertEqual(graph.nodes["address:alice"]["num_transactions"], 2)
 
+    def test_transaction_node_keeps_average_output_value(self):
+        graph = self.helper.build_transaction_graph([self.transaction()])
+        # Two outputs totalling 95 -> 47.5, not input + output (195).
+        self.assertEqual(graph.nodes["transaction:tx-1"]["avg_transaction_value"], 47.5)
+        self.assertEqual(graph.nodes["address:alice"]["avg_transaction_value"], 70)
+
+    def test_coinbase_transactions_are_not_sampled_as_white(self):
+        coinbase = {
+            "inputs": [{"prev_out": {"n": 0xFFFFFFFF, "value": 0, "tx_index": 0}}],
+            "out": [{"addr": "mining-pool", "value": 1250000000}],
+        }
+        self.assertTrue(self.helper.is_coinbase(coinbase))
+        self.assertFalse(self.helper.is_coinbase(self.transaction()))
+
     def test_gexf_round_trip_preserves_label_and_numeric_features(self):
         graph = self.helper.build_transaction_graph([self.transaction()])
         with tempfile.TemporaryDirectory() as directory:

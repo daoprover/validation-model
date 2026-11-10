@@ -74,6 +74,11 @@ class DatasetParams:
         self.end_block = json_dictionary.get("end_block", 0)
         self.step = json_dictionary.get("step", 0)
         self.txs_per_block = json_dictionary.get("txs_per_block", 0)
+        # Addresses with a longer history (pools, exchanges) are skipped.
+        self.max_transactions_per_address = json_dictionary.get(
+            "max_transactions_per_address", 1000
+        )
+        self.seed = json_dictionary.get("seed", 42)
         self.raw_dataset_csv = json_dictionary.get("raw_dataset_csv", "./../../assets/train/BitcoinHeistData.csv").replace(" ", "")
 
     @staticmethod

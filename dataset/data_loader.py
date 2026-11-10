@@ -8,6 +8,7 @@ import logging
 
 from utils.graph import GraphHelper
 from utils.features import model_edge_feature_vector, model_node_feature_vector
+from utils.labels import binary_label
 
 
 class GraphDatasetLoader(Dataset):
@@ -42,7 +43,7 @@ class GraphDatasetLoader(Dataset):
                 if str(node).startswith("transaction:") or str(attrs.get("node_type")) == "1"
             }
             self._metadata_cache[idx] = {
-                "label": "anomaly" if label != "white" else "white",
+                "label": binary_label(label, filepath),
                 "transaction_ids": transaction_ids,
                 "path": filepath,
             }
@@ -71,14 +72,11 @@ class GraphDatasetLoader(Dataset):
         else:
             graph_pyg.edge_attr = torch.zeros((0, 4), dtype=torch.float)
 
-        if not label:
-            raise ValueError(f"Label is missing for graph: {filepath}")
-
-        binary_label = "anomaly" if label != "white" else "white"
+        class_label = binary_label(label, filepath)
         try:
-            encoded_label = self.label_encoder.transform([binary_label])
+            encoded_label = self.label_encoder.transform([class_label])
         except ValueError as exc:
-            raise ValueError(f"Failed to encode label '{binary_label}' for {filepath}") from exc
+            raise ValueError(f"Failed to encode label '{class_label}' for {filepath}") from exc
 
         graph_pyg.y = torch.tensor([encoded_label[0]], dtype=torch.long)
         return graph_pyg

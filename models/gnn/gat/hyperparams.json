@@ -12,7 +12,9 @@
     "end_block": 500000,
     "start_block": 400000,
     "step": 2,
-    "txs_per_block": 2
+    "txs_per_block": 2,
+    "max_transactions_per_address": 1000,
+    "seed": 42
   },
   "training": {
     "learning_rate": 3e-4,

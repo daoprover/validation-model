@@ -9,7 +9,7 @@ import absl.logging
 
 from typing_extensions import Annotated
 
-from index.index import Indexer
+from index.index import Indexer, read_labeled_addresses
 from models.gnn.gat.hyperparams import GatHyperParams
 from models.gnn.gat.test_gat import TestGAT
 from models.gnn.gat.train_gat import GatTrainer
@@ -91,11 +91,26 @@ def index_white_addresses(
         raise typer.Exit(code=1) from e
 
     try:
-        indexer = Indexer(logger)
+        indexer = Indexer(
+            logger, max_transactions=hyperparams.dataset.max_transactions_per_address
+        )
+        excluded_addresses = set()
+        if os.path.isfile(hyperparams.dataset.raw_dataset_csv):
+            excluded_addresses = set(read_labeled_addresses(
+                hyperparams.dataset.raw_dataset_csv, include_white=False, logger=logger
+            ))
+            logger.info("Excluding %s labeled anomaly addresses", len(excluded_addresses))
+        else:
+            logger.warning(
+                "Labeled CSV %s not found; known anomaly addresses cannot be excluded",
+                hyperparams.dataset.raw_dataset_csv,
+            )
         indexer.index_white(
             hyperparams.dataset.raw_dataset,
             list(range(hyperparams.dataset.start_block, hyperparams.dataset.end_block, hyperparams.dataset.step)),
-            hyperparams.dataset.txs_per_block
+            hyperparams.dataset.txs_per_block,
+            excluded_addresses=excluded_addresses,
+            seed=hyperparams.dataset.seed,
         )
 
     except Exception as e:
@@ -113,6 +128,12 @@ def index_marked_addresses(
                 help="Whether to print the logs. 0 to set WARNING level only, 1 for INFO, 2 for showing triplet_network summary and debug"
             ),
         ] = 1,
+        include_white: Annotated[
+            bool,
+            typer.Option(
+                help="Also index rows labeled 'white' in the CSV (about 2.6M addresses for BitcoinHeist)"
+            ),
+        ] = False,
 ) -> None:
     """
     Insert new transactions in dataset
@@ -129,8 +150,14 @@ def index_marked_addresses(
         raise typer.Exit(code=1) from e
 
     try:
-        indexer = Indexer(logger)
-        indexer.index_black_addresses(hyperparams.dataset.raw_dataset, hyperparams.dataset.raw_dataset_csv)
+        indexer = Indexer(
+            logger, max_transactions=hyperparams.dataset.max_transactions_per_address
+        )
+        indexer.index_black_addresses(
+            hyperparams.dataset.raw_dataset,
+            hyperparams.dataset.raw_dataset_csv,
+            include_white=include_white,
+        )
 
     except Exception as e:
         logger.exception("Error while indexing new transactions. Aborting...")

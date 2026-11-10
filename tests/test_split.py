@@ -52,6 +52,20 @@ class DatasetSplitTests(unittest.TestCase):
             }
             self.assertEqual(output_names, second_names)
 
+    def test_missing_label_is_rejected_instead_of_becoming_anomaly(self):
+        import networkx as nx
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source"
+            source.mkdir()
+            graph = nx.DiGraph()
+            graph.add_node("transaction:tx", node_type=1)
+            nx.write_gexf(graph, source / "unlabeled.gexf")
+
+            with self.assertRaisesRegex(ValueError, "label is missing"):
+                split_dataset(source, root / "output")
+
 
 if __name__ == "__main__":
     unittest.main()
