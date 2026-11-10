@@ -24,7 +24,9 @@ import logging
 import os
 import pickle
 import random
+import tempfile
 import time
+import zlib
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -112,41 +114,101 @@ def _init_scan_worker(base_url, target_scripts):
     _worker_state["targets"] = target_scripts
 
 
-def _scan_range(heights):
-    """Return ``[(height, tx_dict, [target scripts])]`` for one block range."""
+def _scan_range(task):
+    """Return ``[(tx_dict, [target scripts])]`` for one block range.
+
+    Each worker counts hits per address. Once its own count exceeds
+    ``max_transactions`` the global count certainly does too, so the worker
+    stops building transactions for that address (pools and exchanges would
+    otherwise dominate the work).
+    """
+    heights, max_transactions = task
     base_url = _worker_state["base_url"]
     targets = _worker_state["targets"]
+    local_counts = _worker_state.setdefault("counts", {})
     matches = []
     for height in heights:
         _, block_time, transactions, spent = _fetch_block(base_url, height)
         for position, tx in enumerate(transactions):
             hits = {bytes(script) for _, script in tx.outputs if script in targets}
             hits.update(bytes(script) for _, script in spent[position] if script in targets)
-            if hits:
+            if not hits:
+                continue
+            live = []
+            for script in hits:
+                local_counts[script] = local_counts.get(script, 0) + 1
+                if max_transactions is None or local_counts[script] <= max_transactions:
+                    live.append(script)
+                else:
+                    # Report the hit without the transaction so the main
+                    # process still marks the address as over the limit.
+                    matches.append((None, [script]))
+            if live:
                 tx_dict = to_blockchain_info_tx(tx, spent[position], block_time, position == 0)
-                matches.append((height, tx_dict, sorted(hits)))
+                matches.append((tx_dict, sorted(live)))
     return matches
 
 
 class ScanState:
-    """Per-address transaction lists, with overflow tracking and checkpoints."""
+    """Scan progress: per-address counts in memory, transactions spilled to disk.
 
-    def __init__(self, params):
+    Matched transactions are appended to ``shard_count`` files keyed by
+    address, so memory stays bounded however long the histories are. A
+    checkpoint stores only the counts and the byte length of every shard;
+    resuming truncates the shards to those lengths, so chunks scanned after
+    the checkpoint are not duplicated.
+    """
+
+    def __init__(self, params, shard_dir, shard_count=64):
         self.params = params
         self.next_chunk = 0
-        self.transactions = {}
-        self.overflow = set()
+        self.counts = {}
+        self.shard_dir = str(shard_dir)
+        self.shard_count = shard_count
+        self.shard_sizes = [0] * shard_count
+        self._handles = None
+
+    def __getstate__(self):
+        state = dict(self.__dict__)
+        state["_handles"] = None
+        return state
+
+    def shard_path(self, index):
+        return os.path.join(self.shard_dir, f"shard_{index:03d}.pkl")
+
+    def shard_of(self, script):
+        return zlib.crc32(script) % self.shard_count
+
+    def open(self):
+        os.makedirs(self.shard_dir, exist_ok=True)
+        self._handles = []
+        for index in range(self.shard_count):
+            path = self.shard_path(index)
+            handle = open(path, "r+b" if os.path.exists(path) else "w+b")
+            handle.truncate(self.shard_sizes[index])
+            handle.seek(self.shard_sizes[index])
+            self._handles.append(handle)
+
+    def close(self):
+        for handle in self._handles or []:
+            handle.close()
+        self._handles = None
+
+    def over_limit(self, script, max_transactions):
+        return max_transactions is not None and self.counts.get(script, 0) > max_transactions
 
     def add(self, script, tx_dict, max_transactions):
-        if script in self.overflow:
+        self.counts[script] = self.counts.get(script, 0) + 1
+        if tx_dict is None or self.over_limit(script, max_transactions):
             return
-        bucket = self.transactions.setdefault(script, [])
-        bucket.append(tx_dict)
-        if max_transactions is not None and len(bucket) > max_transactions:
-            self.overflow.add(script)
-            del self.transactions[script]
+        pickle.dump((script, tx_dict), self._handles[self.shard_of(script)],
+                    protocol=pickle.HIGHEST_PROTOCOL)
 
     def save(self, path):
+        for index, handle in enumerate(self._handles or []):
+            handle.flush()
+            os.fsync(handle.fileno())
+            self.shard_sizes[index] = handle.tell()
         temporary = f"{path}.tmp"
         with open(temporary, "wb") as handle:
             pickle.dump(self, handle, protocol=pickle.HIGHEST_PROTOCOL)
@@ -163,46 +225,75 @@ class ScanState:
             )
         return state
 
+    def read_shard(self, index):
+        """Yield ``(script, tx_dict)`` records of one shard."""
+        with open(self.shard_path(index), "rb") as handle:
+            end = self.shard_sizes[index]
+            while handle.tell() < end:
+                yield pickle.load(handle)
+
 
 def scan_chain(base_url, target_scripts, start_block, end_block, max_transactions,
-               workers, chunk_size, checkpoint_path, params, logger, checkpoint_seconds=600):
+               workers, chunk_size, checkpoint_path, params, logger, checkpoint_seconds=600,
+               shard_dir=None):
     heights = range(start_block, end_block + 1)
     chunks = [heights[index:index + chunk_size] for index in range(0, len(heights), chunk_size)]
+    if shard_dir is None:
+        shard_dir = tempfile.mkdtemp(prefix="scan_shards_")
     state = None
     if checkpoint_path and os.path.exists(checkpoint_path):
         state = ScanState.load(checkpoint_path, params)
         logger.info("Resuming scan from checkpoint at chunk %s/%s", state.next_chunk, len(chunks))
-    state = state or ScanState(params)
+    state = state or ScanState(params, shard_dir)
+    state.open()
 
     started = time.monotonic()
     last_checkpoint = started
     first_chunk = state.next_chunk
-    with ProcessPoolExecutor(
-        max_workers=workers, initializer=_init_scan_worker, initargs=(base_url, target_scripts)
-    ) as pool:
-        for chunk_index, matches in enumerate(
-            pool.map(_scan_range, chunks[first_chunk:]), start=first_chunk
-        ):
-            for _, tx_dict, scripts in matches:
-                for script in scripts:
-                    state.add(script, tx_dict, max_transactions)
-            state.next_chunk = chunk_index + 1
-            now = time.monotonic()
-            if checkpoint_path and now - last_checkpoint >= checkpoint_seconds:
-                state.save(checkpoint_path)
-                last_checkpoint = now
-            if state.next_chunk % 200 == 0 or state.next_chunk == len(chunks):
-                done = state.next_chunk - first_chunk
-                rate = done * chunk_size / max(now - started, 1e-9)
-                remaining = (len(chunks) - state.next_chunk) * chunk_size / max(rate, 1e-9)
-                logger.info(
-                    "scan: height %s/%s (%.0f blocks/s, ~%.0f min left) | addresses with txs %s, over limit %s",
-                    chunks[chunk_index][-1], end_block, rate, remaining / 60,
-                    len(state.transactions), len(state.overflow),
-                )
-    if checkpoint_path:
-        state.save(checkpoint_path)
+    try:
+        with ProcessPoolExecutor(
+            max_workers=workers, initializer=_init_scan_worker, initargs=(base_url, target_scripts)
+        ) as pool:
+            tasks = ((chunk, max_transactions) for chunk in chunks[first_chunk:])
+            for chunk_index, matches in enumerate(pool.map(_scan_range, tasks), start=first_chunk):
+                for tx_dict, scripts in matches:
+                    for script in scripts:
+                        state.add(script, tx_dict, max_transactions)
+                state.next_chunk = chunk_index + 1
+                now = time.monotonic()
+                if checkpoint_path and now - last_checkpoint >= checkpoint_seconds:
+                    state.save(checkpoint_path)
+                    last_checkpoint = now
+                if state.next_chunk % 200 == 0 or state.next_chunk == len(chunks):
+                    done = state.next_chunk - first_chunk
+                    rate = done * chunk_size / max(now - started, 1e-9)
+                    remaining = (len(chunks) - state.next_chunk) * chunk_size / max(rate, 1e-9)
+                    over = sum(1 for count in state.counts.values()
+                               if max_transactions is not None and count > max_transactions)
+                    logger.info(
+                        "scan: height %s/%s (%.0f blocks/s, ~%.0f min left) | addresses with txs %s, over limit %s",
+                        chunks[chunk_index][-1], end_block, rate, remaining / 60,
+                        len(state.counts) - over, over,
+                    )
+        if checkpoint_path:
+            state.save(checkpoint_path)
+        else:
+            for index, handle in enumerate(state._handles):
+                handle.flush()
+                state.shard_sizes[index] = handle.tell()
+    finally:
+        state.close()
     return state
+
+
+def collect_transactions(state, max_transactions):
+    """Yield ``{script: [tx_dict, ...]}`` per shard, skipping addresses over the limit."""
+    for index in range(state.shard_count):
+        grouped = {}
+        for script, tx_dict in state.read_shard(index):
+            if not state.over_limit(script, max_transactions):
+                grouped.setdefault(script, []).append(tx_dict)
+        yield grouped
 
 
 # --- phase 3: write graphs --------------------------------------------------
@@ -220,23 +311,26 @@ def _write_graph(task):
     return "written"
 
 
-def write_graphs(output_dir, labeled_scripts, state, workers, logger):
-    """Write one graph per address; never overwrite an existing file."""
+def write_graphs(output_dir, labeled_scripts, state, max_transactions, workers, logger):
+    """Write one graph per address, shard by shard; never overwrite an existing file."""
     os.makedirs(output_dir, exist_ok=True)
-    tasks = []
     counts = {"written": 0, "existing": 0, "no_transactions": 0, "over_limit": 0}
-    for script, (address, label) in labeled_scripts.items():
-        if script in state.overflow:
+    for script in labeled_scripts:
+        if state.over_limit(script, max_transactions):
             counts["over_limit"] += 1
-        elif script not in state.transactions:
+        elif not state.counts.get(script):
             counts["no_transactions"] += 1
-        else:
-            tasks.append((output_dir, address, label, state.transactions[script]))
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for done, outcome in enumerate(pool.map(_write_graph, tasks, chunksize=16), 1):
-            counts[outcome] += 1
-            if done % 5000 == 0 or done == len(tasks):
-                logger.info("write: %s/%s graphs", done, len(tasks))
+        for shard_index, grouped in enumerate(collect_transactions(state, max_transactions), 1):
+            tasks = [
+                (output_dir, *labeled_scripts[script], transactions)
+                for script, transactions in grouped.items()
+                if script in labeled_scripts
+            ]
+            for outcome in pool.map(_write_graph, tasks, chunksize=16):
+                counts[outcome] += 1
+            logger.info("write: shard %s/%s, %s graphs written so far",
+                        shard_index, state.shard_count, counts["written"])
     return counts
 
 
@@ -315,8 +409,11 @@ def build_dataset(hyperparams, logger, workers=None, end_block=None, start_block
     state = scan_chain(
         base_url, target_scripts, start_block, end_block, dataset.max_transactions_per_address,
         workers, scan.chunk_size, str(checkpoint_dir / "scan_checkpoint.pkl"), params, logger,
+        shard_dir=checkpoint_dir / "shards",
     )
-    counts = write_graphs(output_dir, labeled_scripts, state, workers, logger)
+    counts = write_graphs(
+        output_dir, labeled_scripts, state, dataset.max_transactions_per_address, workers, logger
+    )
     manifest = {
         "params": params,
         "anomaly_addresses": len(anomaly_scripts),

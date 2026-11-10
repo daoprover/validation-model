@@ -1,6 +1,8 @@
+import tempfile
 import unittest
+from pathlib import Path
 
-from index.block_scan import ScanState
+from index.block_scan import ScanState, collect_transactions
 from utils.bitcoin_codec import parse_spent_outputs, script_to_address
 
 
@@ -40,14 +42,40 @@ class SpentOutputParsingTests(unittest.TestCase):
 
 class ScanStateTests(unittest.TestCase):
     def test_addresses_over_the_limit_are_dropped_for_good(self):
-        state = ScanState(params={})
-        for index in range(4):
-            state.add(b"a", {"hash": f"tx-{index}"}, max_transactions=3)
-        state.add(b"a", {"hash": "late"}, max_transactions=3)
-        state.add(b"b", {"hash": "tx-b"}, max_transactions=3)
-        self.assertIn(b"a", state.overflow)
-        self.assertNotIn(b"a", state.transactions)
-        self.assertEqual(state.transactions[b"b"], [{"hash": "tx-b"}])
+        with tempfile.TemporaryDirectory() as directory:
+            state = ScanState(params={}, shard_dir=directory, shard_count=4)
+            state.open()
+            for index in range(4):
+                state.add(b"a", {"hash": f"tx-{index}"}, max_transactions=3)
+            state.add(b"a", {"hash": "late"}, max_transactions=3)
+            state.add(b"b", {"hash": "tx-b"}, max_transactions=3)
+            state.add(b"c", None, max_transactions=3)  # worker-side overflow report
+            state.save(str(Path(directory) / "checkpoint.pkl"))
+            state.close()
+            grouped = {}
+            for shard in collect_transactions(state, max_transactions=3):
+                grouped.update(shard)
+
+        self.assertTrue(state.over_limit(b"a", 3))
+        self.assertEqual(grouped, {b"b": [{"hash": "tx-b"}]})
+
+    def test_resume_truncates_records_written_after_the_checkpoint(self):
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint = str(Path(directory) / "checkpoint.pkl")
+            state = ScanState(params={"p": 1}, shard_dir=directory, shard_count=2)
+            state.open()
+            state.add(b"a", {"hash": "kept"}, max_transactions=None)
+            state.save(checkpoint)
+            state.add(b"a", {"hash": "lost-in-crash"}, max_transactions=None)
+            state._handles[state.shard_of(b"a")].flush()
+            state.close()
+
+            resumed = ScanState.load(checkpoint, {"p": 1})
+            resumed.open()
+            resumed.close()
+            records = list(resumed.read_shard(resumed.shard_of(b"a")))
+
+        self.assertEqual(records, [(b"a", {"hash": "kept"})])
 
 
 if __name__ == "__main__":
