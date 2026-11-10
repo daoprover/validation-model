@@ -22,6 +22,43 @@ sys.path.insert(1, os.path.join(sys.path[0], "../.."))
 app = typer.Typer(help="CLI for indexing Bitcoin graphs and training GNN classifiers")
 
 
+SOURCE_HELP = "Where to fetch transactions: 'local' (bitcoind + electrs) or 'blockchain_info'. Defaults to dataset.source"
+WORKERS_HELP = "Parallel workers for the local source. Defaults to dataset.node.workers"
+
+
+def _build_indexer(hyperparams, logger, source=None, workers=None) -> Indexer:
+    """Create an Indexer for the configured data source."""
+    source = source or hyperparams.dataset.source
+    max_transactions = hyperparams.dataset.max_transactions_per_address
+    if source == "blockchain_info":
+        return Indexer(logger, max_transactions=max_transactions)
+    if source != "local":
+        raise ValueError(f"Unknown data source {source!r}; use 'local' or 'blockchain_info'")
+
+    from index.local_source import LocalNodeSource
+
+    node = hyperparams.dataset.node
+    local_source = LocalNodeSource(
+        bitcoind_url=node.bitcoind_url,
+        electrs_address=node.electrs_address,
+        bitcoin_conf=node.bitcoin_conf,
+        datadir=node.datadir,
+        rpc_batch_size=node.rpc_batch_size,
+        timeout=node.timeout,
+        logger=logger,
+    )
+    logger.info("Local node: %s", local_source.check())
+    # No public rate limit applies, so do not sleep between addresses.
+    return Indexer(
+        logger,
+        sleep_time=0,
+        page_sleep=0,
+        max_transactions=max_transactions,
+        source=local_source,
+        workers=workers or node.workers,
+    )
+
+
 class VerboseMode(IntEnum):
     """
     Enum for logging verbosity
@@ -75,6 +112,8 @@ def index_white_addresses(
                 help="Whether to print the logs. 0 to set WARNING level only, 1 for INFO, 2 for showing triplet_network summary and debug"
             ),
         ] = 1,
+        source: Annotated[str | None, typer.Option(help=SOURCE_HELP)] = None,
+        workers: Annotated[int | None, typer.Option(help=WORKERS_HELP)] = None,
 ) -> None:
     """
     Insert new transactions in dataset
@@ -91,9 +130,7 @@ def index_white_addresses(
         raise typer.Exit(code=1) from e
 
     try:
-        indexer = Indexer(
-            logger, max_transactions=hyperparams.dataset.max_transactions_per_address
-        )
+        indexer = _build_indexer(hyperparams, logger, source, workers)
         excluded_addresses = set()
         if os.path.isfile(hyperparams.dataset.raw_dataset_csv):
             excluded_addresses = set(read_labeled_addresses(
@@ -134,6 +171,8 @@ def index_marked_addresses(
                 help="Also index rows labeled 'white' in the CSV (about 2.6M addresses for BitcoinHeist)"
             ),
         ] = False,
+        source: Annotated[str | None, typer.Option(help=SOURCE_HELP)] = None,
+        workers: Annotated[int | None, typer.Option(help=WORKERS_HELP)] = None,
 ) -> None:
     """
     Insert new transactions in dataset
@@ -150,9 +189,7 @@ def index_marked_addresses(
         raise typer.Exit(code=1) from e
 
     try:
-        indexer = Indexer(
-            logger, max_transactions=hyperparams.dataset.max_transactions_per_address
-        )
+        indexer = _build_indexer(hyperparams, logger, source, workers)
         indexer.index_black_addresses(
             hyperparams.dataset.raw_dataset,
             hyperparams.dataset.raw_dataset_csv,

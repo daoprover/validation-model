@@ -1,6 +1,8 @@
-import time as t
 import csv
 import random
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import sys
 import os
@@ -72,17 +74,38 @@ def _chain(*iterables):
 
 
 class Indexer:
+    """Fetch address histories and store them as labeled GEXF graphs.
+
+    ``source`` provides ``get_transactions`` and ``get_white_addresses``. It
+    defaults to the public blockchain.info API (``GraphHelper``), which needs
+    ``sleep_time`` between requests and one worker. A local node source
+    (``index.local_source.LocalNodeSource``) runs with ``sleep_time=0`` and
+    several ``workers`` in parallel.
+    """
+
+    # Abort instead of silently "finishing" when the backend is down.
+    MAX_CONSECUTIVE_FAILURES = 200
+
     def __init__(
         self,
         logger: logging.Logger,
         sleep_time=4,
         max_transactions=1000,
         page_sleep=None,
+        source=None,
+        workers=1,
     ):
         self.sleep_time = sleep_time
         self.logger = logger
         self.max_transactions = max_transactions
         self.page_sleep = sleep_time if page_sleep is None else page_sleep
+        self.source = source
+        self.workers = max(1, int(workers))
+        self._lock = threading.Lock()
+        self._claimed = set()
+        self._consecutive_failures = 0
+        self._stats = {"fetched": 0, "saved": 0, "skipped": 0, "failed": 0}
+        self._started = None
 
     def index_white(
         self,
@@ -99,26 +122,23 @@ class Indexer:
         dataset as a negative example.
         """
         graph_helper = GraphHelper(self.logger)
+        source = self.source or graph_helper
         os.makedirs(save_path, exist_ok=True)
         excluded_addresses = set(excluded_addresses or ())
-        i = 0
 
-        for block in block_numbers:
+        def index_block(block):
             candidates = [
                 address
-                for address in graph_helper.get_white_addresses(block)
+                for address in source.get_white_addresses(block)
                 if address not in excluded_addresses
             ]
             # Seeded per block: reproducible, and independent of whether
             # earlier blocks were skipped or the run was resumed.
             rng = random.Random(f"{seed}:{block}")
-            addresses = rng.sample(candidates, min(tx_per_block, len(candidates)))
-            for address in addresses:
-                self.__process_address_info(save_path, address, graph_helper, WHITE_LABEL)
+            for address in rng.sample(candidates, min(tx_per_block, len(candidates))):
+                self._index_address(save_path, address, graph_helper, source, WHITE_LABEL)
 
-                self.logger.info("i: %s", i)
-                i += 1
-                t.sleep(self.sleep_time)
+        self._run(block_numbers, index_block, unit="blocks")
 
     def index_black_addresses(self, save_path: Path, csv_path: Path, include_white=False):
         """Index labeled addresses from the CSV.
@@ -131,29 +151,65 @@ class Indexer:
             csv_path, include_white=include_white, logger=self.logger
         )
         graph_helper = GraphHelper(self.logger)
+        source = self.source or graph_helper
         os.makedirs(save_path, exist_ok=True)
         self.logger.info("Loaded %s unique labeled addresses", len(labeled_addresses))
 
-        i = 0
+        def index_labeled(item):
+            address, label = item
+            self._index_address(save_path, address, graph_helper, source, str(label))
 
-        for address, label in labeled_addresses.items():
-            fetched = self.__process_address_info(save_path, address, graph_helper, str(label))
+        self._run(list(labeled_addresses.items()), index_labeled, unit="addresses")
 
-            self.logger.debug("i: %s", i)
-            i += 1
-            if fetched:
-                t.sleep(self.sleep_time)
+    def _run(self, tasks, worker, unit):
+        self._started = time.monotonic()
+        total = len(tasks)
+        if self.workers == 1:
+            for done, task in enumerate(tasks, start=1):
+                worker(task)
+                self._report(done, total, unit)
+            return
+        with ThreadPoolExecutor(max_workers=self.workers) as pool:
+            futures = [pool.submit(worker, task) for task in tasks]
+            try:
+                for done, future in enumerate(as_completed(futures), start=1):
+                    future.result()
+                    self._report(done, total, unit)
+            except BaseException:
+                for future in futures:
+                    future.cancel()
+                raise
+
+    def _report(self, done, total, unit):
+        if done % 100 and done != total:
+            return
+        elapsed = max(time.monotonic() - self._started, 1e-9)
+        self.logger.info(
+            "%s/%s %s (%.1f/s) | graphs saved %s, existing %s, failed or skipped %s",
+            done, total, unit, done / elapsed,
+            self._stats["saved"], self._stats["skipped"], self._stats["failed"],
+        )
+
+    def _index_address(self, save_path, address, graph_helper, source, label):
+        with self._lock:
+            if address in self._claimed:
+                return
+            self._claimed.add(address)
+        fetched = self.__process_address_info(save_path, address, graph_helper, label, source)
+        if fetched and self.sleep_time:
+            time.sleep(self.sleep_time)
 
     def __process_address_info(
-        self, save_path: Path, address: str, graph_helper: GraphHelper, label: str
+        self, save_path: Path, address: str, graph_helper: GraphHelper, label: str, source=None
     ):
         """Index one address. Returns True when the remote API was called."""
+        source = source or graph_helper
         address_file = f"{save_path}/{address}.gexf"
 
         if os.path.exists(address_file):
             graph, existing_label = graph_helper.load_transaction_graph_from_gexf(address_file)
             if label == WHITE_LABEL and existing_label != WHITE_LABEL:
-                self.logger.info(
+                self.logger.debug(
                     "Keeping existing anomaly label %s for %s", existing_label, address
                 )
             elif existing_label != label:
@@ -163,19 +219,36 @@ class Indexer:
                 graph_helper.save_transaction_graph_to_gexf(graph, address_file, label)
             else:
                 self.logger.debug("File for address %s already exists. Skipping...", address)
+            self._count("skipped")
             return False
 
         self.logger.debug("address: %s", address)
-        transactions = graph_helper.get_transactions(
+        transactions = source.get_transactions(
             address,
             max_transactions=self.max_transactions,
             page_sleep=self.page_sleep,
         )
 
         if transactions:
-            self.logger.debug("Transactions for address: %s", address)
             graph = graph_helper.build_transaction_graph(transactions)
             graph_helper.save_transaction_graph_to_gexf(graph, address_file, label)
+            self._count("saved")
         else:
-            self.logger.error("No transactions indexed for %s.", address)
+            self.logger.debug("No transactions indexed for %s.", address)
+            self._count("failed")
         return True
+
+    def _count(self, outcome):
+        with self._lock:
+            self._stats[outcome] += 1
+            if outcome == "failed":
+                self._consecutive_failures += 1
+                failures = self._consecutive_failures
+            else:
+                self._consecutive_failures = 0
+                failures = 0
+        if failures >= self.MAX_CONSECUTIVE_FAILURES:
+            raise RuntimeError(
+                f"{failures} addresses in a row returned no transactions; "
+                "is the data source (electrs/bitcoind or the API) reachable?"
+            )

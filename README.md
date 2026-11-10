@@ -103,8 +103,47 @@ the same period. It attempts roughly 97,000 address downloads and may take
 several days. The indexer waits four seconds between addresses and between
 history pages.
 
-Indexing uses the public `blockchain.info` API, so an internet connection is
-required. API failures are logged and the affected address is skipped.
+#### Data source
+
+`dataset.source` selects where transactions come from:
+
+- `"local"`: a local Bitcoin Core node plus an
+  [electrs](https://github.com/romanz/electrs) server. electrs finds the
+  transactions of each address; bitcoind returns them with fees and spent
+  outputs (`getrawtransaction` verbosity 2 with the block hash, so `txindex` is
+  not required, but the node must not be pruned). There is no rate limit, so
+  addresses are processed by `node.workers` threads in parallel with no sleep.
+  The produced graphs are identical to the blockchain.info ones.
+- `"blockchain_info"`: the public API. One address every four seconds.
+
+Override per run with `--source local|blockchain_info` and `--workers N`.
+
+Settings for the local source live in `dataset.node`:
+
+```json
+"node": {
+  "bitcoind_url": "http://127.0.0.1:8332",
+  "electrs_address": "127.0.0.1:50001",
+  "bitcoin_conf": "/path/to/bitcoin.conf",
+  "workers": 8,
+  "rpc_batch_size": 200,
+  "timeout": 120
+}
+```
+
+RPC credentials are never stored in this file. They are read from the
+`BITCOIND_RPC_USER`/`BITCOIND_RPC_PASSWORD` environment variables, from
+`rpcuser`/`rpcpassword` in `bitcoin_conf`, or from the `.cookie` in `datadir`.
+
+electrs answers requests on one thread, so a single huge address (an exchange
+with millions of transactions) blocks every worker. Set `index_lookup_limit`
+in the electrs config (for example `index_lookup_limit = 2000`) so those
+lookups fail fast; such addresses are skipped anyway by
+`max_transactions_per_address`.
+
+Lookup failures are logged and the affected address is skipped. If 200
+addresses in a row fail, indexing stops, because the backend is most likely
+down.
 
 ### 2. Index labeled anomaly addresses
 

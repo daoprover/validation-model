@@ -14,7 +14,16 @@
     "step": 7,
     "txs_per_block": 2,
     "max_transactions_per_address": 1000,
-    "seed": 42
+    "seed": 42,
+    "source": "local",
+    "node": {
+      "bitcoind_url": "http://127.0.0.1:8332",
+      "electrs_address": "127.0.0.1:50001",
+      "bitcoin_conf": "/mnt/mydrive/bitcoin/bitcoin.conf",
+      "workers": 8,
+      "rpc_batch_size": 200,
+      "timeout": 120
+    }
   },
   "training": {
     "learning_rate": 3e-4,

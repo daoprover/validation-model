@@ -80,10 +80,28 @@ class DatasetParams:
         )
         self.seed = json_dictionary.get("seed", 42)
         self.raw_dataset_csv = json_dictionary.get("raw_dataset_csv", "./../../assets/train/BitcoinHeistData.csv").replace(" ", "")
+        # "local" (bitcoind + electrs) or "blockchain_info" (public API).
+        self.source = json_dictionary.get("source", "blockchain_info")
+        self.node = NodeParams(json_dictionary.get("node", {}))
 
     @staticmethod
     def default() -> DatasetParams:
         return DatasetParams({"version": "v1"})
+
+
+class NodeParams:
+    """Connection settings for a local bitcoind + electrs data source."""
+
+    def __init__(self, json_dictionary: dict) -> None:
+        self.bitcoind_url = json_dictionary.get("bitcoind_url", "http://127.0.0.1:8332")
+        self.electrs_address = json_dictionary.get("electrs_address", "127.0.0.1:50001")
+        # Only the path is configured here; credentials stay in bitcoin.conf
+        # or the BITCOIND_RPC_USER / BITCOIND_RPC_PASSWORD environment variables.
+        self.bitcoin_conf = json_dictionary.get("bitcoin_conf")
+        self.datadir = json_dictionary.get("datadir")
+        self.workers = json_dictionary.get("workers", 8)
+        self.rpc_batch_size = json_dictionary.get("rpc_batch_size", 200)
+        self.timeout = json_dictionary.get("timeout", 120)
 
 
 class TrainingParams:
