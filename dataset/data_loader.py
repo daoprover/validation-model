@@ -7,7 +7,7 @@ import random
 import logging
 
 from utils.graph import GraphHelper
-from utils.features import model_edge_feature_vector, model_node_feature_vector
+from utils.features import model_edge_feature_vectors, model_node_feature_vector
 from utils.labels import binary_label
 
 
@@ -66,7 +66,7 @@ class GraphDatasetLoader(Dataset):
         node_features = [model_node_feature_vector(attrs) for _, attrs in graph.nodes(data=True)]
         graph_pyg.x = torch.tensor(np.array(node_features), dtype=torch.float)
 
-        edge_features = [model_edge_feature_vector(attrs) for _, _, attrs in graph.edges(data=True)]
+        edge_features = model_edge_feature_vectors(graph)
         if edge_features:
             graph_pyg.edge_attr = torch.tensor(np.array(edge_features), dtype=torch.float)
         else:

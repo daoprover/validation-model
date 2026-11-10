@@ -9,9 +9,9 @@
     "test": "./data/assets/test",
     "raw_dataset": "./data/assets/graphs",
     "raw_dataset_csv": "./data/BitcoinHeistData.csv",
-    "end_block": 500000,
-    "start_block": 400000,
-    "step": 2,
+    "end_block": 556000,
+    "start_block": 215000,
+    "step": 7,
     "txs_per_block": 2,
     "max_transactions_per_address": 1000,
     "seed": 42

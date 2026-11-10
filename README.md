@@ -30,9 +30,16 @@ mapping that does not exist in Bitcoin. Node features are always ordered as:
 
 Edge features are always ordered as `amount`, `fee`, `size`, and `timestamp`.
 Missing values are zero-filled; random fallback features are not used. Count and
-value features receive a deterministic `log1p` scale before entering the model,
-while Unix timestamps are divided by one billion so raw magnitudes cannot
-dominate attention scores.
+value features receive a deterministic `log1p` scale before entering the model.
+
+The model never sees absolute time. The `timestamp` edge feature is
+`log1p(seconds since the graph's first transaction)`. Anomaly graphs (2013–2018)
+and white graphs come from different periods, so an absolute timestamp would let
+the model separate the classes by year instead of by behavior, and would put any
+newer address outside the training range. Relative time keeps the behavioral
+signal: activity span, gaps between transactions, and how fast funds move on.
+The feature is computed at load time, so this change alone does not require
+reindexing.
 
 ## Setup
 
@@ -71,21 +78,30 @@ Edit the `dataset` section of `models/gnn/gat/hyperparams.json`:
     "train": "./data/assets/train",
     "valid": "./data/assets/valid",
     "test": "./data/assets/test",
-    "start_block": 400000,
-    "end_block": 400010,
-    "step": 2,
-    "txs_per_block": 2
+    "start_block": 215000,
+    "end_block": 215070,
+    "step": 7,
+    "txs_per_block": 2,
+    "max_transactions_per_address": 1000,
+    "seed": 42
   }
 }
 ```
 
 `start_block` is inclusive and `end_block` is exclusive. The indexer visits
-blocks using `range(start_block, end_block, step)` and selects at most
-`txs_per_block` unique addresses from each block.
+blocks using `range(start_block, end_block, step)` and samples at most
+`txs_per_block` addresses at random (seeded by `seed` and the block height) from
+each block. Coinbase transactions are skipped so mining-pool payout addresses do
+not enter the white class, and every anomaly address in `raw_dataset_csv` is
+excluded. Addresses with more than `max_transactions_per_address` transactions
+(exchanges, pools) are skipped rather than truncated.
 
-Start with the small range above. The repository's wider `400000..500000`
-range can attempt roughly 100,000 address downloads and may take several days.
-The indexer intentionally waits four seconds between addresses.
+Start with the small range above. The repository's configured range,
+`215000..556000` with `step: 7`, covers January 2013 to December 2018, the same
+years as the BitcoinHeist anomaly labels, so white and anomaly graphs come from
+the same period. It attempts roughly 97,000 address downloads and may take
+several days. The indexer waits four seconds between addresses and between
+history pages.
 
 Indexing uses the public `blockchain.info` API, so an internet connection is
 required. API failures are logged and the affected address is skipped.
@@ -101,15 +117,21 @@ address,label
 1AnotherAddress,white
 ```
 
-If the CSV contains columns named `address` and `label`, their order does not
-matter. For compatibility with BitcoinHeistData-style files, the fallback is
-column 0 for the address and column 9 for the label.
+If the first row contains columns named `address` and `label`, their order does
+not matter. Otherwise the file is read as headerless BitcoinHeistData: column 0
+is the address, column 9 the label, and the first row is data. BitcoinHeist has
+one row per address per day, so addresses are deduplicated (20,849 unique
+anomaly addresses).
 
 Run:
 
 ```bash
 python cli.py index-marked-addresses --verbose 1
 ```
+
+Only non-`white` rows are indexed by default. Pass `--include-white` to also
+index the CSV's `white` rows; for BitcoinHeist that is about 2.6 million
+addresses and would take months at the default rate.
 
 The original label is stored in each GEXF file. During binary training, every
 label other than the exact string `white` is mapped to `anomaly`.

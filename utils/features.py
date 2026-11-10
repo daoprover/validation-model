@@ -64,15 +64,37 @@ def model_node_feature_vector(attrs):
     return [_signed_log1p(value) for value in node_feature_vector(attrs)]
 
 
-def model_edge_feature_vector(attrs):
-    """Scale amount/fee/size logarithmically and Unix time to billions."""
+def graph_reference_time(edge_attrs):
+    """Earliest known (positive) edge timestamp in a graph, or 0.0 if none."""
+    timestamps = [edge_feature_vector(attrs)[3] for attrs in edge_attrs]
+    known = [timestamp for timestamp in timestamps if timestamp > 0]
+    return min(known) if known else 0.0
+
+
+def model_edge_feature_vector(attrs, reference_time):
+    """Scale amount/fee/size logarithmically; express time relative to the graph.
+
+    The time feature is ``log1p(seconds since reference_time)``, where
+    ``reference_time`` is the graph's first transaction. Absolute Unix time
+    is deliberately not exposed: anomaly and white graphs were collected
+    from different years, so an absolute timestamp lets the model separate
+    the classes by era instead of by behavior. Missing timestamps map to 0.
+    """
     amount, fee, size, timestamp = edge_feature_vector(attrs)
+    elapsed = timestamp - reference_time if timestamp > 0 and reference_time > 0 else 0.0
     return [
         _signed_log1p(amount),
         _signed_log1p(fee),
         _signed_log1p(size),
-        timestamp / 1_000_000_000.0,
+        math.log1p(max(0.0, elapsed)),
     ]
+
+
+def model_edge_feature_vectors(graph):
+    """Model edge features for every edge of a networkx graph, in edge order."""
+    edge_attrs = [attrs for _, _, attrs in graph.edges(data=True)]
+    reference_time = graph_reference_time(edge_attrs)
+    return [model_edge_feature_vector(attrs, reference_time) for attrs in edge_attrs]
 
 
 def timestamp_bucket(timestamp):

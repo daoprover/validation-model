@@ -7,7 +7,7 @@ import random
 import logging
 
 from utils.graph import GraphHelper
-from utils.features import model_edge_feature_vector, model_node_feature_vector, timestamp_bucket
+from utils.features import model_edge_feature_vectors, model_node_feature_vector, timestamp_bucket
 
 
 class GraphDatasetLoader(Dataset):
@@ -61,12 +61,11 @@ class GraphDatasetLoader(Dataset):
             graph_pyg.x = torch.tensor(np.stack(node_features), dtype=torch.float)
             graph_pyg.node_time_label = torch.tensor(node_time_labels, dtype=torch.long)
 
-            edge_features = []
-            edge_time_labels = []
-            for _u, _v, edge_data in graph.edges(data=True):
-                feature = model_edge_feature_vector(edge_data)
-                edge_features.append(feature)
-                edge_time_labels.append(self.timestamp_to_label(edge_data.get('timestamp')))
+            edge_features = model_edge_feature_vectors(graph)
+            edge_time_labels = [
+                self.timestamp_to_label(edge_data.get('timestamp'))
+                for _u, _v, edge_data in graph.edges(data=True)
+            ]
 
             if edge_features:
                 graph_pyg.edge_attr = torch.tensor(np.array(edge_features), dtype=torch.float)
