@@ -4,10 +4,10 @@
   },
   "dataset": {
     "dataset_fraction": 1,
-    "train": "./data/assets/train",
-    "valid": "./data/assets/valid",
-    "test": "./data/assets/test",
-    "raw_dataset": "./data/assets/graphs",
+    "train": "./data/assets/v2/train",
+    "valid": "./data/assets/v2/valid",
+    "test": "./data/assets/v2/test",
+    "raw_dataset": "./data/assets/v2/graphs",
     "raw_dataset_csv": "./data/BitcoinHeistData.csv",
     "end_block": 556000,
     "start_block": 215000,
@@ -23,6 +23,12 @@
       "workers": 8,
       "rpc_batch_size": 200,
       "timeout": 120
+    },
+    "scan": {
+      "workers": 10,
+      "chunk_size": 25,
+      "end_block": null,
+      "checkpoint_dir": "./data/assets/v2/scan"
     }
   },
   "training": {

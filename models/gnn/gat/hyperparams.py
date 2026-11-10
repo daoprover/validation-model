@@ -83,6 +83,7 @@ class DatasetParams:
         # "local" (bitcoind + electrs) or "blockchain_info" (public API).
         self.source = json_dictionary.get("source", "blockchain_info")
         self.node = NodeParams(json_dictionary.get("node", {}))
+        self.scan = ScanParams(json_dictionary.get("scan", {}))
 
     @staticmethod
     def default() -> DatasetParams:
@@ -102,6 +103,18 @@ class NodeParams:
         self.workers = json_dictionary.get("workers", 8)
         self.rpc_batch_size = json_dictionary.get("rpc_batch_size", 200)
         self.timeout = json_dictionary.get("timeout", 120)
+
+
+class ScanParams:
+    """Settings for the block-scan dataset builder (``cli.py build-dataset``)."""
+
+    def __init__(self, json_dictionary: dict) -> None:
+        self.workers = json_dictionary.get("workers", 10)
+        self.chunk_size = json_dictionary.get("chunk_size", 25)
+        # Last block to scan; null scans to the current tip.
+        self.end_block = json_dictionary.get("end_block")
+        # White-address sample, scan checkpoint and manifest live here.
+        self.checkpoint_dir = json_dictionary.get("checkpoint_dir", "./data/assets/scan")
 
 
 class TrainingParams:

@@ -61,7 +61,7 @@ directory.
 Preprocessing has two stages:
 
 1. fetch address histories and build labeled GEXF graphs in
-   `data/assets/graphs`;
+   `data/assets/v2/graphs`;
 2. split those graphs into leakage-safe train, validation, and test directories.
 
 The generated graph data is intentionally not committed to Git.
@@ -73,11 +73,11 @@ Edit the `dataset` section of `models/gnn/gat/hyperparams.json`:
 ```json
 {
   "dataset": {
-    "raw_dataset": "./data/assets/graphs",
+    "raw_dataset": "./data/assets/v2/graphs",
     "raw_dataset_csv": "./data/BitcoinHeistData.csv",
-    "train": "./data/assets/train",
-    "valid": "./data/assets/valid",
-    "test": "./data/assets/test",
+    "train": "./data/assets/v2/train",
+    "valid": "./data/assets/v2/valid",
+    "test": "./data/assets/v2/test",
     "start_block": 215000,
     "end_block": 215070,
     "step": 7,
@@ -102,6 +102,32 @@ years as the BitcoinHeist anomaly labels, so white and anomaly graphs come from
 the same period. It attempts roughly 97,000 address downloads and may take
 several days. The indexer waits four seconds between addresses and between
 history pages.
+
+#### Fastest: build everything with one block scan
+
+```bash
+python cli.py build-dataset --verbose 1
+```
+
+This replaces both indexing commands below when a local, non-pruned Bitcoin
+Core node with `rest=1` is available (Bitcoin Core 30+ for
+`/rest/spenttxouts`). It does not need electrs or `txindex`:
+
+1. samples the white addresses exactly like `index-white-addresses`;
+2. streams every block from `0` to `dataset.scan.end_block` (default: the tip)
+   through bitcoind REST with `dataset.scan.workers` processes, keeping the
+   transactions that touch any anomaly or white address;
+3. writes one graph per address to `raw_dataset`, skipping files that already
+   exist.
+
+Per-address lookups cost thousands of random disk reads on an HDD-backed node
+(minutes per address through electrs); the scan reads the chain in order
+instead. Graphs are identical to the ones built from blockchain.info.
+
+Progress is checkpointed in `dataset.scan.checkpoint_dir` every ten minutes;
+rerunning the command resumes. The sampled white addresses
+(`white_addresses.json`) and a `manifest.json` with the scanned range, tip hash
+and counts are kept there too.
 
 #### Data source
 
@@ -194,14 +220,14 @@ final dataset must contain both `white` and non-`white` graphs.
 ### 4. Inspect the raw graph output
 
 ```bash
-find data/assets/graphs -type f -name '*.gexf' | wc -l
+find data/assets/v2/graphs -type f -name '*.gexf' | wc -l
 python - <<'PY'
 from collections import Counter
 from pathlib import Path
 import networkx as nx
 
 counts = Counter()
-for path in Path("data/assets/graphs").glob("*.gexf"):
+for path in Path("data/assets/v2/graphs").glob("*.gexf"):
     graph = nx.read_gexf(path)
     label = graph.graph.get("name")
     counts["white" if label == "white" else "anomaly"] += 1
@@ -219,7 +245,7 @@ The splitter copies files by default, preserving the raw graph directory:
 
 
 ```bash
-python dataset/split.py data/assets/graphs data/assets --seed 42
+python dataset/split.py data/assets/v2/graphs data/assets/v2 --seed 42
 ```
 
 Expected output resembles:
@@ -238,7 +264,7 @@ Use `--move` only if you intentionally want to remove files from the raw graph
 directory:
 
 ```bash
-python dataset/split.py data/assets/graphs data/assets --seed 42 --move
+python dataset/split.py data/assets/v2/graphs data/assets/v2 --seed 42 --move
 ```
 
 ### 6. Verify the prepared directory layout
@@ -258,7 +284,7 @@ Check the split counts:
 ```bash
 for split in train valid test; do
   printf '%s: ' "$split"
-  find "data/assets/$split" -type f -name '*.gexf' | wc -l
+  find "data/assets/v2/$split" -type f -name '*.gexf' | wc -l
 done
 ```
 

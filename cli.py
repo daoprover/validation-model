@@ -203,6 +203,30 @@ def index_marked_addresses(
     logger.info("Done! Exiting...")
 
 @app.command()
+def build_dataset(
+        verbose: Annotated[
+            int,
+            typer.Option(help="0 for WARNING, 1 for INFO, 2 for DEBUG"),
+        ] = 1,
+        workers: Annotated[int | None, typer.Option(help="Parallel processes. Defaults to dataset.scan.workers")] = None,
+        end_block: Annotated[int | None, typer.Option(help="Last block to scan. Defaults to dataset.scan.end_block, else the tip")] = None,
+) -> None:
+    """
+    Build all graphs (anomaly + white) in one parallel pass over the chain via bitcoind REST.
+    Resumable: rerun the same command after an interruption.
+    """
+    logger = _get_logger(level=VerboseMode(verbose).log_level())
+    try:
+        from index.block_scan import build_dataset as run_build
+
+        run_build(GatHyperParams(), logger, workers=workers, end_block=end_block)
+    except Exception as e:
+        logger.exception("Error while building the dataset. Aborting...")
+        raise typer.Exit(code=1) from e
+    logger.info("Done! Exiting...")
+
+
+@app.command()
 def test_gat(
         verbose: Annotated[
             int,
