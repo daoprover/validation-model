@@ -1,0 +1,73 @@
+{
+ "graphs": {
+  "train": 100,
+  "valid": 200,
+  "test": 200
+ },
+ "variants": {
+  "b": {
+   "config": "models/gnn/gine/hyperparams_2024_b_ours.json",
+   "input_dims": [
+    12,
+    8
+   ],
+   "parameters": 1982,
+   "graphs": 500,
+   "finite_outputs": true,
+   "materialize_ms_per_graph": {
+    "median": 0.123,
+    "p99": 2.407,
+    "max": 1022.857
+   },
+   "forward_seconds_cpu": 0.4,
+   "nodes_per_graph": {
+    "median": 46.5,
+    "max": 32175
+   },
+   "edges_per_graph": {
+    "median": 98.0,
+    "p99": 57778.74,
+    "max": 127764
+   }
+  },
+  "a": {
+   "config": "models/gnn/gine/hyperparams_2024_a_thesis.json",
+   "input_dims": [
+    3,
+    6
+   ],
+   "parameters": 1719,
+   "graphs": 500,
+   "finite_outputs": true,
+   "materialize_ms_per_graph": {
+    "median": 0.386,
+    "p99": 17.295,
+    "max": 42.684
+   },
+   "forward_seconds_cpu": 0.09,
+   "nodes_per_graph": {
+    "median": 30.5,
+    "max": 22363
+   },
+   "edges_per_graph": {
+    "median": 46.0,
+    "p99": 27796.39999999998,
+    "max": 39696
+   },
+   "projection": {
+    "graphs_with_capped_transactions": 125,
+    "uncapped_edges": {
+     "median": 46.0,
+     "max": 102853
+    },
+    "edges_per_typed_node": {
+     "median": 0.9687423687423687,
+     "max": 6.43819838404676
+    },
+    "graphs_without_edges": 0
+   }
+  }
+ },
+ "record_read_seconds": 14.91,
+ "seconds": 100.3
+}

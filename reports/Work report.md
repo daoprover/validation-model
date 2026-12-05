@@ -71,6 +71,19 @@ Each step below gives the question, what was run (run ids, commit, wall time), t
 - **Exact pass:** ranked as the real validity check. Without it the paper must say "approximately as-of".
 - **Budget:** about 13–24 GPU h for Tier 1 and 90–110 for Tier 2, plus about 7–10 h of disk slots, instead of v1's 20 / 80 with packing.
 
+## Step 2: author gate, harness and dev code (2026-12-05 23:20 – 2026-12-06 00:30)
+
+| Step | What was run | Outcome | How it helps the paper |
+| --- | --- | --- | --- |
+| Author gate §11 | Author: "Accept all defaults" | Clarifications appended to `runs/DECISIONS.md` (equivalence, materiality, 2024 comparison, placement control, seed means, Louvain cluster unit, legacy gate protocol, cut order). Real-CATS kept, Conti row dropped, no downloads, literal 2024 GINE | Pre-registration completed before any new test score (reviewer risk 2) |
+| Cluster unit | `vm-dev evaluation/graph_meta.py --components-only` (W1) | Largest within-split component: 16.1% of test (effective number 38.5), 20.8% of validation (23.1). Louvain per split: about 32k groups, largest 0.23%, effective number about 5k | The component bootstrap would rest on about 30 effective clusters; Louvain gives honest cluster intervals (rule 1.10) |
+| W5 harness | `evaluation/revalidate.py`, `metrics.py`, `bootstrap.py`, `rescore_identity.py` (tag paper-run-2026-12-w1); 10 tests | Gate PASS, exact to 1e-6: e_8_1 0.8617106 / 0.9554762 / 3,859 / 332; e_6_1 0.8356400; e_7_0 0.8476125; GINE v_12_0 0.8472430 (`reports/gate.csv`). Cross-checked with sklearn on stored scores. Paper interval e_8_1 − e_7_0 +0.0141 [0.0121, 0.0161] reproduced | Stop rule 0.6 not triggered; every later number comes from one tested implementation |
+| W1 facts | `reports/w1_facts.json` (36), `runs/RUN_INDEX.csv` (128), `reports/appendix_draft.md` | Answers with evidence for the CHECK items: parameter counts 182,789 / 221,222; LayerNorm; loss ÷ Σw; e_8_1 weights; cap rule; hub AP; 55,077 anomalies; Ransomwhere 11,178; 178,325 unique anomaly addresses; Conti adds nothing | Closes most of the reproducibility-appendix CHECKs |
+| Meta-pass code | `evaluation/graph_meta.py` (tag paper-run-2026-12-w1b) | Read-only on cache_v4; float64 export; train Louvain (197 s, 5.4 GB) | Years, groups, sources, white kinds and exposure for every metric; tree jobs never touch the cache again (C17) |
+| Dev batch 2 | Tag paper-run-2026-12-w2 (b50dd69), 176 tests | W2: node-table transforms, exact as-of pass, configs for e_6_1x … e_8_6, e_9_3/4/5 and approximate fallbacks. W4: thesis projection, `graph_gine_2024`, LR/RF and export reader, Table 16 script. W3: seed configs, seed averaging, group-subsampled trees | Everything for Tiers 1–2 is code-complete before the GPU frees up |
+| Table 16 for e_8_1 | `data/models/audit/white_kind_breakdown.py` (W4, CPU) | Random whites 320 / 28,559 false alarms; exchange customers 12 / 7,737; every other kind 0; review band 4,191 / 6,290 / 33,319. The same script reproduces the paper's e_4_0 table exactly | Replaces Table 16 (TODO "Optional: Table 16 for e_8_1") |
+| Queue | `scripts/queue_batch2.py`: 13 jobs after the meta pass | Dev-code jobs are guarded on the C38 identity check (`runs/checks/identity_w2.ok`); frozen-code seed jobs are checked by config SHA-256 | Provenance: every run is tied to a tag and a checked code path |
+
 ## Still open after step 1
 - Author gates listed in `paper_run/Run plan (executed).md` §11.
-- W1 (graph_meta via the meta pass), the W5 harness, and the dev tag `paper-run-2026-12-w1` come next. No W2–W4 test score is computed before the gate answers.
+- See `runs/STATE.md` for the queue and the next steps.

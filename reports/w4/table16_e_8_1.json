@@ -1,0 +1,201 @@
+{
+ "ensemble": "data/models/v8/ensemble/e_8_1",
+ "threshold": 0.651134331541176,
+ "white_kind_source": "./data/external/hard_whites_v3.json",
+ "test_graphs": 43800,
+ "whites": 37438,
+ "false_alarms": 332,
+ "flagged_anomalies": 3859,
+ "by_white_kind": {
+  "block_sampled": {
+   "graphs": 28559,
+   "false_alarms": 320,
+   "false_alarm_rate": 0.011204874120242306,
+   "median_score": 0.017263875996545434,
+   "score_p99": 0.6735025396528076
+  },
+  "donation": {
+   "graphs": 1,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.4804624087722706,
+   "score_p99": 0.4804624087722706
+  },
+  "exchange": {
+   "graphs": 497,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.0018626915464055585,
+   "score_p99": 0.12107682964224045
+  },
+  "exchange_customer": {
+   "graphs": 7737,
+   "false_alarms": 12,
+   "false_alarm_rate": 0.0015509887553315238,
+   "median_score": 0.0005354617131018854,
+   "score_p99": 0.2881370550944054
+  },
+  "gambling": {
+   "graphs": 10,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.015045245187798845,
+   "score_p99": 0.16865114021253788
+  },
+  "lightning": {
+   "graphs": 456,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.02175381939066552,
+   "score_p99": 0.2779266974505254
+  },
+  "miner": {
+   "graphs": 166,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.00012323849649333518,
+   "score_p99": 0.04522624791500768
+  },
+  "service": {
+   "graphs": 12,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.008254334117009071,
+   "score_p99": 0.06314429659253351
+  }
+ },
+ "table16": [
+  {
+   "row": "Random sample from the chain",
+   "kinds": [
+    "block_sampled"
+   ],
+   "graphs": 28559,
+   "false_alarms": 320,
+   "false_alarm_rate": 0.011204874120242306
+  },
+  {
+   "row": "Exchange customers",
+   "kinds": [
+    "exchange_customer"
+   ],
+   "graphs": 7737,
+   "false_alarms": 12,
+   "false_alarm_rate": 0.0015509887553315238
+  },
+  {
+   "row": "Exchanges",
+   "kinds": [
+    "exchange"
+   ],
+   "graphs": 497,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0
+  },
+  {
+   "row": "Lightning nodes",
+   "kinds": [
+    "lightning"
+   ],
+   "graphs": 456,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0
+  },
+  {
+   "row": "Miners",
+   "kinds": [
+    "miner"
+   ],
+   "graphs": 166,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0
+  },
+  {
+   "row": "Gambling, services, donations",
+   "kinds": [
+    "gambling",
+    "service",
+    "donation"
+   ],
+   "graphs": 23,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0
+  }
+ ],
+ "review_band": {
+  "threshold": 0.651134331541176,
+  "review_threshold": 0.1154842193405263,
+  "tiers": {
+   "flag": {
+    "graphs": 4191,
+    "anomalies": 3859,
+    "whites": 332,
+    "anomaly_share": 0.9207826294440468,
+    "share_of_whites": 0.008867995085207542
+   },
+   "review": {
+    "graphs": 6290,
+    "anomalies": 1812,
+    "whites": 4478,
+    "anomaly_share": 0.2880763116057234,
+    "share_of_whites": 0.11961109033602223
+   },
+   "clear": {
+    "graphs": 33319,
+    "anomalies": 691,
+    "whites": 32628,
+    "anomaly_share": 0.02073891773462589,
+    "share_of_whites": 0.8715209145787702
+   }
+  },
+  "recall_flag": 0.6065702609242377,
+  "recall_flag_or_review": 0.8913863564916693,
+  "by_category": {
+   "extortion": {
+    "n": 1089,
+    "recall_flag": 0.38292011019283745,
+    "recall_flag_or_review": 0.8402203856749312
+   },
+   "illicit_service": {
+    "n": 470,
+    "recall_flag": 0.3276595744680851,
+    "recall_flag_or_review": 0.8191489361702128
+   },
+   "ransomware": {
+    "n": 2698,
+    "recall_flag": 0.9477390659747962,
+    "recall_flag_or_review": 0.9825796886582654
+   },
+   "ransomware_reported": {
+    "n": 502,
+    "recall_flag": 0.41434262948207173,
+    "recall_flag_or_review": 0.8266932270916335
+   },
+   "sanctions": {
+    "n": 34,
+    "recall_flag": 0.2647058823529412,
+    "recall_flag_or_review": 0.6470588235294118
+   },
+   "scam": {
+    "n": 1271,
+    "recall_flag": 0.36585365853658536,
+    "recall_flag_or_review": 0.8402832415420929
+   },
+   "terrorism": {
+    "n": 43,
+    "recall_flag": 0.023255813953488372,
+    "recall_flag_or_review": 0.5813953488372093
+   },
+   "theft": {
+    "n": 255,
+    "recall_flag": 0.18823529411764706,
+    "recall_flag_or_review": 0.7450980392156863
+   }
+  },
+  "stored_tier_counts": {
+   "clear": 33319,
+   "review": 6290,
+   "flag": 4191
+  }
+ }
+}

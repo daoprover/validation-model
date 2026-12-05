@@ -1,0 +1,125 @@
+{
+ "ensemble": "data/models/v5/ensemble/e_4_0",
+ "threshold": 0.6754084046623512,
+ "white_kind_source": "./data/external/hard_whites_v3.json",
+ "test_graphs": 43800,
+ "whites": 37438,
+ "false_alarms": 280,
+ "flagged_anomalies": 3413,
+ "by_white_kind": {
+  "block_sampled": {
+   "graphs": 28559,
+   "false_alarms": 256,
+   "false_alarm_rate": 0.008963899296193845,
+   "median_score": 0.024442529780643343,
+   "score_p99": 0.6570155880355402
+  },
+  "donation": {
+   "graphs": 1,
+   "false_alarms": 1,
+   "false_alarm_rate": 1.0,
+   "median_score": 0.7033219520568084,
+   "score_p99": 0.7033219520568084
+  },
+  "exchange": {
+   "graphs": 497,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.006702048902843072,
+   "score_p99": 0.25846501844004866
+  },
+  "exchange_customer": {
+   "graphs": 7737,
+   "false_alarms": 23,
+   "false_alarm_rate": 0.002972728447718754,
+   "median_score": 0.007678830441382841,
+   "score_p99": 0.43860451327129374
+  },
+  "gambling": {
+   "graphs": 10,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.042704979907661936,
+   "score_p99": 0.5331868922381398
+  },
+  "lightning": {
+   "graphs": 456,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.026796232034117906,
+   "score_p99": 0.31765551176786777
+  },
+  "miner": {
+   "graphs": 166,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.0005283434728169576,
+   "score_p99": 0.0461902162837009
+  },
+  "service": {
+   "graphs": 12,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0,
+   "median_score": 0.007891287000267817,
+   "score_p99": 0.24849506389751783
+  }
+ },
+ "table16": [
+  {
+   "row": "Random sample from the chain",
+   "kinds": [
+    "block_sampled"
+   ],
+   "graphs": 28559,
+   "false_alarms": 256,
+   "false_alarm_rate": 0.008963899296193845
+  },
+  {
+   "row": "Exchange customers",
+   "kinds": [
+    "exchange_customer"
+   ],
+   "graphs": 7737,
+   "false_alarms": 23,
+   "false_alarm_rate": 0.002972728447718754
+  },
+  {
+   "row": "Exchanges",
+   "kinds": [
+    "exchange"
+   ],
+   "graphs": 497,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0
+  },
+  {
+   "row": "Lightning nodes",
+   "kinds": [
+    "lightning"
+   ],
+   "graphs": 456,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0
+  },
+  {
+   "row": "Miners",
+   "kinds": [
+    "miner"
+   ],
+   "graphs": 166,
+   "false_alarms": 0,
+   "false_alarm_rate": 0.0
+  },
+  {
+   "row": "Gambling, services, donations",
+   "kinds": [
+    "gambling",
+    "service",
+    "donation"
+   ],
+   "graphs": 23,
+   "false_alarms": 1,
+   "false_alarm_rate": 0.043478260869565216
+  }
+ ]
+}
