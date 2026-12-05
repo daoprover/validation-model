@@ -88,7 +88,10 @@ def runlog(job, commit, start, end, status):
 
 
 def commit_of(job):
-    tree = FROZEN if str(FROZEN) in job["command"] else REPO
+    # Code tree = the first worktree path (/home/sempai/Projects/vm-*) named in the command, else the main repo.
+    import re
+    m = re.search(r"/home/sempai/Projects/(vm-[A-Za-z0-9_.-]+)", job["command"])
+    tree = Path("/home/sempai/Projects") / m.group(1) if m else REPO
     try:
         h = subprocess.run(["git", "-C", str(tree), "rev-parse", "--short=12", "HEAD"], capture_output=True,
                            text=True, check=True).stdout.strip()

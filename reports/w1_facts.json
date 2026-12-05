@@ -1,0 +1,416 @@
+{
+  "generated": "2026-12-05",
+  "by": "W1 (vm-dev, read-only)",
+  "facts": [
+    {
+      "id": "2a",
+      "question": "Parameter counts of the final networks",
+      "answer": "GINE v_12_0: 182,789 (input 1,664; 3 GINEConv 103,299; LayerNorms 768; W_g 10,880; head 66,178). SAGE+AE v_12_0: 221,222 (autoencoder 42,532). The report's 179,973 / 217,761 are the f2 networks v_7_1 (7 node, 65 graph features).",
+      "evidence": [
+        "built on CPU from models/gnn/{gine,encoder}/hyperparams_v8_nc.json via models/gnn/gat/train_gat.py build_model/input_dims",
+        "data/models/v8/gine/train_v_12_0.log ('Model GraphGINE: 182789 parameters, node features 12, edge features 8')",
+        "data/models/v8/sage_autoencoder/train_v_12_0.log ('221222 parameters')",
+        "data/models/v4/*/train logs: 179973 / 217761 for v_7_1"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:402 CHECK (parameter counts); Review 2026-12-05 'Parameter counts'"
+    },
+    {
+      "id": "2b",
+      "question": "GINE layer: MLP structure, normalisation, ReLU inside the sum, trainable eps",
+      "answer": "MLP = Linear(128,128) -> LayerNorm(128) -> ReLU -> Linear(128,128) (LayerNorm, not BatchNorm; the parameter count is the same, 256, which is why the reviewer's BatchNorm reconstruction matched). GINEConv(train_eps=True, edge_dim=8): edge features are projected by Linear(8,128) and the message is ReLU(x_j + W_e e_ji), summed (add aggregation); out = MLP((1+eps) x_i + sum). Block: x <- x + Dropout(ELU(LayerNorm(conv(x)))), 3 blocks, width 128, dropout 0.3.",
+      "evidence": [
+        "models/gnn/gine/model.py:24-25",
+        "torch_geometric/nn/conv/gin_conv.py:163 (edge lin), :191 ((1+eps)x), :204 ((x_j + edge_attr).relu())",
+        "models/gnn/base.py:55-56, 95-96"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:404 CHECK (ReLU inside the sum); Review 2026-12-05 'GINE MLP: BatchNorm inside?'"
+    },
+    {
+      "id": "2c",
+      "question": "Width of W_g and the head",
+      "answer": "W_g = Linear(82,128) -> LayerNorm -> ReLU (width 128). Readout = [mean, max, target-node sum] of node embeddings + W_g g -> head Linear(512,128) -> LayerNorm -> ReLU -> Dropout(0.3) -> Linear(128,2) -> log_softmax.",
+      "evidence": [
+        "models/gnn/base.py:59-67, 97-108"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:428 CHECK (W_g width)"
+    },
+    {
+      "id": "2d",
+      "question": "Loss: class weights, NLL reduction, reconstruction term, lambda",
+      "answer": "Class weights w_c = N / (2 N_c) on the training split counts (anomaly 263,219/(2*42,031) = 3.131, white 263,219/(2*221,188) = 0.595). torch.nn.NLLLoss(weight=w) with default reduction: sum_i w_{y_i} (-log p_i,y_i) / sum_i w_{y_i} over the batch (not 1/B). SAGE+AE adds lambda * MSE(decoded, x) with lambda = reconstruction_weight = 0.1, F.mse_loss mean over all nodes of the batch x 20 input dims (12 node features + 8 mean incoming edge features, edge_features_to_nodes=true), training mode only. Family-balanced runs: sum w s nll / sum w s.",
+      "evidence": [
+        "models/gnn/gat/train_gat.py:227-234 (weights, NLLLoss), :300-308 (family balance, auxiliary loss)",
+        "models/gnn/encoder/model.py:65",
+        "models/gnn/encoder/hyperparams_v8_nc.json (reconstruction_weight 0.1, encoded_channels 16)"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:446 CHECK (class weights, reconstruction mean) and formula ^m9e (1/B must become 1/sum w)"
+    },
+    {
+      "id": "2e",
+      "question": "Training wall time of the final networks",
+      "answer": "GINE v_12_0: 46 epochs, 9.1 h (best epoch 35); SAGE+AE v_12_0: 54 epochs, 7.6 h (best 43); GINE as-of v_12_1: 23 epochs, 4.2 h so far (best 21, val AP 0.8283).",
+      "evidence": [
+        "data/models/v8/*/v_12_*/history.jsonl (sum of 'seconds')",
+        "best.json"
+      ],
+      "confidence": "high",
+      "closes": "Paper ^e2 '7-9 hours'"
+    },
+    {
+      "id": "3a",
+      "question": "e_8_1 stacker: members, coefficients, intercept, tau, tau_r",
+      "answer": "LogisticRegression(C=1, lbfgs) on member logits (probabilities clipped to [1e-6, 1-1e-6]), fitted on all validation. Coefficients: GINE nc (v_12_0) 0.2952, SAGE+AE nc 0.1764, tree v5 plain (v_11_0) 0.3726, v5 fb (v_11_1) 0.0991, v4 (v_10_0) 0.0214, v4 fb (v_10_1) 0.0458, v3 (v_8_0) -0.1068, v3 fb (v_8_1) -0.0382, v1 (v_7_0) 0.0374; intercept -1.1874. tau = 0.651134 (F0.5 on 5-fold stratified OOF, rs 42), tau_r = 0.115484 (OOF recall 0.9). The 0.37 weight belongs to the plain set-v5 tree model. Coefficients scale logits of different spread, so they are not importance shares.",
+      "evidence": [
+        "data/models/v8/ensemble/e_8_1/result.json (weights, threshold, review_band)",
+        "data/models/v8/ensemble/e_8_1/stacker.pkl (intercept)",
+        "evaluation/ensemble.py:165-181",
+        "models/ensemble/ensemble_v8_nc_replace.json"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:575 CHECK; ^x2b; Review 'e_8_1 stacker weights'"
+    },
+    {
+      "id": "3b",
+      "question": "Stackers of e_6_1, e_7_0, e_4_5",
+      "answer": "e_6_1: SAGE+AE f3 0.0261, GINE f3 0.2861, v3 -0.0962, v3 fb -0.1565, v1 0.0374, v4a 0.4681, v4a fb 0.3849; b -1.2876; tau 0.6709; tau_r 0.1001. e_7_0: SAGE+AE f3 0.0004, GINE f3 0.2677, v3 -0.1480, v3 fb -0.1224, v1 0.0125, v4 0.1309, v4 fb 0.0264, v5 0.5766, v5 fb 0.2154; b -1.2232; tau 0.6517; tau_r 0.1061. e_4_5 (= e_4_0 stacker + review band): SAGE+AE f3 0.0630, GINE f3 0.3437, v3 0.2492, v3 fb 0.1864, v1 0.0771; b -1.2790; tau 0.6754; tau_r 0.0891.",
+      "evidence": [
+        "data/models/v7/ensemble/e_6_1/result.json, e_7_0/result.json; data/models/v5/ensemble/e_4_5/result.json; stacker.pkl of each"
+      ],
+      "confidence": "high",
+      "closes": "appendix (tau, tau_r, ensemble memberships)"
+    },
+    {
+      "id": "3c",
+      "question": "Validation (stored stratified OOF) AP of the test-guided choices",
+      "answer": "e_8_0 0.86644 > e_8_2 0.86512 ~ e_8_1 0.86511 (test 0.8609 / 0.8589 / 0.8617); e_7_6 0.85160 > e_7_0 0.85135 ~ e_7_1 0.85131; e_6_5 0.84524 > e_6_0 0.84487 > e_6_4 0.84439; e_4_0 0.82697 ~ e_4_3 0.82695 > e_4_4 0.82615; e_6_1 0.84190. Validation alone would have chosen e_8_0, e_7_6 and e_6_5 (differences <= 0.0013).",
+      "evidence": [
+        "data/models/v*/ensemble/*/result.json stacked.valid_cv"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:499 CHECK (reviewer risk: validation evidence)"
+    },
+    {
+      "id": "4",
+      "question": "e_6_1 members: one v4a tree for two v4 trees?",
+      "answer": "No: two for two. e_6_1 = the five S2 members + tabular_f4a (v_10_2, plain) + tabular_f4a_fb (v_10_3, family-balanced n^-0.25, same 8-setting grid), replacing v_10_0 and v_10_1. e_6_1b is not needed (C1).",
+      "evidence": [
+        "models/ensemble/ensemble_v7_f4a.json",
+        "data/models/v7/ensemble/e_6_1/result.json weights tabular_f4a 0.4681, tabular_f4a_fb 0.3849"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:685 CHECK; Review round 2 'e_6_1 members'"
+    },
+    {
+      "id": "5",
+      "question": "As-of node table: which columns differ from tip, and how rate and receive share are built",
+      "answer": "Per address with tip count d, first f, last l and graph height h: share = clip((h-f+1)/(l-f+1),0,1); d_asof = max(d*share,1); life_asof = clip(h-f+1, 1, l-f+1); logd = log1p(d_asof), loglife = log(life_asof), lograte = log(d_asof/life_asof) (= tip log(d/life) unless clamped), recv_share = recv/d (identical to tip). Height = day-precision from tabular year_last. On two 2M-row slices: logd changed in 30.6-30.8% of nodes with statistics, loglife 29.6-30.0%, lograte 1.7-3.0% (clamp cases), recv_share 0%; ~69% of nodes unchanged (memory note: 71% over all nodes, not stored in a log).",
+      "evidence": [
+        "data/models/v8/build_node_chain_asof.py:8-12, 41-58, 61-75",
+        "data/models/v8/build_node_chain_features.py:27-38 (tip formulas)",
+        "memmap comparison of node_chain_v1.npy vs node_chain_asof_v1.npy rows 0-2M and 150M-152M (W1 audit, reports/xval/W1_findings.md \u00a72)"
+      ],
+      "confidence": "high (formulas) / medium (percentages: 4M-row sample)",
+      "closes": "Paper ^x14 '71% of nodes'; plan W2.2 (C3)"
+    },
+    {
+      "id": "6",
+      "question": "Set v5 definition: aggregates of the same per-node statistics?",
+      "answer": "Yes. Per counterparty row (one per distinct counterparty and role per graph, uncapped, honouring split_v4 pruning): d = tip tx count, life = last-first+1, lograte = log(d/life), loglife, share = recv/d, unspent = (recv == d). v5 cs_* = per role (sender, receiver, co_output) mean and max lograte, mean loglife, mean recv share, unspent share. v4 cd_* = log1p(count), mean/max log1p(d), service_frac (d >= 1000), one_shot_frac (d <= 2), amount-weighted service share. Co-inputs are not used in v4/v4a/v5. An exact as-of pass emitting tx, recv and first per counterparty at height h gives exact v4a and v5a.",
+      "evidence": [
+        "data/models/v7/ablation_chain_shape.py:36-91",
+        "data/models/v7/ablation_chain_degree.py:30-31, 71-82",
+        "data/models/v7/extract_counterparties.py:1-14",
+        "models/tabular/features.py:331-345"
+      ],
+      "confidence": "high",
+      "closes": "plan W1.6 / C4; Paper.md:351 CHECK (co-inputs, log base, multiplicity)"
+    },
+    {
+      "id": "7",
+      "question": "100-counterparty cap: random or first 100, where applied, target kept?",
+      "answer": "Seeded random sample at caching time (not in the GEXF): for every transaction node with more than 100 distinct address neighbours (inputs and outputs together), random.Random(f'{seed}:{address}').sample of the other neighbours, seed = dataset.seed = 42 (cache v1_fanout100_seed42); the target is always kept and counts within the 100; transaction nodes are never removed. The graph-level chain features (v4/v5) use uncapped counterparties from the GEXF.",
+      "evidence": [
+        "dataset/graph_cache.py:134-166 (select_nodes), :169-235 (build_record)",
+        "/mnt/mydrive/validation-model/cache_v4/v1_fanout100_seed42/config.json"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:242 CHECK; Review 'cap'"
+    },
+    {
+      "id": "8",
+      "question": "D1 strong family balancing: which split chose the epoch by macro family AP?",
+      "answer": "Validation: the external validation directory split_all/valid (17,411 graphs), monitor val_macro_family_ap. Not test.",
+      "evidence": [
+        "data/models/sage/train-gat_v_4_0_fb.log ('validation graphs: 17411 ... (directory)')",
+        "data/models/sage/v_4_0_fb/best.json (epoch 8, monitor val_macro_family_ap 0.4864)",
+        "models/gnn/gat/train_gat.py:129-148, 329-363"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:692 CHECK; Review round 2 'Strong family balancing on D1'"
+    },
+    {
+      "id": "9a",
+      "question": "Table 4 counts (split_v4)",
+      "answer": "Train 263,219 graphs / 42,031 anomalies (15.97%); validation 44,482 / 6,684 (15.03%); test 43,800 / 6,362 (14.53%); total 351,501 / 55,077 (15.67%); whites 296,424. The paper's total 51,077 (and 14.5% overall, ^d6 '51,077 anomaly graphs') is wrong. 4,801 graphs were excluded from split_v4 (train graphs left with no transaction after pruning).",
+      "evidence": [
+        "/mnt/mydrive/validation-model/v2/split_v4/split_report.json (counts, families)",
+        "data/models/v8/gine/train_v_12_0.log ('Training graphs: 263219 {white: 221188, anomaly: 42031}; validation graphs: 44482 {white: 37798, anomaly: 6684}')"
+      ],
+      "confidence": "high",
+      "closes": "Table 4 mock; ^d6; ^d1; Paper.md:282 CHECK (excluded graphs)"
+    },
+    {
+      "id": "9b",
+      "question": "Unique anomaly addresses in the merged label table",
+      "answer": "178,325: BitcoinHeist 20,848 unique anomaly addresses (41,412 rows) + Ransomwhere 4,565 not in BitcoinHeist (11,178 total, 6,613 in BH) + extra_labels_v2 27,994 + extra_labels_v3 124,918; pairwise overlaps 0. Table 3's '20,849' BitcoinHeist count is one more than the unique count.",
+      "evidence": [
+        "data/BitcoinHeistData.csv",
+        "data/external/ransomwhere/ransomwhere.json",
+        "data/external/extra_labels_v2.json",
+        "data/external/extra_labels_v3.json (set unions, W1 audit)"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:228 CHECK (~178,000); Review 'Exact unique anomaly address count'"
+    },
+    {
+      "id": "9c",
+      "question": "Ransomwhere version and count",
+      "answer": "Local export of 11,178 Bitcoin addresses, newest createdAt/updatedAt 2024-10-27T19:06Z (file saved 2026-11-11); 8,240 with transactions, 2,938 without. '10,454' (Cable et al. 2024) is a different, older count and is not this file.",
+      "evidence": [
+        "data/external/ransomwhere/ransomwhere.json"
+      ],
+      "confidence": "high",
+      "closes": "Review round 2 'Ransomwhere count for the version you used'; Table 1/Table 3"
+    },
+    {
+      "id": "9d",
+      "question": "Miner whites: source, and the coinbase / mining-pool rule",
+      "answer": "7,679 miner whites = hard_whites_v3 white_category 'miner', all GraphSense TagPacks: miners.yaml 7,461, miners_additional.yaml 203, walletexplorer.yaml 15 (capped at 3,000 per entity). They are deliberately service-related whites. Block-sampled whites skip only the coinbase transaction of each sampled block; there is no mining-pool detection, so 'mining-pool outputs are never sampled' (D5) overstates: reword to 'coinbase transactions are never sampled; known pool addresses are labelled service whites'.",
+      "evidence": [
+        "data/external/hard_whites_v3.json (white_category, detail, capped)",
+        "index/block_scan.py:74-93 (positions from 1: [0] is the coinbase)",
+        "utils/graph.py:296-299"
+      ],
+      "confidence": "high",
+      "closes": "Review round 2 'Where the miner whites come from'; Paper ^d5"
+    },
+    {
+      "id": "9e",
+      "question": "Real-CATS and Conti counts",
+      "answer": "Real-CATS: 27,147 anomaly labels (extra_labels_v2 source realcats) -> graphs 20,323 / 3,473 / 3,283 (train/valid/test); benign BB.tsv 85,426 exchange-customer labels -> white graphs 65,598 / 7,306 / 7,737. Conti: the repository (Gray et al. 2023, CC BY 4.0) gives 75 ransom-payment addresses, all 75 already in Ransomwhere (family Conti), so it added 0 labels; the family Conti is 72 / 15 / 15 ransomwhereConti graphs.",
+      "evidence": [
+        "split_report.json families by prefix",
+        "data/external/hard_whites_v3.json joined to stems",
+        "index/external_labels.py:53-75, 314-325",
+        "data/external/conti/LICENSE (Attribution 4.0 International)"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:223 CHECK (Conti provenance; drop the Conti row from Table 3); C25"
+    },
+    {
+      "id": "9f",
+      "question": "Conflict rule (address labelled white and anomaly)",
+      "answer": "The code keeps the label that was there first and skips the new one: an anomaly label for an address that is already a white sample is skipped (white kept; 15 in v2, 74 in v3), and hard whites that are labelled anomalies or white samples are skipped (7 / 436). The final tables have 0 white/anomaly overlap. The paper says such an address is 'dropped'.",
+      "evidence": [
+        "index/external_labels.py:319-330, 557-570",
+        "skipped counts in extra_labels_v2.json, extra_labels_v3.json, hard_whites_v3.json"
+      ],
+      "confidence": "high",
+      "closes": "Paper ^d5 wording"
+    },
+    {
+      "id": "9g",
+      "question": "White graphs by kind and the block-sampled count",
+      "answer": "Hard (service-related) whites with graphs: 88,731 of 99,824 (train 71,331, valid 8,521, test 8,879). Other whites: 207,693 graphs, against Table 3's 201,445 block-sampled addresses (difference 6,248 not explained without the scan white lists; to be filled by the meta pass with --white-batches).",
+      "evidence": [
+        "hard_whites_v3.json joined to the split stems (W1 audit)",
+        "split_report.json"
+      ],
+      "confidence": "medium",
+      "closes": "Table 3"
+    },
+    {
+      "id": "10a",
+      "question": "Every test family also in train (split_v4)?",
+      "answer": "Yes, for validation and test: 0 families unseen in train (family_of strips the source prefix). 36 test families have >= 10 graphs.",
+      "evidence": [
+        "data/models/audit/split_v4_audit_noaddr.json (families_unseen_in_train: {})",
+        "split_report.json + evaluation/families.py:33-41"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:296 CHECK"
+    },
+    {
+      "id": "10b",
+      "question": "Split audit facts",
+      "answer": "0 duplicate target addresses across parts, 0 shared transactions, 73,271 pruned train graphs (703,946 transactions), 38 test / 36 validation graphs with a feature vector identical to a training graph, all with the same label. Target exposure was not computed for split_v4 (the audit ran without address scan); the meta pass computes it from the v7 counterparty hashes.",
+      "evidence": [
+        "data/models/audit/split_v4_audit_noaddr.json",
+        "split_report.json pruned"
+      ],
+      "confidence": "high",
+      "closes": "^d15; Paper.md:788 (^l5 target exposure not repeated)"
+    },
+    {
+      "id": "10c",
+      "question": "Are group, component or Louvain ids stored for split_v4?",
+      "answer": "No. split_report.json holds counts only; prune.pkl holds pruned transaction keys per train stem. Within-split components on kept transactions were computed now: test 31,598 components, largest 7,045 graphs (16.1%), effective number 38.5; validation 30,770, largest 9,245 (20.8%), effective 23.1; train largest 100,737 (38.3%). Louvain (same code, run per split) gives groups of at most ~100 graphs (largest 0.23%).",
+      "evidence": [
+        "dataset/split.py:393-433",
+        "reports/w1_components.json",
+        "vm-dev evaluation/graph_meta.py --components-only"
+      ],
+      "confidence": "high",
+      "closes": "plan W1.10, C15, C16"
+    },
+    {
+      "id": "11a",
+      "question": "Hub-count test AP: 0.839 or 0.840?",
+      "answer": "Two stored runs: ablation_counterparty.json variant 'hub' test AP 0.8396 (valid 0.8368) -> 0.840; hub_leak_check.json 'all' test AP 0.8391 (valid 0.8396) -> 0.839. Train-only hub counts: 0.7555. '0.84' covers both.",
+      "evidence": [
+        "data/models/v7/ablation_counterparty.json",
+        "data/models/v7/hub_leak_check.json"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:694 CHECK (hub count)"
+    },
+    {
+      "id": "11b",
+      "question": "'1.5 hops' pilot: the two larger variants",
+      "answer": "hop1 = the existing D2 graphs (AP 0.7015). hop15 = the same graphs plus whole-chain context on every counterparty node (transaction count, lifetime in blocks, hub flag > 200 transactions, known flag; for up to 300 counterparties per graph by in-graph flow) - not a larger graph (AP 0.6858). hop2 = hop15 plus up to 10 transactions of each of the top 30 non-hub counterparties inside [first tx, last tx + 7 days], second-hop transactions held by another split left out (AP 0.7066). 17,250 graphs of non-ransomware categories; test 1,500 anomalies / 3,000 whites; SAGE+AE, family-balanced, epoch by validation macro family AP. Table 14's 'two larger variants' is wrong for hop15, which is an early per-node chain-context pilot that did not help.",
+      "evidence": [
+        "index/pilot.py:1-25",
+        "models/pilot/pilot.json",
+        "data/models/pilot/sage_autoencoder/pilot_hop*/test.jsonl (ap)",
+        "data/models/pilot/pilot_build.log (17,250 graphs)"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:694 CHECK ('1.5 hops'); Table 14 pilot row"
+    },
+    {
+      "id": "12a",
+      "question": "White sampling per block",
+      "answer": "Blocks start..end every `step` per sampling round (base 215,000-556,000 step 7 seed 42; extra rounds with their own steps and seeds 43-56; provider round seed 45). Per block: 16 non-coinbase transactions drawn with Random('white-txs:{height}'); candidates = all input and output addresses of those; labelled addresses excluded; then txs_per_block = 2 addresses drawn with Random('{seed}:{height}').",
+      "evidence": [
+        "index/block_scan.py:43, 74-111",
+        "models/gnn/gine/hyperparams_v8_nc.json dataset.extra_white_samples / provider_whites"
+      ],
+      "confidence": "high",
+      "closes": "appendix; Review 'white sampling per block'"
+    },
+    {
+      "id": "12b",
+      "question": "Louvain / split parameters",
+      "answer": "Bipartite graph of graphs and shared transactions (transactions in >1 graph), unweighted; networkx louvain_communities(seed=42, resolution=1) on the whole graph; communities > 100 graphs re-split by Louvain on their own subgraph with resolution doubling 1 -> 64; groups shuffled with Random(42), sorted by size descending, each assigned to the part with the lowest relative fill over its families and 7 log-4 GEXF file-size buckets (< 16 KiB, 16-64 KiB, ..., >= 16 MiB); targets 0.70/0.15/0.15; validation/test graphs sharing a transaction moved to train (greedy); train graphs pruned of transactions shared with validation/test; train graphs left with none excluded (4,801). Realised 74.9/12.7/12.5%.",
+      "evidence": [
+        "dataset/split.py:72-136, 187-290, 393-433",
+        "data/models/v4/run_v4.sh:45-49 (--seed 42 --strategy balanced --max-group 100)"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:282 CHECK (Louvain weights, resolution, seed, bins, assignment, excluded)"
+    },
+    {
+      "id": "12c",
+      "question": "Graph year and era-neutral weights",
+      "answer": "year = year_med = fractional year (year + yday/366) of the median edge timestamp of the cached record. Era bins: [2009-2012], 2013, ..., 2022, [2023-2026]; unknown year = own bin. Anomalies weight 1; whites weighted anomaly share / white share of their bin within the evaluated set (0 if the bin has no white... / no anomaly).",
+      "evidence": [
+        "models/tabular/features.py:63-65, 90-95",
+        "evaluation/time_match.py:15-41"
+      ],
+      "confidence": "high",
+      "closes": "appendix; C21 (no per-graph weight)"
+    },
+    {
+      "id": "12d",
+      "question": "Tree grid and selected settings",
+      "answer": "HistGradientBoostingClassifier, max_iter 2000, early stopping on 10% (n_iter_no_change 50), sample weights class-balanced x family weight n_f^-0.25 rescaled to mean 1 over anomalies (fb members). Grid: 4 settings for set v1 (lr 0.05/31 leaves/L2 0; 0.05/63/1; 0.1/31/1; 0.03/127/1) and 8 ('wide') for the others (+ 0.02/255/1/min leaf 40; 0.03/127/3/50/max_features 0.7; 0.05/63/3/100/0.5; 0.02/127/0.5/20/0.8). Selected by validation AP; e.g. v_11_0: lr 0.05, 63 leaves, L2 3, min leaf 100, max_features 0.5, 1,028 iterations; v_11_1: lr 0.02, 255 leaves, L2 1, min leaf 40, 574 iterations; v_7_0 (v1): lr 0.1, 31 leaves, L2 1, 1,020 iterations. Full per-member list in reports/appendix_draft.md.",
+      "evidence": [
+        "models/tabular/train_tabular.py:24-39, 98-117",
+        "evaluation/families.py:96-116",
+        "data/models/v*/tabular/*/result.json trials"
+      ],
+      "confidence": "high",
+      "closes": "^m12; appendix"
+    },
+    {
+      "id": "12e",
+      "question": "The 36 families and categories",
+      "answer": "Family = raw label without the source prefix (princetonLocky + ransomwhereLocky = Locky; ransomwhereUnlabeled stays separate; case-sensitive). Category: princeton/montreal/padua/ransomwhere/conti/ofac -> ransomware, sanction -> sanctions, realcats/wyb/graphsense via index.external_labels tables. 36 families have >= 10 test graphs.",
+      "evidence": [
+        "evaluation/families.py:18-67"
+      ],
+      "confidence": "high",
+      "closes": "appendix"
+    },
+    {
+      "id": "12f",
+      "question": "The 10 false-alarm rates of Figure 7",
+      "answer": "0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5 (the caption says 0.1%-5%).",
+      "evidence": [
+        "report/paper_notes_data.py:69"
+      ],
+      "confidence": "high",
+      "closes": "Figure 7 caption; C27"
+    },
+    {
+      "id": "12g",
+      "question": "Bootstrap type of the published intervals",
+      "answer": "Not recoverable from the repo: no bootstrap code or output exists (the intervals came from a lost scratchpad script). W5 reproduced e_8_1 - e_7_0 = +0.0141 [0.0120, 0.0161] with a 1,000-resample paired percentile bootstrap.",
+      "evidence": [
+        "grep -r bootstrap over *.py/*.sh: no match",
+        "reports/xval/W5_findings.md \u00a73"
+      ],
+      "confidence": "high",
+      "closes": "^x4; C14"
+    },
+    {
+      "id": "12h",
+      "question": "Graph-level feature definitions and v4a",
+      "answer": "In models/tabular/features.py: v1 = 34 VISIBLE columns (record_features), v2 = +31 (EXTRA_V2), v3 = +17 (EXTRA_V3) = 82, v4 = +18 cd_ = 100, v5 = +15 cs_ = 115, v4a = v3 + 21 ca_ = 103 (as-of degree + mean log age). Natural logs; GNN input = signed log1p, NaN -> 0. 'Time to empty' = drain_lag_log (v3). Listed column by column in reports/appendix_draft.md.",
+      "evidence": [
+        "models/tabular/features.py:22-60, 126-133, 236-320, 331-345"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:351 CHECK (Table 7 definitions)"
+    },
+    {
+      "id": "13",
+      "question": "Cost of a re-drawn split",
+      "answer": "About 3-3.5 h per split for tree models on sets v1/v3: balanced_split 0.5-1 h CPU from cache index transaction sets; hard links ~10 min; pruned records ~1.3 h of disk (68.6k pruned records took ~78 min in the split_v4 build, reading each GEXF only up to <edges>); feature rows 0.3-0.7 h; audit and trees < 0.5 h. About 6 disk-slot hours for three splits. Must use a new cache root (hard-linked base records, own index.pkl) so cache_v4 is not written. Sets v4/v5 need a counterparty re-extraction (221 min GEXF pass per split) and stay out.",
+      "evidence": [
+        "data/models/v4/build_cache.log:907-945, build_cache_r2.log:11-39",
+        "dataset/graph_cache.py:338-348, 420-436",
+        "data/models/v4/pipeline_v4.log (split 65 min)",
+        "data/models/v7/extract_counterparties.log"
+      ],
+      "confidence": "medium",
+      "closes": "C23"
+    },
+    {
+      "id": "x1",
+      "question": "Is the Conti leak used as a source? (licence question)",
+      "answer": "Not as a label source: see 9e. The Conti payment data is CC BY 4.0 and contributed no address; the family Conti comes from Ransomwhere. Drop 'Conti payments' from Table 3.",
+      "evidence": [
+        "index/external_labels.py:314-325",
+        "data/external/conti/LICENSE, README.md"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:223 CHECK; Review 'Conti leak payments'"
+    },
+    {
+      "id": "x2",
+      "question": "BitMEX 336,000",
+      "answer": "hard_whites_v3.json capped['exchange:bitmex'] = {available 335,932, kept 3,000}: the figure is the size of the tag pack, not a proof-of-reserves count (W5).",
+      "evidence": [
+        "data/external/hard_whites_v3.json 'capped'",
+        "reports/xval/W5_findings.md \u00a76"
+      ],
+      "confidence": "high",
+      "closes": "Paper.md:223 CHECK (BitMEX source)"
+    }
+  ]
+}

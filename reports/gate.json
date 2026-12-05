@@ -1,0 +1,326 @@
+{
+ "protocol": "legacy (StratifiedKFold 5, shuffle, random_state 42; clip 1e-6 for ensembles; raw scores for single models); gate-mode fallbacks for years and no-overlap",
+ "tolerance_vs_stored": 1e-06,
+ "provenance": {
+  "code": "/home/sempai/Projects/vm-dev",
+  "commit": "23fb41ada6d8bdecda83b26371f3c016cd492baf",
+  "evaluation_dirty": true,
+  "cwd": "/home/sempai/Projects/validation-model",
+  "time": "2026-12-05T23:34:42+0200",
+  "python": "3.14.7"
+ },
+ "models": {
+  "e_8_1": {
+   "kind": "ensemble",
+   "checks": {
+    "ap": {
+     "paper": "0.862",
+     "stored": 0.8617105530903495,
+     "recomputed": 0.8617105530903495,
+     "status": "PASS"
+    },
+    "roc_auc": {
+     "paper": "0.955",
+     "stored": 0.9554762438290724,
+     "recomputed": 0.9554762438290724,
+     "status": "PASS"
+    },
+    "flagged_anomalies": {
+     "paper": "3859",
+     "stored": 3859,
+     "recomputed": 3859.0,
+     "status": "PASS"
+    },
+    "false_alarms": {
+     "paper": "332",
+     "stored": 332,
+     "recomputed": 332.0,
+     "status": "PASS"
+    },
+    "era_neutral_ap": {
+     "paper": "0.845",
+     "stored": 0.8446443646016254,
+     "recomputed": 0.8446443646016254,
+     "status": "PASS"
+    },
+    "no_overlap_ap": {
+     "paper": null,
+     "stored": 0.8665859599372285,
+     "recomputed": 0.8665859599372285,
+     "status": "PASS"
+    },
+    "ap_without_dominant": {
+     "paper": "0.738",
+     "stored": 0.7380523521965918,
+     "recomputed": 0.7380523521965918,
+     "status": "PASS"
+    },
+    "macro_family_ap": {
+     "paper": "0.21",
+     "stored": 0.2093078087446583,
+     "recomputed": 0.2093078087446583,
+     "status": "PASS"
+    }
+   },
+   "extra": {
+    "max_abs_diff_refit_vs_stored_test_scores": 0.0,
+    "threshold": {
+     "paper": null,
+     "stored": 0.651134331541176,
+     "recomputed": 0.651134331541176,
+     "status": "PASS"
+    },
+    "review_threshold": {
+     "paper": null,
+     "stored": 0.1154842193405263,
+     "recomputed": 0.1154842193405263,
+     "status": "PASS"
+    },
+    "valid_oof_ap": {
+     "paper": null,
+     "stored": 0.8651050489769019,
+     "recomputed": 0.8651050489769019,
+     "status": "PASS"
+    },
+    "weights": {
+     "sage_autoencoder_nc": 0.1764,
+     "gine_nc": 0.2952,
+     "tabular_f3": -0.1068,
+     "tabular_f3_fb": -0.0382,
+     "tabular": 0.0374,
+     "tabular_f4": 0.0214,
+     "tabular_f4_fb": 0.0458,
+     "tabular_f5": 0.3726,
+     "tabular_f5_fb": 0.0991
+    }
+   },
+   "status": "PASS"
+  },
+  "e_6_1": {
+   "kind": "ensemble",
+   "checks": {
+    "ap": {
+     "paper": "0.836",
+     "stored": 0.8356399533329225,
+     "recomputed": 0.8356399533329225,
+     "status": "PASS"
+    },
+    "roc_auc": {
+     "paper": "0.946",
+     "stored": 0.9462893856037516,
+     "recomputed": 0.9462893856037516,
+     "status": "PASS"
+    },
+    "flagged_anomalies": {
+     "paper": null,
+     "stored": 3542,
+     "recomputed": 3542.0,
+     "status": "PASS"
+    },
+    "false_alarms": {
+     "paper": null,
+     "stored": 311,
+     "recomputed": 311.0,
+     "status": "PASS"
+    },
+    "era_neutral_ap": {
+     "paper": "0.813",
+     "stored": 0.8128202726360328,
+     "recomputed": 0.8128202726360328,
+     "status": "PASS"
+    },
+    "no_overlap_ap": {
+     "paper": null,
+     "stored": null,
+     "recomputed": 0.8514920188691248,
+     "status": "REPORTED"
+    },
+    "ap_without_dominant": {
+     "paper": null,
+     "stored": 0.6924143566141079,
+     "recomputed": 0.6924143566141079,
+     "status": "PASS"
+    },
+    "macro_family_ap": {
+     "paper": null,
+     "stored": 0.18992191211049447,
+     "recomputed": 0.18992191211049447,
+     "status": "PASS"
+    }
+   },
+   "extra": {
+    "max_abs_diff_refit_vs_stored_test_scores": 0.0,
+    "threshold": {
+     "paper": null,
+     "stored": 0.6708858135115314,
+     "recomputed": 0.6708858135115314,
+     "status": "PASS"
+    },
+    "review_threshold": {
+     "paper": null,
+     "stored": 0.10007496879908866,
+     "recomputed": 0.10007496879908866,
+     "status": "PASS"
+    },
+    "valid_oof_ap": {
+     "paper": null,
+     "stored": 0.8419025122693606,
+     "recomputed": 0.8419025122693606,
+     "status": "PASS"
+    },
+    "weights": {
+     "sage_autoencoder_f3": 0.0261,
+     "gine_f3": 0.2861,
+     "tabular_f3": -0.0962,
+     "tabular_f3_fb": -0.1565,
+     "tabular": 0.0374,
+     "tabular_f4a": 0.4681,
+     "tabular_f4a_fb": 0.3849
+    }
+   },
+   "status": "PASS"
+  },
+  "e_7_0": {
+   "kind": "ensemble",
+   "checks": {
+    "ap": {
+     "paper": "0.848",
+     "stored": 0.8476125354268128,
+     "recomputed": 0.8476125354268128,
+     "status": "PASS"
+    },
+    "roc_auc": {
+     "paper": "0.950",
+     "stored": 0.9503834603526577,
+     "recomputed": 0.9503834603526577,
+     "status": "PASS"
+    },
+    "flagged_anomalies": {
+     "paper": null,
+     "stored": 3753,
+     "recomputed": 3753.0,
+     "status": "PASS"
+    },
+    "false_alarms": {
+     "paper": null,
+     "stored": 357,
+     "recomputed": 357.0,
+     "status": "PASS"
+    },
+    "era_neutral_ap": {
+     "paper": null,
+     "stored": 0.8275766960596688,
+     "recomputed": 0.8275766960596688,
+     "status": "PASS"
+    },
+    "no_overlap_ap": {
+     "paper": null,
+     "stored": 0.8596368782464745,
+     "recomputed": 0.8596368782464745,
+     "status": "PASS"
+    },
+    "ap_without_dominant": {
+     "paper": null,
+     "stored": 0.7143624978859504,
+     "recomputed": 0.7143624978859504,
+     "status": "PASS"
+    },
+    "macro_family_ap": {
+     "paper": null,
+     "stored": 0.20723132758325014,
+     "recomputed": 0.20723132758325014,
+     "status": "PASS"
+    }
+   },
+   "extra": {
+    "max_abs_diff_refit_vs_stored_test_scores": 0.0,
+    "threshold": {
+     "paper": null,
+     "stored": 0.6517235128720861,
+     "recomputed": 0.6517235128720861,
+     "status": "PASS"
+    },
+    "review_threshold": {
+     "paper": null,
+     "stored": 0.10614194726003814,
+     "recomputed": 0.10614194726003814,
+     "status": "PASS"
+    },
+    "valid_oof_ap": {
+     "paper": null,
+     "stored": 0.8513549558151192,
+     "recomputed": 0.8513549558151192,
+     "status": "PASS"
+    },
+    "weights": {
+     "sage_autoencoder_f3": 0.0004,
+     "gine_f3": 0.2677,
+     "tabular_f3": -0.148,
+     "tabular_f3_fb": -0.1224,
+     "tabular": 0.0125,
+     "tabular_f4": 0.1309,
+     "tabular_f4_fb": 0.0264,
+     "tabular_f5": 0.5766,
+     "tabular_f5_fb": 0.2154
+    }
+   },
+   "status": "PASS"
+  },
+  "gine_v_12_0": {
+   "kind": "single",
+   "checks": {
+    "ap": {
+     "paper": "0.847",
+     "stored": 0.847243003510213,
+     "recomputed": 0.847243003510213,
+     "status": "PASS"
+    },
+    "roc_auc": {
+     "paper": "0.949",
+     "stored": 0.948544124651384,
+     "recomputed": 0.948544124651384,
+     "status": "PASS"
+    },
+    "flagged_anomalies": {
+     "paper": null,
+     "stored": null,
+     "recomputed": 3624.0,
+     "status": "REPORTED"
+    },
+    "false_alarms": {
+     "paper": null,
+     "stored": null,
+     "recomputed": 277.0,
+     "status": "REPORTED"
+    },
+    "era_neutral_ap": {
+     "paper": "0.831",
+     "stored": 0.8311177876776589,
+     "recomputed": 0.8311177876776589,
+     "status": "PASS"
+    },
+    "no_overlap_ap": {
+     "paper": "0.855",
+     "stored": 0.8550484447353008,
+     "recomputed": 0.8550484447353008,
+     "status": "PASS"
+    },
+    "ap_without_dominant": {
+     "paper": null,
+     "stored": null,
+     "recomputed": 0.7106182719344627,
+     "status": "REPORTED"
+    },
+    "macro_family_ap": {
+     "paper": null,
+     "stored": null,
+     "recomputed": 0.18399913141953217,
+     "status": "REPORTED"
+    }
+   },
+   "extra": {},
+   "status": "PASS"
+  }
+ },
+ "verdict": "PASS"
+}
