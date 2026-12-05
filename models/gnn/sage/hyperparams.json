@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "version": "v_4_0_fb"
+  },
+  "dataset": {
+    "dataset_fraction": 1,
+    "edge_time_feature": "time_of_day",
+    "train": "./data/assets/v2/split_all/train",
+    "valid": "./data/assets/v2/split_all/valid",
+    "test": "./data/assets/v2/split_all/test",
+    "node_features": "typed",
+    "edge_direction": "both",
+    "cache_dir": "./data/assets/v2/cache",
+    "max_tx_fanout": 100,
+    "cache_workers": 8,
+    "raw_dataset": "./data/assets/v2/graphs",
+    "raw_dataset_csv": "./data/BitcoinHeistData.csv",
+    "end_block": 556000,
+    "start_block": 215000,
+    "step": 7,
+    "txs_per_block": 2,
+    "max_transactions_per_address": 1000,
+    "seed": 42,
+    "source": "local",
+    "extra_labels": [
+      {
+        "path": "./data/external/ransomwhere/ransomwhere.json",
+        "format": "ransomwhere",
+        "prefix": "ransomwhere"
+      }
+    ],
+    "extra_white_samples": [
+      {
+        "name": "2013_2018_b",
+        "start_block": 215003,
+        "end_block": 556000,
+        "step": 113,
+        "txs_per_block": 2,
+        "seed": 43
+      },
+      {
+        "name": "2019_2024",
+        "start_block": 556000,
+        "end_block": 877000,
+        "step": 153,
+        "txs_per_block": 2,
+        "seed": 44
+      }
+    ],
+    "provider_whites": {
+      "samples": [
+        {
+          "name": "2019_2024_b",
+          "start_block": 556077,
+          "end_block": 877000,
+          "step": 153,
+          "txs_per_block": 2,
+          "seed": 45
+        }
+      ],
+      "providers": [
+        "https://mempool.space/api",
+        "https://blockstream.info/api"
+      ],
+      "requests_per_second": 2.0,
+      "end_block": 975359
+    },
+    "node": {
+      "bitcoind_url": "http://127.0.0.1:8332",
+      "electrs_address": "127.0.0.1:50001",
+      "bitcoin_conf": "/mnt/mydrive/bitcoin/bitcoin.conf",
+      "workers": 8,
+      "rpc_batch_size": 200,
+      "timeout": 120
+    },
+    "scan": {
+      "workers": 10,
+      "chunk_size": 25,
+      "end_block": null,
+      "checkpoint_dir": "./data/assets/v2/scan",
+      "extra_output_dirs": [
+        "./data/assets/v2_ssd/graphs"
+      ],
+      "extra_reserve_gb": 30,
+      "topup_checkpoint_dir": "./data/assets/v2/scan_topup"
+    }
+  },
+  "model": {
+    "architecture": "graph_sage",
+    "hidden_channels": 128,
+    "num_layers": 3,
+    "dropout": 0.3,
+    "pooling": [
+      "mean",
+      "max",
+      "target"
+    ],
+    "edge_features_to_nodes": true,
+    "aggr": "mean"
+  },
+  "training": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "clipnorm": 1.0,
+    "batch_size": 64,
+    "max_nodes_per_batch": 150000,
+    "epochs_number": 60,
+    "validation_split": 0.3,
+    "seed": 42,
+    "class_weighted_loss": true,
+    "monitor": "val_macro_family_ap",
+    "monitor_mode": "max",
+    "early_stopping_patience": 10,
+    "lr_scheduler": {
+      "factor": 0.5,
+      "patience": 3,
+      "min_lr": 1e-05
+    },
+    "num_workers": 6,
+    "preload": false,
+    "checkpoint_dir": "./data/models/sage",
+    "resume": true,
+    "log_every": 200,
+    "verbose": 1,
+    "family_balance": {
+      "power": 0.5,
+      "cap": null
+    }
+  },
+  "testing": {
+    "batch_size": 64,
+    "verbose": 1,
+    "show_plots": false,
+    "model_path": "./data/models/sage/v_4_0_fb/best.pt",
+    "anomaly_threshold": "auto"
+  },
+  "evaluation": {
+    "dominant_families": [
+      "Cerber",
+      "Locky"
+    ],
+    "min_family_count": 10,
+    "holdout_groups": [
+      [
+        "Cerber"
+      ],
+      [
+        "Locky"
+      ],
+      [
+        "CryptoWall",
+        "CryptoLocker",
+        "CryptXXX"
+      ],
+      [
+        "source:ransomwhere",
+        "-Locky"
+      ]
+    ],
+    "holdout_version_prefix": "holdout"
+  }
+}

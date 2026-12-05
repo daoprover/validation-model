@@ -1,30 +1,27 @@
-import torch
-from torch_geometric.nn import SAGEConv, global_max_pool
-import torch.nn as nn
-import torch.nn.functional as F
+"""GraphSAGE graph classifier on the shared residual body (``models/gnn/base.py``).
 
-class GraphSAGE(torch.nn.Module):
-    def __init__(self, in_channels, edge_in_channels, num_classes=2):
-        super(GraphSAGE, self).__init__()
-        self.conv1 = SAGEConv(in_channels, 16)
-        self.conv2 = SAGEConv(16, 16)
-        self.fc1 = torch.nn.Linear(16, 32)
-        self.fc2 = torch.nn.Linear(32, num_classes)
-        self.dropout = torch.nn.Dropout(p=0.3)
-        self.norm1 = nn.LayerNorm(16)
-        self.norm2 = nn.LayerNorm(32)
+Fixes over the first prototype: edge features were passed to ``SAGEConv`` as
+its ``size`` argument (SAGEConv has no edge-feature input) and inputs were 2
+random features; now edge features reach the nodes as inputs
+(``edge_features_to_nodes``) and the real 7 node features are used.
+"""
 
-    def forward(self, data):
-        x, edge_index, edge_attr, batch = data.x, data.edge_index, data.edge_attr, data.batch
-        x = self.conv1(x, edge_index, edge_attr)
-        x = F.relu(x)
-        x = self.norm1(x)
-        x = self.conv2(x, edge_index, edge_attr)
-        x = F.relu(x)
-        x = global_max_pool(x, batch)  # Global max pooling
-        x = self.fc1(x)
-        x = self.norm2(x)
-        x = F.relu(x)
-        x = self.dropout(x)
-        x = self.fc2(x)
-        return F.log_softmax(x, dim=1)
+from torch_geometric.nn import SAGEConv
+
+from models.gnn.base import POOLINGS, ResidualGraphClassifier
+
+
+class GraphSAGE(ResidualGraphClassifier):
+    def __init__(self, in_channels, edge_in_channels, num_classes=2, hidden_channels=128, num_layers=3,
+                 dropout=0.3, pooling=POOLINGS, aggr="mean", edge_features_to_nodes=True, graph_feature_channels=0):
+        self.aggr = aggr
+        super().__init__(in_channels, edge_in_channels, hidden_channels, num_classes=num_classes,
+                         num_layers=num_layers, dropout=dropout, pooling=pooling,
+                         edge_features_to_nodes=edge_features_to_nodes,
+                         graph_feature_channels=graph_feature_channels)
+
+    def build_conv(self, width, edge_in_channels):
+        return SAGEConv(width, width, aggr=self.aggr)
+
+    def convolve(self, conv, x, edge_index, edge_attr):
+        return conv(x, edge_index)

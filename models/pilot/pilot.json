@@ -1,0 +1,43 @@
+{
+  "source_hyperparams": "models/gnn/encoder/hyperparams_v2.json",
+  "output_root": "/media/sempai/data/validation-model/pilot",
+  "hop1_root": "./data/assets/v2/pilot_hop1",
+  "sizes": {
+    "train": [
+      3500,
+      7000
+    ],
+    "valid": [
+      750,
+      1500
+    ],
+    "test": [
+      1500,
+      3000
+    ]
+  },
+  "anomaly_categories": [
+    "scam",
+    "extortion",
+    "illicit_service",
+    "theft",
+    "ransomware_reported",
+    "sanctions",
+    "terrorism"
+  ],
+  "white_lists": "./data/assets/v2/scan_topup2/white_20*_v2.json",
+  "max_graph_nodes": 20000,
+  "stats_per_graph": 300,
+  "counterparties": 30,
+  "per_counterparty": 10,
+  "window_days": 7,
+  "hub_limit": 200,
+  "seed": 42,
+  "workers": 6,
+  "scan": {
+    "start_block": 0,
+    "end_block": 975359,
+    "workers": 8,
+    "chunk_size": 25
+  }
+}

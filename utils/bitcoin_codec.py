@@ -107,6 +107,69 @@ def script_to_address(script, hrp="bc"):
     return None
 
 
+def _base58check_decode(address):
+    number = 0
+    for char in address:
+        index = _BASE58_ALPHABET.find(char)
+        if index < 0:
+            return None
+        number = number * 58 + index
+    body = number.to_bytes((number.bit_length() + 7) // 8, "big")
+    data = b"\0" * (len(address) - len(address.lstrip("1"))) + body
+    if len(data) < 5 or double_sha256(data[:-4])[:4] != data[-4:]:
+        return None
+    return data[:-4]
+
+
+def _segwit_decode(hrp, address):
+    address = address.lower()
+    separator = address.rfind("1")
+    if address[:separator] != hrp or len(address) - separator < 7:
+        return None
+    try:
+        data = [_BECH32_CHARSET.index(char) for char in address[separator + 1:]]
+    except ValueError:
+        return None
+    witness_version = data[0]
+    constant = _BECH32_CONST if witness_version == 0 else _BECH32M_CONST
+    if _bech32_polymod(_hrp_expand(hrp) + data) != constant:
+        return None
+    accumulator, bits, program = 0, 0, []
+    for value in data[1:-6]:
+        accumulator = (accumulator << 5) | value
+        bits += 5
+        if bits >= 8:
+            bits -= 8
+            program.append((accumulator >> bits) & 0xFF)
+    if bits >= 5 or (accumulator & ((1 << bits) - 1)):
+        return None
+    return witness_version, bytes(program)
+
+
+def address_to_script(address, hrp="bc"):
+    """Output script of a mainnet address (inverse of ``script_to_address``); ``None`` if invalid."""
+    if not address:
+        return None
+    if address.lower().startswith(hrp + "1"):
+        decoded = _segwit_decode(hrp, address)
+        if decoded is None:
+            return None
+        witness_version, program = decoded
+        if not 2 <= len(program) <= 40 or (witness_version == 0 and len(program) not in (20, 32)) \
+                or witness_version > 16:
+            return None
+        script = bytes([0x50 + witness_version if witness_version else 0x00, len(program)]) + program
+        return script if script_to_address(script, hrp) == address.lower() else None
+    payload = _base58check_decode(address)
+    if payload is None or len(payload) != 21:
+        return None
+    if payload[0] == 0x00:
+        return b"\x76\xa9\x14" + payload[1:] + b"\x88\xac"
+    if payload[0] == 0x05:
+        return b"\xa9\x14" + payload[1:] + b"\x87"
+    return None
+
+
 # --- block parsing ----------------------------------------------------------
 
 class RawTransaction:

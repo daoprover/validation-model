@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "version": "topup_v6",
+    "note": "v6 train-only augmentation: co-spend neighbours of weak-category train anomalies (data/external/cospend_labels_v6.json) and capped graphs (first 1000 txs) for anomaly addresses over the transaction limit. No new white samples."
+  },
+  "dataset": {
+    "dataset_fraction": 1,
+    "edge_time_feature": "time_of_day",
+    "train": "./data/assets/v2/split_v2/train",
+    "valid": "./data/assets/v2/split_v2/valid",
+    "test": "./data/assets/v2/split_v2/test",
+    "node_features": "typed",
+    "edge_direction": "both",
+    "cache_dir": "/media/sempai/data/validation-model/v2/cache",
+    "max_tx_fanout": 100,
+    "cache_workers": 8,
+    "raw_dataset": "./data/assets/v2/graphs",
+    "raw_dataset_csv": "./data/BitcoinHeistData.csv",
+    "end_block": 556000,
+    "start_block": 215000,
+    "step": 7,
+    "txs_per_block": 2,
+    "max_transactions_per_address": 1000,
+    "seed": 42,
+    "source": "local",
+    "extra_labels": [
+      {
+        "path": "./data/external/ransomwhere/ransomwhere.json",
+        "format": "ransomwhere",
+        "prefix": "ransomwhere"
+      },
+      {
+        "path": "./data/external/extra_labels_v2.json",
+        "format": "labels_json"
+      },
+      {
+        "path": "./data/external/extra_labels_v3.json",
+        "format": "labels_json"
+      },
+      {
+        "path": "./data/external/cospend_labels_v6.json",
+        "format": "labels_json"
+      }
+    ],
+    "extra_white_samples": [],
+    "provider_whites": {
+      "samples": [
+        {
+          "name": "2019_2024_b",
+          "start_block": 556077,
+          "end_block": 877000,
+          "step": 153,
+          "txs_per_block": 2,
+          "seed": 45
+        }
+      ],
+      "providers": [
+        "https://mempool.space/api",
+        "https://blockstream.info/api"
+      ],
+      "requests_per_second": 2.0,
+      "end_block": 975359
+    },
+    "node": {
+      "bitcoind_url": "http://127.0.0.1:8332",
+      "electrs_address": "127.0.0.1:50001",
+      "bitcoin_conf": "/mnt/mydrive/bitcoin/bitcoin.conf",
+      "workers": 8,
+      "rpc_batch_size": 200,
+      "timeout": 120
+    },
+    "scan": {
+      "workers": 10,
+      "chunk_size": 25,
+      "end_block": 975359,
+      "checkpoint_dir": "./data/assets/v2/scan",
+      "extra_output_dirs": [
+        "./data/assets/v2_ssd/graphs"
+      ],
+      "extra_reserve_gb": 30,
+      "topup_checkpoint_dir": "./data/assets/v2/scan_topup4",
+      "capped_anomalies": true
+    },
+    "extra_white_labels": []
+  },
+  "model": {
+    "architecture": "graph_sage",
+    "hidden_channels": 128,
+    "num_layers": 3,
+    "dropout": 0.3,
+    "pooling": [
+      "mean",
+      "max",
+      "target"
+    ],
+    "edge_features_to_nodes": true,
+    "aggr": "mean"
+  },
+  "training": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "clipnorm": 1.0,
+    "batch_size": 64,
+    "max_nodes_per_batch": 150000,
+    "epochs_number": 60,
+    "validation_split": 0.3,
+    "seed": 42,
+    "class_weighted_loss": true,
+    "monitor": "val_macro_family_ap",
+    "monitor_mode": "max",
+    "early_stopping_patience": 10,
+    "lr_scheduler": {
+      "factor": 0.5,
+      "patience": 3,
+      "min_lr": 1e-05
+    },
+    "num_workers": 4,
+    "preload": false,
+    "checkpoint_dir": "./data/models/v2/sage",
+    "resume": true,
+    "log_every": 200,
+    "verbose": 1,
+    "family_balance": {
+      "power": 0.5,
+      "cap": null
+    }
+  },
+  "testing": {
+    "batch_size": 64,
+    "verbose": 1,
+    "show_plots": false,
+    "model_path": "./data/models/v2/sage/v_5_0/best.pt",
+    "anomaly_threshold": "auto"
+  },
+  "evaluation": {
+    "dominant_families": [
+      "Cerber",
+      "Locky"
+    ],
+    "min_family_count": 10,
+    "holdout_groups": [
+      [
+        "category:scam"
+      ],
+      [
+        "category:extortion"
+      ],
+      [
+        "category:illicit_service"
+      ],
+      [
+        "category:theft"
+      ],
+      [
+        "Cerber",
+        "Locky"
+      ],
+      [
+        "source:ransomwhere",
+        "-Locky"
+      ]
+    ],
+    "holdout_version_prefix": "holdout"
+  }
+}

@@ -31,23 +31,45 @@ class Tester:
             preds = out.argmax(dim=1)
         return prob, preds
 
-    def test(self, loader: DataLoader, label_encoder: LabelEncoder, show_plots=False):
+    def scores(self, loader: DataLoader):
+        """``(labels, probabilities)`` for every graph of ``loader``, in loader order."""
         if len(loader.dataset) == 0:
             raise ValueError("Cannot evaluate an empty dataset")
-        correct = 0
-        all_preds = []
-        all_labels = []
-        all_probs = []
+        all_labels, all_probs = [], []
         with torch.no_grad():
             for data in loader:
                 data = data.to(self.device)
-                out = self.model(data)
-                prob, preds = self._probs_and_preds(out)
-                y = data.y.view(-1).long()
-                correct += int((preds == y).sum())
-                all_preds.extend(preds.cpu().numpy())
-                all_labels.extend(y.cpu().numpy())
-                all_probs.extend(prob.cpu().numpy())
+                prob, _ = self._probs_and_preds(self.model(data))
+                all_labels.append(data.y.view(-1).long().cpu())
+                all_probs.append(prob.cpu())
+        return torch.cat(all_labels).numpy(), torch.cat(all_probs).numpy()
+
+    @staticmethod
+    def predict(probs, anomaly_id, anomaly_threshold=None):
+        """Class ids: argmax, or ``anomaly`` whenever its probability is at least ``anomaly_threshold``."""
+        probs = np.asarray(probs)
+        if anomaly_threshold is None:
+            return probs.argmax(axis=1)
+        if probs.shape[1] != 2:
+            raise ValueError("anomaly_threshold needs exactly two classes")
+        return np.where(probs[:, anomaly_id] >= anomaly_threshold, anomaly_id, 1 - anomaly_id)
+
+    def test(self, loader: DataLoader, label_encoder: LabelEncoder, show_plots=False, anomaly_threshold=None,
+             raw_labels=None, dominant_families=("Cerber", "Locky"), min_family_count=10):
+        """Test metrics; with ``raw_labels`` (family labels in loader order) also a per-family report."""
+        labels, probs = self.scores(loader)
+        anomaly_id = int(label_encoder.transform(["anomaly"])[0]) if "anomaly" in label_encoder.classes_ else None
+        if anomaly_threshold is not None and anomaly_id is None:
+            raise ValueError("anomaly_threshold needs an 'anomaly' class")
+        if probs.ndim == 2 and probs.shape[1] > 1:
+            preds = self.predict(probs, anomaly_id, anomaly_threshold)
+        else:
+            preds = (probs.reshape(-1) > 0.5).astype(int)
+        all_labels, all_preds, all_probs = labels.tolist(), preds.tolist(), probs
+        correct = int((preds == labels).sum())
+        if anomaly_threshold is not None:
+            self.logger.info("Anomaly threshold: %.4f (anomaly when its probability is at least this)",
+                             anomaly_threshold)
 
         accuracy = correct / len(loader.dataset)
         balanced_accuracy = balanced_accuracy_score(all_labels, all_preds)
@@ -88,12 +110,12 @@ class Tester:
             return {
                 "accuracy": accuracy,
                 "balanced_accuracy": balanced_accuracy,
+                "anomaly_threshold": anomaly_threshold,
                 "confusion_matrix": cm.tolist(),
                 "roc_auc": None,
                 "average_precision": None,
             }
 
-        anomaly_id = int(label_encoder.transform(["anomaly"])[0])
         anomaly_scores = all_probs[:, anomaly_id]
         y_true_anomaly = (all_labels_np == anomaly_id).astype(int)
         y_pred_anomaly = (np.array(all_preds) == anomaly_id).astype(int)
@@ -118,7 +140,19 @@ class Tester:
             plt.legend()
             plt.show()
             plt.close()
+        families = None
+        if raw_labels is not None:
+            from evaluation.families import WHITE, family_report, format_report
+
+            if len(raw_labels) != len(labels) or any(
+                    (label == anomaly_id) != (raw != WHITE) for label, raw in zip(labels, raw_labels)):
+                raise ValueError("Family labels are not aligned with the loader order")
+            families = family_report(raw_labels, anomaly_scores,
+                                     0.5 if anomaly_threshold is None else anomaly_threshold,
+                                     dominant_families, min_family_count)
+            self.logger.info("Per-family results:\n%s", format_report(families))
         return {
+            "families": families,
             "accuracy": accuracy,
             "balanced_accuracy": balanced_accuracy,
             "anomaly_precision": float(precision),
@@ -126,5 +160,6 @@ class Tester:
             "anomaly_f1": float(f1),
             "roc_auc": roc_auc,
             "average_precision": average_precision,
+            "anomaly_threshold": anomaly_threshold,
             "confusion_matrix": cm.tolist(),
         }

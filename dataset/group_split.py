@@ -3,6 +3,8 @@
 import random
 from collections import Counter, defaultdict
 
+MAX_SPLIT_TRIES = 512
+
 
 def grouped_train_validation_split(indices, labels, transaction_sets, validation_fraction, seed):
     """Split graphs while keeping every shared transaction in one partition."""
@@ -53,7 +55,10 @@ def grouped_train_validation_split(indices, labels, transaction_sets, validation
     rng = random.Random(seed)
     best = None
 
-    for _ in range(max(128, len(grouped_positions) * 8)):
+    # At least 128 tries, 8 per group, but no more than 512: each try is O(N),
+    # so 100k graphs would otherwise take ~10^10 steps. Splits of up to 64
+    # groups are unaffected by the cap.
+    for _ in range(min(max(128, len(grouped_positions) * 8), max(128, MAX_SPLIT_TRIES))):
         candidate_groups = list(grouped_positions)
         rng.shuffle(candidate_groups)
         validation_positions = []

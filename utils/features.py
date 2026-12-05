@@ -90,11 +90,49 @@ def model_edge_feature_vector(attrs, reference_time):
     ]
 
 
-def model_edge_feature_vectors(graph):
-    """Model edge features for every edge of a networkx graph, in edge order."""
+EDGE_TIME_FEATURES = ("time_of_day", "relative", "both")
+
+
+def edge_feature_dim(time_feature="relative"):
+    """Width of the vectors ``model_edge_feature_vectors`` returns for ``time_feature``."""
+    return {"time_of_day": 3 + 4, "relative": 4, "both": 4 + 4}[time_feature]
+
+
+def time_of_day_one_hot(timestamp):
+    """One-hot of the paper's UTC time-of-day label (morning, afternoon, evening, night).
+
+    A missing or non-positive timestamp gives all zeros instead of "night".
+    """
+    one_hot = [0.0] * 4
+    if _as_float(timestamp) > 0:
+        one_hot[timestamp_bucket(timestamp)] = 1.0
+    return one_hot
+
+
+def model_edge_feature_vectors(graph, time_feature="relative"):
+    """Model edge features for every edge of a networkx graph, in edge order.
+
+    ``time_feature`` selects how the transaction time enters the model:
+
+    - ``"time_of_day"``: log amount, fee, size + one-hot of the time-of-day
+      label (6-hour UTC buckets, as in the paper);
+    - ``"relative"``: log amount, fee, size + log seconds since the graph's
+      first transaction;
+    - ``"both"``: the relative vector followed by the time-of-day one-hot.
+    """
+    if time_feature not in EDGE_TIME_FEATURES:
+        raise ValueError(f"time_feature must be one of {EDGE_TIME_FEATURES}, got {time_feature!r}")
     edge_attrs = [attrs for _, _, attrs in graph.edges(data=True)]
     reference_time = graph_reference_time(edge_attrs)
-    return [model_edge_feature_vector(attrs, reference_time) for attrs in edge_attrs]
+    vectors = []
+    for attrs in edge_attrs:
+        relative = model_edge_feature_vector(attrs, reference_time)
+        if time_feature == "relative":
+            vectors.append(relative)
+            continue
+        one_hot = time_of_day_one_hot(edge_feature_vector(attrs)[3])
+        vectors.append(relative[:3] + one_hot if time_feature == "time_of_day" else relative + one_hot)
+    return vectors
 
 
 def timestamp_bucket(timestamp):

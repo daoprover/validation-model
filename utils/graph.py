@@ -5,6 +5,35 @@ from collections import defaultdict
 import networkx as nx
 
 
+def _tolerant_integer(value):
+    """``int`` when the text is an integer, else ``float``.
+
+    ``nx.write_gexf`` declares an attribute's type from the first node that has it,
+    so a graph whose first node held an integer ``0`` declares the attribute as
+    ``long`` while later nodes hold floats such as ``2500816405.0``; plain
+    ``nx.read_gexf`` then fails on those files.
+    """
+    try:
+        return int(value)
+    except ValueError:
+        return float(value)
+
+
+def read_gexf(path):
+    """``nx.read_gexf`` that also reads float values in attributes declared as integers."""
+    import numbers
+
+    from networkx.readwrite.gexf import GEXFReader
+
+    reader = GEXFReader(node_type=None, version="1.2draft")
+    reader.python_type = {
+        name: (_tolerant_integer if isinstance(kind, type) and issubclass(kind, numbers.Integral)
+               and kind is not bool else kind)
+        for name, kind in reader.python_type.items()
+    }
+    return reader(path)
+
+
 class GraphHelper:
     """Build and persist address/transaction graphs for anomaly classification."""
 
@@ -66,8 +95,10 @@ class GraphHelper:
             if graph.has_node(tx_node):
                 tx_node = f"{tx_node}:{tx_index}"
 
-            total_input = sum(inputs.values())
-            total_output = sum(outputs.values())
+            # 0.0 start: a coinbase has no input addresses, and an integer 0 here would
+            # make write_gexf declare the attribute as an integer type.
+            total_input = sum(inputs.values(), 0.0)
+            total_output = sum(outputs.values(), 0.0)
             graph.add_node(
                 tx_node,
                 node_type=1,
@@ -172,7 +203,7 @@ class GraphHelper:
         self.logger.info("Rebuilt legacy graph %s as %s", filepath, new_path)
 
     def load_transaction_graph_from_gexf(self, filepath):
-        graph = nx.read_gexf(filepath)
+        graph = read_gexf(filepath)
         return graph, graph.graph.get("name")
 
     def show(self, graph):

@@ -7,13 +7,15 @@ import random
 import logging
 
 from utils.graph import GraphHelper
-from utils.features import model_edge_feature_vectors, model_node_feature_vector
+from utils.features import edge_feature_dim, model_edge_feature_vectors, model_node_feature_vector
 from utils.labels import binary_label
 
 
 class GraphDatasetLoader(Dataset):
-    def __init__(self, base_dir, label_encoder, logger: logging.Logger, dataset_size=None):
+    def __init__(self, base_dir, label_encoder, logger: logging.Logger, dataset_size=None,
+                 edge_time_feature="time_of_day"):
         self.logger = logger
+        self.edge_time_feature = edge_time_feature
         self.base_dir = base_dir
         if not os.path.isdir(base_dir):
             raise ValueError(f"Graph dataset directory does not exist: {base_dir}")
@@ -35,13 +37,12 @@ class GraphDatasetLoader(Dataset):
 
     def metadata(self, idx):
         if idx not in self._metadata_cache:
+            from dataset.split import read_label_and_transactions
+
             filepath = os.path.join(self.base_dir, self.files[idx])
-            graph, label = self.graph_helper.load_transaction_graph_from_gexf(filepath)
-            transaction_ids = {
-                str(node)
-                for node, attrs in graph.nodes(data=True)
-                if str(node).startswith("transaction:") or str(attrs.get("node_type")) == "1"
-            }
+            # Streams the file: same label and transaction ids as a full
+            # networkx parse, without building multi-GB graphs in memory.
+            label, transaction_ids = read_label_and_transactions(filepath)
             self._metadata_cache[idx] = {
                 "label": binary_label(label, filepath),
                 "transaction_ids": transaction_ids,
@@ -66,11 +67,11 @@ class GraphDatasetLoader(Dataset):
         node_features = [model_node_feature_vector(attrs) for _, attrs in graph.nodes(data=True)]
         graph_pyg.x = torch.tensor(np.array(node_features), dtype=torch.float)
 
-        edge_features = model_edge_feature_vectors(graph)
+        edge_features = model_edge_feature_vectors(graph, self.edge_time_feature)
         if edge_features:
             graph_pyg.edge_attr = torch.tensor(np.array(edge_features), dtype=torch.float)
         else:
-            graph_pyg.edge_attr = torch.zeros((0, 4), dtype=torch.float)
+            graph_pyg.edge_attr = torch.zeros((0, edge_feature_dim(self.edge_time_feature)), dtype=torch.float)
 
         class_label = binary_label(label, filepath)
         try:

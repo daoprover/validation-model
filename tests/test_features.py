@@ -9,6 +9,8 @@ from utils.features import (
     model_node_feature_vector,
     node_feature_vector,
     timestamp_bucket,
+    edge_feature_dim,
+    time_of_day_one_hot,
 )
 
 
@@ -69,6 +71,35 @@ class FeatureExtractionTests(unittest.TestCase):
         self.assertEqual(model_edge_feature_vector(edges[0], 1_500_000_000)[3], 0.0)
         self.assertEqual(graph_reference_time([{}]), 0.0)
 
+
+    def test_time_of_day_one_hot_follows_the_paper_buckets(self):
+        self.assertEqual(time_of_day_one_hot(7 * 3600), [1.0, 0.0, 0.0, 0.0])   # morning
+        self.assertEqual(time_of_day_one_hot(13 * 3600), [0.0, 1.0, 0.0, 0.0])  # afternoon
+        self.assertEqual(time_of_day_one_hot(19 * 3600), [0.0, 0.0, 1.0, 0.0])  # evening
+        self.assertEqual(time_of_day_one_hot(86400 + 3 * 3600), [0.0, 0.0, 0.0, 1.0])  # night
+        self.assertEqual(time_of_day_one_hot(None), [0.0] * 4)  # missing is not "night"
+        self.assertEqual(time_of_day_one_hot(0), [0.0] * 4)
+
+    def test_edge_time_feature_options(self):
+        import networkx as nx
+
+        graph = nx.DiGraph()
+        graph.add_edge("a", "t", amount=99, fee=1, size=200, timestamp=1_700_000_000 + 0)
+        graph.add_edge("t", "b", amount=98, fee=1, size=200, timestamp=1_700_003_600)
+        hour = (1_700_003_600 % 86400) // 3600
+        relative = model_edge_feature_vectors(graph, "relative")
+        time_of_day = model_edge_feature_vectors(graph, "time_of_day")
+        both = model_edge_feature_vectors(graph, "both")
+        self.assertEqual(model_edge_feature_vectors(graph), relative)  # default unchanged for old callers
+        for name, vectors in (("relative", relative), ("time_of_day", time_of_day), ("both", both)):
+            self.assertTrue(all(len(v) == edge_feature_dim(name) for v in vectors))
+        self.assertEqual(time_of_day[1][:3], relative[1][:3])
+        self.assertEqual(time_of_day[1][3:], time_of_day_one_hot(1_700_003_600))
+        self.assertEqual(sum(time_of_day[1][3:]), 1.0)
+        self.assertEqual(both[1], relative[1] + time_of_day[1][3:])
+        self.assertTrue(0 <= hour < 24)
+        with self.assertRaises(ValueError):
+            model_edge_feature_vectors(graph, "absolute")
 
 if __name__ == "__main__":
     unittest.main()

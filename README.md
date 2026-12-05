@@ -11,6 +11,81 @@ prediction must never replace validation performed by Bitcoin Core. It does not
 verify UTXOs, scripts, signatures, amounts, locktimes, sequence rules, witnesses,
 or double-spend rules.
 
+## Data sources
+
+Every source of labels or blockchain data used by the project. Downloaded
+files live under `data/external/` (not committed); the download date is in the
+file name or noted below. Cite these in any publication.
+
+### Anomaly (ransomware) labels
+
+| Source | What it provides | License / terms | Used as | Where |
+| --- | --- | --- | --- | --- |
+| **BitcoinHeist** (UCI ML Repository; Akcora, Li, Gel, Kantarcioglu, *BitcoinHeist: Topological Data Analysis for Ransomware Detection on the Bitcoin Blockchain*, IJCAI-PRICAI 2020) | ~2.9 M addresses 2009–2018; the ransomware rows (about 20.8k addresses) combine three earlier label sets, listed in the next three rows | CC BY 4.0 | anomaly labels (`dataset.raw_dataset_csv`); its `white` rows are not used | `data/BitcoinHeistData.csv` |
+| ↳ *princeton* labels (Huang et al., *Tracking Ransomware End-to-end*, IEEE S&P 2018) | Cerber and Locky addresses, 2016–2017 | via BitcoinHeist | label prefix `princeton` | |
+| ↳ *montreal* labels (Paquet-Clouston, Haslhofer, Dupont, *Ransomware payments in the Bitcoin ecosystem*, J. Cybersecurity 2019) | 35 families (CryptoLocker, CryptXXX, DMALocker, SamSam, …), up to 2017 | via BitcoinHeist | label prefix `montreal` | |
+| ↳ *padua* labels (Conti, Gangwal, Ruj, *On the economic significance of ransomware campaigns: A Bitcoin transactions perspective*, Computers & Security 2018) | CryptoWall, Jigsaw, KeRanger, … | via BitcoinHeist | label prefix `padua` | |
+| **Ransomwhere** (Cable, ransomwhe.re, 2022–) | crowd-sourced, reviewed ransomware payment addresses with family names; Bitcoin entries used (11,178 addresses; 2,933 never received a transaction) | CC BY 4.0 | anomaly labels (`dataset.extra_labels`, prefix `ransomwhere`) | `data/external/ransomwhere/ransomwhere.json` |
+| **Conti payments** (Gray, Cable, Brown, Cuiujuclu, McCoy, *Money Over Morals: A Business Analysis of Conti Ransomware*, eCrime 2023; github.com/cablej/conti-payments) | 75 likely Conti ransom-payment addresses (`expanded_conti_addresses.csv`) and 666 addresses from the leaked chats labelled salary / reimbursement / victim (`labeled_addresses.csv`) | CC BY 4.0 | `ransom_payment` addresses as anomalies; operator and victim wallets kept for reference only | `data/external/conti/` (downloaded 2026-11-13) |
+| **OFAC SDN list** (US Treasury, Office of Foreign Assets Control, `SDN.CSV`) | "Digital Currency Address - XBT" entries; only the entities designated for ransomware are used (SamSam: Khorashadizadeh, Ghorbaniyan; REvil: Polyanin, Vasinskyi; IRGC-linked ransomware actors: Khatibi Aghada, Nikaeen Ravari; LockBit: Sungatov, Kondratiev, Khoroshev — see `OFAC_RANSOMWARE` in `index/external_labels.py`) | US government work, public domain | `ransomware_actor` (wallets of designated actors, not necessarily ransom wallets) | `data/external/ofac/sdn_2026-11-13.csv` |
+
+### Other illicit categories (dataset v2)
+
+| Source | What it provides | License / terms | Used as | Where |
+| --- | --- | --- | --- | --- |
+| **Real-CATS** (github.com/sjdseu/Real-CATS; *Real-CATS: A Practical Training Ground for Real-Time Cryptocurrency Address Classification*, built from Chainabuse reports up to 2024-05-30) | `CB.tsv`: 90,597 user-reported criminal Bitcoin addresses with about 70 report tags (40,032 with at least one transaction) | MIT | anomaly labels, prefix `realcats`, one family per report tag and grouped into categories: `scam`, `extortion` (blackmail, sextortion), `illicit_service` (tumblers, darknet markets), `theft` (hack, theft, malware, clipper), `terrorism`, `ransomware_reported`. Tags Other, Exchange, wallets, Cash App, Gambling and Child Abuse are dropped, as are addresses without transactions or with more than 1,000 | `data/external/realcats/` (downloaded 2026-11-13) |
+| **GraphSense TagPacks** (github.com/graphsense/graphsense-tagpacks, GraphSense core team) | `aft-alqaeda-forfeit_vc.yaml` (155 addresses from the US DOJ al-Qaeda forfeiture complaint), `hydra.yaml` (Hydra market, OFAC), `blender_io.yaml` (Blender.io mixer, OFAC), `mixing_fc2021.yaml` (mixers, FC 2021 paper), `binance_hack.yaml` (Binance 2019 hack), `ponzi_scheme.yaml`, `ofac.yaml` | MIT | anomaly labels, prefix `graphsense`, categories `terrorism`, `illicit_service`, `theft`, `scam`, `sanctions`. `hacks.yaml` was downloaded but not used: its entries are mostly victim exchange wallets | `data/external/graphsense/` (downloaded 2026-11-13) |
+| **OFAC SDN list, all other entities** (`SDN.CSV` plus `SDN_COMMENTS.CSV`, which holds the remarks `SDN.CSV` truncates) | XBT addresses of the non-ransomware designations (laundering services, markets, DPRK, drug and terrorism cases) | public domain | category `sanctions`, prefix `sanction` | `data/external/ofac/` |
+
+Not used: the CISA #StopRansomware advisories (the site blocks automated downloads, and 98 of their 101 addresses are already in Ransomwhere), the 2025 LockBit panel leak (stolen data; only 19 of about 60k addresses were ever funded), BABD-13 (CC BY-NC-ND, 22 GB), Elliptic++ (no family labels), WalletExplorer itself (its cluster tags enter through the GraphSense `walletexplorer.yaml` pack, see label tables v3).
+
+`python cli.py build-label-table` merges Conti (ransom payments), OFAC, GraphSense
+and Real-CATS into `data/external/extra_labels_v2.json`: one entry per new
+address with `label` (source prefix + family), `category`, source and details.
+Addresses already labelled by BitcoinHeist or Ransomwhere, or already sampled
+as white, are left out. `python cli.py export-label-transactions` writes
+`data/external/extra_labels_v2_transactions.json` after the scan: every
+address with its transactions (txid, time, amount received and sent, fee).
+
+`python cli.py collect-external-labels` combines the Conti and OFAC addresses
+into `data/external/extra_ransomware_addresses.json`: one entry per address with
+family, `category` (`ransom_payment`, `ransomware_actor`, `operator_*`,
+`victim`), source, whether BitcoinHeist or Ransomwhere already label it, and its
+transactions up to the dataset end block.
+
+### Label tables v3: hard anomalies and hard whites (downloaded 2026-11-15)
+
+Out-of-fold scores on the v3 train split showed where the model struggles: white
+graphs from 2020 on score as anomalies two to three times as often as older ones,
+and the missed anomalies are mostly 2018+ scams (blackmail, investment, darknet,
+theft). These sources add anomalies of those kinds and whites that look like
+services rather than random users.
+
+| Source | What it provides | License / terms | Used as | Where |
+| --- | --- | --- | --- | --- |
+| **WatchYourBack tag database** (Gomez, Moreno-Sanchez, Caballero et al., *Watch Your Back: Identifying Cybercrime Financial Relationships in Bitcoin through Back-and-Forth Exploration*, ACM CCS 2022, and the CCS 2023 revenue-estimation paper; github.com/cybersec-code/watchyourback, `data/tagging/`) | BitcoinAbuse reports to 2021-02 (blackmail, sextortion, ransomware, tumbler, darknet; "other" dropped), Deadbolt ransom notes, clipper malware (Avast Clipsa IOCs and others), malware, terrorism; exchange, gambling, service, donation and Lightning channel-opening tags | GPL-3.0 | anomalies with prefix `wyb` (family names shared with Real-CATS: `BlackmailScam`, `SextortionScam`, …); exchange/service/gambling/donation/Lightning tags as whites. `usgov`, `onlinewallet`, `username` and hacked-service tags are dropped | `data/external/watchyourback_2026-11-15/` |
+| **GraphSense TagPacks**, further packs (MIT) | anomalies: `sextortion_talos`, `sextortion_excello`, `ransomware` (Paquet-Clouston et al.), `lazarus`, `lazarus2`, `plustoken`, `electrum_phishing`, `twitter_hack_scam`, `africrypt-hack`, `sinbad_io`, WalletExplorer `market` / `mixing_service` clusters. Whites: `exchange-wallets-*` (published reserve wallets), `miners`, `miners_additional`, `service-wallets-checksig`, WalletExplorer exchange / service / pool / gambling clusters (names suggesting crime, markets or mixers excluded). `samourai.yaml` (CoinJoin users) is used for neither | MIT | prefix `graphsense` (anomalies), whites | `data/external/graphsense_2026-11-15/` |
+| **Real-CATS** `BB.tsv` (same project as `CB.tsv`) | 86,583 benign Bitcoin addresses of exchange customers up to 2024-05, the counterpart of the Chainabuse scam reports | MIT | whites (`exchange_customer`), with 1 to 1,000 transactions | `data/external/realcats_benign/` |
+
+`python cli.py build-label-tables-v3` writes `data/external/extra_labels_v3.json`
+(anomalies) and `data/external/hard_whites_v3.json` (whites, label `white` plus
+`white_category` and `entity`). Addresses already labelled, already sampled as
+white or already with a graph are skipped, as are addresses that one source calls
+an anomaly and another a white. Whites are capped at 3,000 per service entity
+(BitMEX alone publishes 336k reserve addresses; Lightning has 233k channel
+addresses), seeded. A config's `dataset.extra_white_labels`
+(`[{"path": "./data/external/hard_whites_v3.json"}]`) makes `topup-dataset` scan
+these whites too; `models/gnn/sage/hyperparams_topup_v4.json` is that top-up (new
+checkpoint directory `data/assets/v2/scan_topup3`, same end block 975359).
+
+### White (normal) addresses and blockchain data
+
+| Source | What it provides | Used for |
+| --- | --- | --- |
+| Own **Bitcoin Core** node (REST and RPC, local) | full blocks up to the dataset end block | the block scan that builds every graph and samples white addresses from random transactions (`index/block_scan.py`) |
+| Own **electrs** index (local) | address histories | earlier indexing path (`index/`) |
+| **mempool.space** and **blockstream.info** public Esplora APIs | address transaction histories | white addresses of the 2019–2024 sample (`index/provider_whites.py`) and the transactions of the Conti/OFAC addresses; requests are rate-limited, and the address list is sent to these services |
+
 ## Graph representation
 
 Each transaction is represented explicitly:
@@ -117,15 +192,33 @@ Core node with `rest=1` is available (Bitcoin Core 30+ for
 2. streams every block from `0` to `dataset.scan.end_block` (default: the tip)
    through bitcoind REST with `dataset.scan.workers` processes, keeping the
    transactions that touch any anomaly or white address;
-3. writes one graph per address to `raw_dataset`, skipping files that already
-   exist.
+3. counts each address's transactions first, then collects only addresses with
+   at most `dataset.max_transactions_per_address` transactions into compressed
+   shards in the checkpoint directory;
+4. writes one graph per address to `raw_dataset`, skipping files that already
+   exist. Each file is written to `<address>.gexf.tmp` and renamed when
+   complete, so an interrupted run never leaves a truncated graph.
+
+Graphs whose compressed records exceed 4 MB are written last, smallest first,
+by a memory-aware scheduler: it measures the peak RAM of each graph and starts
+another only when the estimates of all running ones fit in free memory, so the
+largest graphs (tens of GB of RAM) run alone.
+
+To write to two disks at once, list more directories in
+`dataset.scan.extra_output_dirs` (for example an SSD next to an HDD
+`raw_dataset`). Small graphs alternate between `raw_dataset` and every extra
+directory whose disk still has more than `dataset.scan.extra_reserve_gb` free;
+large graphs go to `raw_dataset`. An address is never written to two
+directories.
 
 Per-address lookups cost thousands of random disk reads on an HDD-backed node
 (minutes per address through electrs); the scan reads the chain in order
 instead. Graphs are identical to the ones built from blockchain.info.
 
 Progress is checkpointed in `dataset.scan.checkpoint_dir` every ten minutes;
-rerunning the command resumes. The sampled white addresses
+rerunning the command resumes. Pin `--end-block` to the block of the first run
+when resuming later, or the new tip changes the settings and the checkpoint is
+refused. The sampled white addresses
 (`white_addresses.json`) and a `manifest.json` with the scanned range, tip hash
 and counts are kept there too.
 
@@ -248,6 +341,18 @@ The splitter copies files by default, preserving the raw graph directory:
 python dataset/split.py data/assets/v2/graphs data/assets/v2 --seed 42
 ```
 
+With graphs on two disks, pass both directories. `--link` hard-links files that
+are on the destination's disk instead of copying them (instant, no extra
+space; files on another disk are copied), and `--workers` reads graphs in
+parallel:
+
+```bash
+python dataset/split.py data/assets/v2/graphs data/assets/v2_ssd/graphs data/assets/v2 --seed 42 --link --workers 8
+```
+
+The split order is by file name, so it does not depend on which disk a graph
+is on. Existing files in the destination are never overwritten.
+
 Expected output resembles:
 
 ```text
@@ -259,6 +364,44 @@ the same partition. This prevents transaction leakage between train,
 validation, and test data. Legacy address-to-address graphs without explicit
 `transaction:*` nodes are rejected and must be regenerated with the current
 indexer.
+
+**Balanced split (v3).** Graphs that share transactions are often addresses
+of one wallet or service, and the large ones are tightly linked: in v2 the
+median graph of 1 MB and more shared 29% of its transactions with other
+graphs. A split that keeps every such group whole (`--strategy community`)
+pushes nearly all large graphs into train: v2 had a median graph of 85 KB in
+train but 11-13 KB in validation and test. `--strategy balanced` fixes that:
+
+1. Louvain communities of transaction-sharing graphs are split again until
+   none has more than `--max-group` graphs (default 100).
+2. Communities go to the split that is least filled relative to its target,
+   averaged over their families and file-size buckets, so all splits get the
+   same mix of families and of small and large graphs.
+3. Validation and test never share a transaction; the graphs that would are
+   moved to train.
+4. Train graphs keep everything except the transactions they share with
+   validation/test. The removed transaction keys go to `prune.pkl`, which the
+   dataset config names as `dataset.prune_transactions`; the graph cache then
+   builds pruned records (new keys, the originals stay). A graph with nothing
+   left goes to `excluded/`. `split_report.json` summarizes sizes and families.
+
+```bash
+python dataset/split.py data/assets/v2/split_v2/train data/assets/v2/split_v2/valid data/assets/v2/split_v2/test \
+  data/assets/v2/split_v3 --seed 42 --link --workers 4 --strategy balanced \
+  --cache-index /media/sempai/data/validation-model/v2/cache/v1_fanout100_seed42/index.pkl
+```
+
+`--cache-index` takes labels and 64-bit transaction keys from the graph cache
+instead of re-reading the GEXF files. On v2 the result is 188,191 / 35,163 /
+34,523 graphs (146 excluded), median graph 47 / 26 / 25 KB, and Locky at
+7% / 10% of its graphs in validation / test (it was almost absent from v2 test).
+
+**Audit.** `python cli.py audit-split --hyperparams <config>` checks that
+validation and test are safe to use (`evaluation/audit.py`): no address and no
+transaction in two splits (after pruning), and how much evaluation graphs are
+exposed to training (their address as a node in a training graph, shared
+counterparties, identical feature vectors), plus label, family and size balance.
+It exits with code 2 when a hard check fails.
 
 Use `--move` only if you intentionally want to remove files from the raw graph
 directory:
@@ -297,20 +440,94 @@ not delete stale files already present in the destination.
 After preprocessing succeeds:
 
 ```bash
+python cli.py build-cache   # optional: training builds missing records itself
 python cli.py train-gat
+python cli.py tune-threshold   # needed when testing.anomaly_threshold is "auto"
 python cli.py test-gat
 ```
 
-Training uses a fixed seed, class-weighted loss, and a held-out validation
-subset. Graphs connected by any shared transaction are kept in the same split;
-training fails if a leakage-free validation set cannot be formed. The `best`
-model is selected by sample-weighted validation loss. The test directory remains
-separate and evaluation rejects shared transactions between train and test.
+**Graph cache.** GEXF is parsed once into compact tensor records
+(`dataset/graph_cache.py`, under `dataset.cache_dir`). Records are keyed by
+file name, size and mtime, so hard-linked or `copy2`-copied split directories
+share one cache, and a second run rebuilds nothing. Records match the networkx
+loader feature for feature (`tests/test_graph_cache.py`). With
+`dataset.max_tx_fanout` set, a transaction node keeps at most that many address
+neighbours (seeded sample, labeled address always kept). That bounds the few
+graphs with exchange-sized transactions; node features still describe the full
+transaction. Graph options applied at load time:
+
+- `dataset.edge_time_feature`: `time_of_day` (the paper's label), `relative` or `both`.
+- `dataset.node_features`: `base` (5 aggregates) or `typed` (adds is-transaction and
+  is-labeled-address flags).
+- `dataset.edge_direction`: `forward` or `both` (adds reverse edges with a direction flag).
+
+**Model.** A `model` section selects the configurable `GraphGAT`: input
+projection, `num_layers` residual GAT blocks with edge features, and a readout
+concatenating `mean`/`max` pooling and the labeled address embedding
+(`target`). Without a `model` section the original two-layer `GraphGATConv`
+is used.
+
+**Training.**
+- Batches hold at most `training.batch_size` graphs and
+  `training.max_nodes_per_batch` nodes.
+- The optimizer is AdamW with `weight_decay`. ReduceLROnPlateau
+  (`lr_scheduler`) and early stopping (`early_stopping_patience`) both follow
+  `training.monitor`, for example `val_average_precision`.
+- An out-of-memory batch is skipped and counted, not fatal.
+
+Every run writes to `<training.checkpoint_dir>/<meta.version>/`:
+
+| File | Content |
+| --- | --- |
+| `best.pt` | weights saved by the best-weights hook whenever the monitored validation metric improves (`torch.load(..., weights_only=True)`) |
+| `best.json` | epoch and all metrics of the best epoch |
+| `last.pt` | full state after each epoch (model, optimizer, scheduler, RNG, history) |
+| `history.jsonl` | one line of metrics per epoch |
+| `run.json` | hyperparameters and split sizes |
+| `final.pt` | last weights |
+
+With `training.resume` set (the default), an interrupted run continues from
+`last.pt`. An existing run directory is never overwritten: change
+`meta.version` for a new run. Point `testing.model_path` at `best.pt`.
+
+Without a `dataset.valid` directory, training holds out a grouped validation
+subset of the training graphs instead. Graphs connected by any shared
+transaction stay in the same split, and training fails if a leakage-free
+validation set cannot be formed. The test directory stays separate, and
+evaluation rejects shared transactions between train and test.
 
 Evaluation treats `anomaly` as the positive class and reports accuracy, balanced
 accuracy, anomaly precision/recall/F1, ROC AUC, average precision, and a confusion
 matrix. Interactive plots are disabled by default and can be enabled with
-`testing.show_plots`.
+`testing.show_plots`. Each `test-gat` result is appended to `test.jsonl` next to
+the weights.
+
+**Decision threshold.** Training uses a class-weighted loss, so the argmax
+decision (anomaly when P(anomaly) > 0.5) favours recall over precision.
+`python cli.py tune-threshold` scores the validation set with
+`testing.model_path` and picks the P(anomaly) threshold with the highest anomaly
+F1 (never using the test set). It appends the choice, with the argmax numbers
+for comparison, to `threshold.jsonl` next to the weights. `testing.anomaly_threshold`
+is `null` (argmax), a number, or `"auto"` (the last tuning for `model_path`).
+AP and ROC AUC do not depend on the threshold.
+
+With `testing.threshold_criterion: "f0.5"` the threshold maximizes F0.5
+instead, which weighs precision twice as much as recall (fewer false alarms).
+
+**Models v2 (dataset v3).** `models/*/hyperparams_v3.json`:
+- `model.graph_features: true` adds the graph's 34 tabular features
+  (`models/tabular/features.py`, signed log1p) to the readout through a small
+  projection, so the GNN head also sees the totals, degrees and timing the
+  tabular baseline uses.
+- `model.architecture: "graph_gine"` (GINEConv): edge features (amount, fee,
+  size, time) enter every message, and sum aggregation keeps neighbour counts.
+- Checkpoints are chosen by `val_average_precision`, without family balancing,
+  and the threshold by F0.5.
+- `python cli.py ensemble --config models/ensemble/ensemble_v3.json` stacks the
+  models (`evaluation/ensemble.py`): a logistic regression on their validation
+  logits, with the threshold from 5-fold cross-validated validation scores. The
+  test set is scored once. Each member's scores are cached as
+  `scores_<split>.npz` next to its weights.
 
 Checkpoints produced by the old random-feature/address-to-address pipeline are
 not compatible with this corrected representation and must be retrained.

@@ -1,0 +1,23 @@
+{
+ "train": {
+  "CryptoWall": 1346,
+  "Locky": 4344,
+  "Cerber": 6424,
+  "all other families": 1132,
+  "CryptoLocker + CryptXXX": 2758
+ },
+ "valid": {
+  "Cerber": 1377,
+  "Locky": 1420,
+  "all other families": 177,
+  "CryptoWall": 274,
+  "CryptoLocker + CryptXXX": 17
+ },
+ "test": {
+  "Cerber": 1376,
+  "Locky": 808,
+  "all other families": 157,
+  "CryptoWall": 167,
+  "CryptoLocker + CryptXXX": 2
+ }
+}

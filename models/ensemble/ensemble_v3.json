@@ -1,0 +1,32 @@
+{
+  "version": "e_1_0",
+  "output_dir": "./data/models/v3/ensemble",
+  "threshold_criterion": "f0.5",
+  "dominant_families": [
+    "Cerber",
+    "Locky"
+  ],
+  "min_family_count": 10,
+  "members": [
+    {
+      "name": "sage_autoencoder",
+      "kind": "gnn",
+      "hyperparams": "models/gnn/encoder/hyperparams_v3.json"
+    },
+    {
+      "name": "gine",
+      "kind": "gnn",
+      "hyperparams": "models/gnn/gine/hyperparams_v3.json"
+    },
+    {
+      "name": "sage",
+      "kind": "gnn",
+      "hyperparams": "models/gnn/sage/hyperparams_v3.json"
+    },
+    {
+      "name": "tabular",
+      "kind": "tabular",
+      "hyperparams": "models/tabular/hyperparams_v3.json"
+    }
+  ]
+}
