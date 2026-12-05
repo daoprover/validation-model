@@ -1,0 +1,41 @@
+{
+  "time": "2026-12-05T23:01:22+0200",
+  "hyperparams": "/home/sempai/Projects/vm-frozen/models/gnn/gine/hyperparams_v8_nc_asof.json",
+  "code": "/home/sempai/Projects/vm-frozen",
+  "run_dir": "data/models/v8/gine_asof/v_12_1",
+  "last_pt": {
+    "keys_missing": [],
+    "epoch_index": 22,
+    "epochs_done": 23,
+    "finished": false,
+    "best_checkpoint": {
+      "best": 0.8283097308921324,
+      "best_epoch": 21
+    },
+    "early_stopping": {
+      "best": 0.8283097308921324,
+      "bad_epochs": 1
+    },
+    "rng_keys": [
+      "cuda",
+      "torch"
+    ],
+    "history_len": 23,
+    "optimizer_lr": [
+      0.001
+    ]
+  },
+  "best_json": {
+    "epoch": 21,
+    "value": 0.8283097308921324
+  },
+  "rescored_best": {
+    "graphs": 44482,
+    "anomalies": 6684,
+    "val_ap": 0.8283098468326239,
+    "val_roc_auc": 0.9398262853793746,
+    "stored_val_ap": 0.8283097308921324,
+    "abs_diff": 1.159404914297113e-07
+  },
+  "passed": true
+}

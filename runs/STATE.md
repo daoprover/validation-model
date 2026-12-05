@@ -26,13 +26,29 @@ Updated: 2026-12-05 (session 1, orchestrator). Plan: `paper_run/Run plan.md` (ex
 - Paper snapshot `reports/paper_snapshot.md` (SHA-256 e24f885d…3b48), from `~/Projects/bitcoin-paper copy`.
 - `runs/DECISIONS.md` committed.
 
+- Checkpoint check `chk_v_12_1_ckpt_20261205`: PASSED (val AP 0.82831 reproduced; runs/checks/v_12_1_checkpoint.json).
+- Cross-validation of the plan (5 audits + 6 cross-reviews, reports/xval/): done 23:45. Executed plan:
+  `paper_run/Run plan (executed).md` (C1-C40). Outcome in `reports/Work report.md` step 1.
+  Acceptance gate already reproduces from stored files (e_8_1 0.86171/0.95548/3,859/332; e_6_1 0.83564;
+  e_7_0 0.84761; GINE v_12_0 0.84724) - the harness must reproduce it itself before any new score.
+
 ## Running / queued
 
-See `runs/QUEUE.md`. At the end of session 1: checkpoint check of v_12_1, then the GINE as-of resume.
+- `gine_v_12_1_s42_20261205` (W2.1, GINE as-of resume from epoch index 23), started 23:07; ~1.8-2 steps/s
+  while the cache is cold (4,116 steps/epoch); early stop at epoch 31 at the earliest. Live: runs/QUEUE.md.
 
 ## Blocked / waiting
 
-- Cross-validation of the plan by five sub-agents (prompt step 2) — next step; W2–W4 training waits for it.
+- AUTHOR GATES (executed plan §11): confirm §0 + clarifications C28-C33, cluster unit C16, cut order C35;
+  Real-CATS keep/drop (before Tier 2); downloads (BitcoinHeist code, Elliptic++); 2024 thesis feature
+  definitions + pair cap (C7); SSD sdb1 use. Defaults in the executed plan; no W2-W4 TEST score before the answer.
+
+## Next (no gate needed)
+
+1. Dev worktree `../vm-dev` → harness (`evaluation/revalidate.py`, bootstrap, group folds), node-table transforms,
+   meta-pass script; commit + tag `paper-run-2026-12-w1` after tests + re-score identity check (C38).
+2. Queue the meta pass (disk slot) after the resume; then v_12_1 scoring + reliance check (GPU).
+3. CPU now: W1 facts → reports/w1_facts.json, RUN_INDEX.csv (keys = run dirs), Table 16 for e_8_1.
 
 ## Notes
 
