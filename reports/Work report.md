@@ -21,7 +21,7 @@ Each step below gives the question, what was run (run ids, commit, wall time), t
 | Checkpoint check | run `chk_v_12_1_ckpt_20261205` (vm-frozen@531a763, 6 min) | PASSED: `last.pt` has every state key (23 epochs); `best.pt` re-scored validation AP 0.82831 = stored 0.82831 | The resume continues the same run (W2.1) |
 | GINE as-of resume | run `gine_v_12_1_s42_20261205` (vm-frozen@531a763), started 23:07 | Running from epoch index 23 | Tier 1 fresh-address network (TODO item 1) |
 
-## Step 1: cross-validation of the plan against the code (2026-12-05, 23:02–23:45)
+## Step 1: cross-validation of the plan against the code (2026-12-05, 23:02–23:20)
 
 **Method.**
 - **Round 1:** five read-only auditors, one per workstream. Each read the plan, the paper, the reviews and the code, and inspected the configs, stored outputs and data layout. No GPU, and no walks of the HDD while the GNN trained.

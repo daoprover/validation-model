@@ -37,3 +37,26 @@ Paper text these decisions refer to: `reports/paper_snapshot.md`
 - Every model stores per-graph validation and test logits/scores joined to `runs/graph_meta.parquet`.
 - Tiers and cut order of plan §10; never cut Tier 1, never cut half of a seed pair.
 - Licences, the Conti provenance and the data-release decision belong to the author (gates §11).
+
+## Clarifications agreed before any new test score (2026-12-05)
+
+Agreed by the author at the §11 gate ("Accept all defaults", 2026-12-05, after the cross-validation;
+no W2–W4 test score existed). They clarify, not replace, decisions 1–6 above. Source: `paper_run/Run plan (executed).md` C16, C28–C35.
+
+- **To 3 (equivalence):** two candidates are equivalent if the cluster-bootstrap 95% interval of their
+  out-of-fold validation AP difference contains 0 **or** |Δ| ≤ 0.003. Then the one with fewer members is kept.
+- **To 4 (material):** measured on the single network's validation AP (v_12_1 on the approximate vs the exact
+  as-of table, same weights). It is a screening rule, not a significance claim (single-network seed SD ≈ 0.005).
+- **To 5 (2024 GINE):** compared with both named results; the pre-registered primary comparison is against the
+  fresh-address result.
+- **To 5 (placement control):** (i) GINE retrained on node statistics shuffled within each graph, and (ii) GINE with typed nodes
+  plus graph-level set v5. Pooled summaries of the same statistics (ii′) are descriptive only. Tip tables, paired with v_12_0.
+- **To 2 (seed means):** the seed ensembles of the fresh-address result reseed every member (as-of networks
+  and v4a/v5a trees, seeds 43/44). If the exact as-of pass succeeds, every headline as-of network, seed 42 included,
+  uses the exact table. Validation comparisons are paired by seed; seed-42 validation numbers are labelled as such.
+- **Cluster unit (rule 1.10, 1.4):** Louvain groups recomputed per split (seed 42, max_group 100) are the primary unit
+  for group-aware out-of-fold folds and the cluster bootstrap in both splits. Transaction-component intervals are reported beside them,
+  labelled "dominated by one cluster" (largest component: 16.1% of test, 20.8% of validation).
+- **Gate protocol (6):** the acceptance gate and the stop rule use the published protocol (stratified 5-fold,
+  random_state 42, 1e-6 clip). Group-aware τ / τ_r are new, separately labelled numbers.
+- **Cut order:** as-of seeds rank equal to tip seeds; never cut half of a seed pair.

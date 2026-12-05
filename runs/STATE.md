@@ -27,7 +27,7 @@ Updated: 2026-12-05 (session 1, orchestrator). Plan: `paper_run/Run plan.md` (ex
 - `runs/DECISIONS.md` committed.
 
 - Checkpoint check `chk_v_12_1_ckpt_20261205`: PASSED (val AP 0.82831 reproduced; runs/checks/v_12_1_checkpoint.json).
-- Cross-validation of the plan (5 audits + 6 cross-reviews, reports/xval/): done 23:45. Executed plan:
+- Cross-validation of the plan (5 audits + 6 cross-reviews, reports/xval/): done 23:20. Executed plan:
   `paper_run/Run plan (executed).md` (C1-C40). Outcome in `reports/Work report.md` step 1.
   Acceptance gate already reproduces from stored files (e_8_1 0.86171/0.95548/3,859/332; e_6_1 0.83564;
   e_7_0 0.84761; GINE v_12_0 0.84724) - the harness must reproduce it itself before any new score.
