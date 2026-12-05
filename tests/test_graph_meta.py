@@ -80,5 +80,22 @@ class WriteTableTests(unittest.TestCase):
             self.assertTrue(np.isnan(z["year_med"][1]))
 
 
+class ExportTests(unittest.TestCase):
+    def test_feature_matrix_kept_as_float64(self):
+        import tempfile
+        from pathlib import Path
+
+        from evaluation.graph_meta import _save
+
+        x = np.array([[0.1 + 1e-12, np.nan], [3.0, 2.0 ** -40]])
+        with tempfile.TemporaryDirectory() as tmp:
+            _save(Path(tmp), "v1", "test", [("a", 1, 1), ("b", 2, 2)], x, ["c1", "c2"], False, ["white", "princetonCerber"])
+            z = np.load(Path(tmp) / "v1_test.npz", allow_pickle=False)
+            self.assertEqual(z["X"].dtype, np.float64)
+            np.testing.assert_array_equal(z["X"], x)  # bit-identical, NaN in place
+            self.assertEqual(z["raw_labels"].tolist(), ["white", "princetonCerber"])
+            self.assertEqual(z["names"].tolist(), ["a", "b"])
+
+
 if __name__ == "__main__":
     unittest.main()

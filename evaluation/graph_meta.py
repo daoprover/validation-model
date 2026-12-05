@@ -8,12 +8,13 @@ touch the graph cache:
   graph_id, split, raw_label, label, family, category, source (precedence = label prefix / white source),
   source_set (every label table that names the address), white_kind, year_first/med/last, year, era_bin,
   component_id + component_size (transaction-connected components **within the split, on the transactions the
-  graph kept**: pruned train graphs use their pruned record, C15), louvain_id (optional, valid/test only),
+  graph kept**: pruned train graphs use their pruned record, C15), louvain_id (optional: --louvain valid/test, --louvain-train train),
   kept_tx_count, pruned, pruned_tx_count, num_nodes, num_edges, full_nodes, full_edges, sampled_transactions,
   gexf_bytes, no_overlap / shared_rows (valid + test, same rule as data/models/v7/test_shared_with_train.npz),
   target_exposed (eval target address is a counterparty of some train graph), min_ts / max_ts per kept record and
   first_block / last_block from them (optional ``--records``; C5).
-* ``<features-dir>/<set>_<split>.npz`` (names, columns, X float32, raw_labels) for the tabular feature sets
+* ``<features-dir>/<set>_<split>.npz`` (names, columns, raw_labels, X float64: the exact matrix train_tabular
+  fits on) for the tabular feature sets
   v1, v2, v3, v4, v4a, v5 exactly as ``models/tabular/features.py`` builds them for training.
 * ``reports/w1_components.json``: component size distribution per split (the C16 gate number).
 
@@ -333,7 +334,7 @@ def load_feature_rows(cache_dir, feature_set):
         return pickle.load(handle)
 
 
-def export_features(keys_by_split, cache_dir, out_dir, split_root=SPLIT_ROOT, dry=False):
+def export_features(keys_by_split, cache_dir, out_dir, split_root=SPLIT_ROOT, dry=False, labels_by_split=None):
     """Write ``<set>_<split>.npz`` for every tabular feature set; returns ``{split: {stem: (year_first, med, last)}}``."""
     from models.tabular.features import CHAIN_TABLES, chain_rows, feature_columns, to_matrix
 
@@ -355,7 +356,8 @@ def export_features(keys_by_split, cache_dir, out_dir, split_root=SPLIT_ROOT, dr
             if feature_set == "v3":
                 v3_rows[split] = rows
             x, columns = to_matrix(rows, False, feature_set)
-            written.append(_save(out_dir, feature_set, split, keys, x, columns, dry))
+            written.append(_save(out_dir, feature_set, split, keys, x, columns, dry,
+                                 (labels_by_split or {}).get(split)))
         del stored
     for feature_set in ("v4", "v4a", "v5"):
         for split, keys in keys_by_split.items():
@@ -364,15 +366,17 @@ def export_features(keys_by_split, cache_dir, out_dir, split_root=SPLIT_ROOT, dr
             rows = [{**a, **b} for a, b in zip(v3_rows[split], extra)]
             x, columns = to_matrix(rows, False, feature_set)
             assert columns == list(feature_columns(feature_set))
-            written.append(_save(out_dir, feature_set, split, keys, x, columns, dry))
+            written.append(_save(out_dir, feature_set, split, keys, x, columns, dry,
+                                 (labels_by_split or {}).get(split)))
     log.info("feature export: %d files %s", len(written), "(dry run, nothing written)" if dry else str(out_dir))
     return years, written
 
 
-def _save(out_dir, feature_set, split, keys, x, columns, dry):
+def _save(out_dir, feature_set, split, keys, x, columns, dry, labels=None):
     path = out_dir / f"{feature_set}_{split}.npz"
     if not dry:
-        np.savez(path, names=np.array([k[0] for k in keys]), columns=np.array(columns), X=x.astype(np.float32))
+        np.savez(path, names=np.array([k[0] for k in keys]), columns=np.array(columns),
+                 raw_labels=np.array(labels if labels is not None else [], dtype=str), X=np.asarray(x, dtype=np.float64))
     return {"set": feature_set, "split": split, "rows": int(x.shape[0]), "columns": int(x.shape[1]),
             "nan_share": float(np.isnan(x).mean()) if x.size else 0.0, "path": str(path)}
 
@@ -403,7 +407,15 @@ def build(args):
         labels, sizes = components([m["transactions"] for m in metas])
         y = np.array([m["label"] != WHITE for m in metas])
         summaries[split] = component_summary(sizes, y, labels)
-        lou = louvain([m["transactions"] for m in metas]) if args.louvain and split != "train" else None
+        want = args.louvain_train if split == "train" else args.louvain
+        started = time.time()
+        lou = louvain([m["transactions"] for m in metas]) if want else None
+        if want:
+            timings[f"louvain_{split}"] = time.time() - started
+            groups = np.bincount(lou)
+            summaries[split].update({"louvain_groups": int(len(groups)),
+                                     "louvain_largest_share": float(groups.max() / len(lou)),
+                                     "louvain_effective_groups": float(len(lou) ** 2 / (groups.astype(float) ** 2).sum())})
         for i, (key, meta) in enumerate(zip(keys[split], metas)):
             raw = meta["label"]
             rows.append({
@@ -421,7 +433,9 @@ def build(args):
     del index
 
     t = time.time()
-    years, feature_files = export_features(keys, args.cache_dir, args.features_dir, dry=args.dry_export)
+    labels_by_split = {split: [r["raw_label"] for r in rows if r["split"] == split] for split in SPLITS}
+    years, feature_files = export_features(keys, args.cache_dir, args.features_dir, dry=args.dry_export,
+                                           labels_by_split=labels_by_split)
     timings["features"] = time.time() - t
 
     t = time.time()
@@ -539,6 +553,8 @@ def main(argv=None):
     parser.add_argument("--counterparties", action="store_true", help="v7 counterparty pass: no_overlap, exposure")
     parser.add_argument("--counterparty-chunks", type=int, default=None, help="limit train chunks (dry run)")
     parser.add_argument("--louvain", action="store_true", help="Louvain group ids within valid and test")
+    parser.add_argument("--louvain-train", action="store_true",
+                        help="Louvain group ids within train too (same code, seed 42, max_group 100, kept transactions)")
     parser.add_argument("--white-batches", action="store_true", help="read the white sample lists (scan dirs)")
     parser.add_argument("--components-only", action="store_true")
     parser.add_argument("--out", default="runs/graph_meta.npz",
@@ -582,7 +598,7 @@ def components_only(args):
         metas = [index[k] for k in keys[split]]
         labels, sizes = components([m["transactions"] for m in metas])
         out["splits"][split] = component_summary(sizes, [m["label"] != WHITE for m in metas], labels)
-        if args.louvain and split != "train":
+        if (args.louvain and split != "train") or (args.louvain_train and split == "train"):
             lou = louvain([m["transactions"] for m in metas])
             ls = np.bincount(lou)
             out["splits"][split]["louvain_groups"] = int(len(ls))
