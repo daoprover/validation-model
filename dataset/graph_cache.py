@@ -50,7 +50,15 @@ from utils.features import EDGE_TIME_FEATURES, edge_feature_dim, feature_vector,
 from utils.labels import binary_label
 
 CACHE_FORMAT = 1
-NODE_FEATURE_MODES = ("base", "typed", "typed_context", "typed_chain")
+NODE_FEATURE_MODES = ("base", "typed", "typed_context", "typed_chain", "thesis_address")
+# ``thesis_address`` (2024 GINE baseline, plan v1.1 C6/C7): the typed graph is projected on the fly to an
+# address-only graph (one edge per input x output address pair of every transaction, at most
+# ``THESIS_MAX_PAIRS_PER_TX`` per transaction, pairs with the labeled address always kept) with the
+# thesis inputs: node [log1p(average fee), log1p(average amount), max time label], edge [amount, fee,
+# time-label one-hot]. Existing modes are untouched (``materialize`` branches off before them).
+THESIS_MAX_PAIRS_PER_TX = 100
+THESIS_NODE_FEATURES = ("avg_fee_log", "avg_amount_log", "max_time_label")
+THESIS_EDGE_VALUES = ("amount_log", "fee_log")
 # Optional per-node context written by the deeper-graph pilot (index/pilot.py): whole-chain
 # transaction count and lifetime of an address, hub flag (count over the pilot's limit),
 # whether the stats are known, and the hop distance from the labeled address.
@@ -69,11 +77,18 @@ def node_feature_dim(mode="base"):
     ``typed_chain`` adds the chain-wide statistics of every address node (``dataset/node_chain.py``)
     and a flag telling which nodes have them."""
     return {"base": 5, "typed": 7, "typed_context": 7 + len(CONTEXT_KEYS),
-            "typed_chain": 7 + len(NODE_CHAIN_COLUMNS) + 1}[mode]
+            "typed_chain": 7 + len(NODE_CHAIN_COLUMNS) + 1,
+            "thesis_address": len(THESIS_NODE_FEATURES)}[mode]
 
 
-def model_edge_dim(time_feature="time_of_day", direction="forward"):
-    """Edge feature width for a time encoding and edge direction (``both`` adds a reverse flag)."""
+def model_edge_dim(time_feature="time_of_day", direction="forward", node_features=None):
+    """Edge feature width for a time encoding and edge direction (``both`` adds a reverse flag).
+
+    ``node_features="thesis_address"`` has its own edge layout: amount, fee and the time-label one-hot."""
+    if node_features == "thesis_address":
+        if time_feature != "time_of_day":
+            raise ValueError("thesis_address uses the time-of-day label; set edge_time_feature to time_of_day")
+        return len(THESIS_EDGE_VALUES) + 4 + (1 if direction == "both" else 0)
     return edge_feature_dim(time_feature) + (1 if direction == "both" else 0)
 
 
@@ -260,6 +275,131 @@ def _context_vector(attrs):
     return [math.log1p(max(values[0], 0.0)), math.log1p(max(values[1], 0.0))] + values[2:]
 
 
+def _time_bucket(timestamp):
+    """Time label 0-3 of ``timestamp`` (paper Eq. 1; ``utils.features.timestamp_bucket``), -1 if unknown."""
+    hour = torch.floor(torch.remainder(timestamp, 86400) / 3600)
+    bucket = torch.full(hour.shape, 3, dtype=torch.long)
+    bucket[(hour >= 6) & (hour < 12)] = 0
+    bucket[(hour >= 12) & (hour < 18)] = 1
+    bucket[(hour >= 18) & (hour < 24)] = 2
+    bucket[~(timestamp > 0)] = -1
+    return bucket
+
+
+def project_address_graph(record, max_pairs_per_tx=THESIS_MAX_PAIRS_PER_TX, seed=42, graph_id=""):
+    """Address-only projection of a typed record (2024 thesis graph, without the 2024 bugs).
+
+    Every transaction ``t`` links each of its input addresses (edges address -> t) to each of its output
+    addresses (edges t -> address), one directed edge per (t, input, output); repeated pairs from different
+    transactions stay separate edges (the 2024 ``DiGraph`` kept only the last one). A transaction with more
+    than ``max_pairs_per_tx`` pairs keeps every pair that contains the labeled address plus a seeded sample
+    (``seed``, ``graph_id``, transaction position) of the others, up to ``max_pairs_per_tx`` in total
+    (target pairs are kept even beyond it). Returns ``(source, destination, out_edge)`` as int64 arrays over
+    the record's node ids; ``out_edge`` is the index of the record edge t -> output (amount, timestamp).
+    """
+    node_type = record["node_type"].numpy()
+    src, dst = record["edge_index"].numpy()
+    target = int(record["target"])
+    is_input = (node_type[src] == 0) & (node_type[dst] == 1)
+    is_output = (node_type[src] == 1) & (node_type[dst] == 0)
+    in_tx, in_addr = dst[is_input], src[is_input]
+    out_edges = np.flatnonzero(is_output)
+    out_tx, out_addr = src[out_edges], dst[out_edges]
+    sources, destinations, carried = [], [], []
+    if len(in_tx) and len(out_tx):
+        in_order = np.argsort(in_tx, kind="stable")
+        out_order = np.argsort(out_tx, kind="stable")
+        in_tx_sorted, out_tx_sorted = in_tx[in_order], out_tx[out_order]
+        for position, tx in enumerate(np.intersect1d(in_tx_sorted, out_tx_sorted)):
+            lo, hi = np.searchsorted(in_tx_sorted, tx), np.searchsorted(in_tx_sorted, tx, side="right")
+            inputs = in_addr[in_order[lo:hi]]
+            lo, hi = np.searchsorted(out_tx_sorted, tx), np.searchsorted(out_tx_sorted, tx, side="right")
+            outputs = out_order[lo:hi]  # positions in out_edges
+            pair_in = np.repeat(inputs, len(outputs))
+            pair_out = np.tile(outputs, len(inputs))
+            if max_pairs_per_tx and len(pair_in) > max_pairs_per_tx:
+                with_target = (pair_in == target) | (out_addr[pair_out] == target)
+                keep = np.flatnonzero(with_target)
+                others = np.flatnonzero(~with_target)
+                room = max(max_pairs_per_tx - len(keep), 0)
+                if room and len(others):
+                    rng = np.random.default_rng(
+                        int.from_bytes(hashlib.blake2b(f"{seed}:{graph_id}:{int(tx)}".encode(), digest_size=8)
+                                       .digest(), "big"))
+                    keep = np.concatenate([keep, rng.choice(others, size=min(room, len(others)), replace=False)])
+                keep.sort()
+                pair_in, pair_out = pair_in[keep], pair_out[keep]
+            sources.append(pair_in)
+            destinations.append(out_addr[pair_out])
+            carried.append(out_edges[pair_out])
+    if not sources:
+        empty = np.zeros(0, dtype=np.int64)
+        return empty, empty, empty
+    return (np.concatenate(sources).astype(np.int64), np.concatenate(destinations).astype(np.int64),
+            np.concatenate(carried).astype(np.int64))
+
+
+def thesis_node_features(record):
+    """``[nodes, 3]`` thesis node inputs of every record node, from the typed graph's aggregates.
+
+    average fee = total fees / transactions, average amount = ``avg_transaction_value`` (the cached
+    ``x[:, 3]``, ``x[:, 2]`` and ``x[:, 4]`` are signed log1p values and are inverted exactly), both as log1p;
+    max time label = largest time label (0-3) of the node's edges with a known timestamp, 0 if none."""
+    x = record["x"].to(torch.float64)
+    fees = torch.expm1(x[:, 3].abs()) * torch.sign(x[:, 3])
+    count = torch.expm1(x[:, 2].abs()).clamp(min=1.0)
+    avg_fee = torch.log1p((fees / count).clamp(min=0.0))
+    avg_amount = x[:, 4]
+    bucket = _time_bucket(record["timestamp"])
+    src, dst = record["edge_index"]
+    node_count = x.size(0)
+    max_label = torch.full((node_count,), -1, dtype=torch.long)
+    if bucket.numel():
+        max_label = max_label.scatter_reduce(0, src, bucket, reduce="amax")
+        max_label = max_label.scatter_reduce(0, dst, bucket, reduce="amax")
+    max_label = max_label.clamp(min=0).to(torch.float64)
+    return torch.stack([avg_fee, avg_amount, max_label], dim=1).to(torch.float)
+
+
+def materialize_thesis(record, encoded_label, edge_direction="forward", max_pairs_per_tx=THESIS_MAX_PAIRS_PER_TX,
+                       seed=42, graph_id=""):
+    """``Data`` of the 2024 thesis input: address-only projection (``project_address_graph``) with thesis node
+    and edge features. Nodes: address nodes in at least one kept pair, plus the labeled address."""
+    source, destination, carried = project_address_graph(record, max_pairs_per_tx, seed, graph_id)
+    node_type = record["node_type"].numpy()
+    target = int(record["target"])
+    keep = np.zeros(len(node_type), dtype=bool)
+    keep[source] = True
+    keep[destination] = True
+    if target >= 0:
+        keep[target] = True
+    keep &= node_type == 0
+    new_index = np.cumsum(keep) - 1
+    x = thesis_node_features(record)[torch.from_numpy(np.flatnonzero(keep))]
+    node_count = int(keep.sum())
+    target_mask = torch.zeros(node_count, dtype=torch.bool)
+    if target >= 0:
+        target_mask[int(new_index[target])] = True
+    edge_index = torch.from_numpy(np.stack([new_index[source], new_index[destination]]).astype(np.int64)).reshape(2, -1)
+    carried_t = torch.from_numpy(carried)
+    tx_of_edge = record["edge_index"][0][carried_t]  # the transaction node of each pair (edge t -> output)
+    amount = record["edge_values"][carried_t, 0:1]
+    fee = record["x"][tx_of_edge, 3:4]  # signed log1p of the transaction fee
+    bucket = _time_bucket(record["timestamp"][carried_t])
+    one_hot = torch.nn.functional.one_hot(bucket.clamp(min=0), 4).to(torch.float)
+    one_hot[bucket < 0] = 0
+    edge_attr = torch.cat([amount.to(torch.float), fee.to(torch.float), one_hot], dim=1).reshape(-1, 6)
+    if edge_direction == "both":
+        forward = torch.cat([edge_attr, torch.zeros(edge_attr.size(0), 1)], dim=1)
+        backward = torch.cat([edge_attr, torch.ones(edge_attr.size(0), 1)], dim=1)
+        edge_index = torch.cat([edge_index, edge_index.flip(0)], dim=1)
+        edge_attr = torch.cat([forward, backward], dim=0)
+    elif edge_direction != "forward":
+        raise ValueError(f"edge_direction must be one of {EDGE_DIRECTIONS}, got {edge_direction!r}")
+    return Data(x=x, edge_index=edge_index, edge_attr=edge_attr, y=torch.tensor([encoded_label], dtype=torch.long),
+                target_mask=target_mask, num_nodes=node_count)
+
+
 def materialize(record, encoded_label, time_feature="time_of_day", node_features="base", edge_direction="forward",
                 node_chain=None):
     """Model input ``Data`` of a cached record; ``node_chain`` holds the record's rows of the node chain
@@ -284,6 +424,8 @@ def materialize(record, encoded_label, time_feature="time_of_day", node_features
             # Statistics exist for address nodes other than the labeled address; all other rows are zero.
             known = ((record["node_type"] == 0) & ~target_mask).float().unsqueeze(1)
             x = torch.cat([x, node_chain.to(x.dtype) * known, known], dim=1)
+    elif node_features == "thesis_address":
+        return materialize_thesis(record, encoded_label, edge_direction)
     elif node_features != "base":
         raise ValueError(f"node_features must be one of {NODE_FEATURE_MODES}, got {node_features!r}")
 
@@ -563,7 +705,15 @@ class CachedGraphDataset(torch.utils.data.Dataset):
 
     def __init__(self, base_dir, label_encoder, cache, logger=None, time_feature="time_of_day",
                  node_features="base", edge_direction="forward", workers=4, preload=False, prune=None,
-                 graph_features=False, node_chain_table=None):
+                 graph_features=False, node_chain_table=None,
+                 thesis_max_pairs=THESIS_MAX_PAIRS_PER_TX, projection_seed=42):
+        """``thesis_max_pairs`` / ``projection_seed``: pair cap and sampling seed of
+        ``node_features="thesis_address"``. Node-table transforms (placement control) are part of
+        ``node_chain_table`` (``dataset/node_chain.py``)."""
+        if node_features not in NODE_FEATURE_MODES:
+            raise ValueError(f"node_features must be one of {NODE_FEATURE_MODES}, got {node_features!r}")
+        self.thesis_max_pairs = thesis_max_pairs
+        self.projection_seed = projection_seed
         self.base_dir = base_dir
         self.cache = cache
         self.time_feature = time_feature
@@ -618,8 +768,12 @@ class CachedGraphDataset(torch.utils.data.Dataset):
             record = self.cache.load(self.keys[idx])
         else:
             record = torch.load(self.record_paths[idx], weights_only=True)
-        data = materialize(record, self.encoded[idx], self.time_feature, self.node_features, self.edge_direction,
-                           node_chain=self.node_chain.rows(idx) if self.node_chain is not None else None)
+        if self.node_features == "thesis_address":
+            data = materialize_thesis(record, self.encoded[idx], self.edge_direction, self.thesis_max_pairs,
+                                      self.projection_seed, self.keys[idx][0])
+        else:
+            data = materialize(record, self.encoded[idx], self.time_feature, self.node_features, self.edge_direction,
+                               node_chain=self.node_chain.rows(idx) if self.node_chain is not None else None)
         if self.graph_features:  # the tabular features of the graph (``models.tabular.features``)
             from models.tabular.features import graph_feature_tensor
 

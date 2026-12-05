@@ -344,6 +344,17 @@ _CHAIN_ACTIVITY_STATS = ("mean_lograte", "max_lograte", "mean_loglife", "recv_sh
 CHAIN_ACTIVITY = [f"cs_{role}_{stat}" for role in CHAIN_ROLES for stat in _CHAIN_ACTIVITY_STATS]
 CHAIN_TABLES["v5"] = ("chain_degree_v2.npz", CHAIN_DEGREE + CHAIN_ACTIVITY)
 _COLUMNS["v5"] = VISIBLE_V3 + CHAIN_DEGREE + CHAIN_ACTIVITY
+# Exact as-of sets (paper run, plan v1.1 C4): the same columns as v4a and v5, but every counterparty
+# statistic is counted by the exact block-ordered pass (data/models/paper/asof/exact_asof_pass.py) up to
+# and including the block of the graph's last transaction, instead of the tip count scaled by the share of
+# the counterparty's lifetime (v4a) or the tip count itself (v5). The tables live outside the split folder
+# (an absolute path replaces <split root>/chain_features in chain_table_path).
+EXACT_ASOF_DIR = "/mnt/mydrive/validation-model/paper_run/asof_exact"
+CHAIN_TABLES["v4a_exact"] = (f"{EXACT_ASOF_DIR}/chain_asof_exact_v1.npz", CHAIN_ASOF)
+_COLUMNS["v4a_exact"] = VISIBLE_V3 + CHAIN_ASOF
+CHAIN_TABLES["v5a_exact"] = (f"{EXACT_ASOF_DIR}/chain_activity_exact_v1.npz", CHAIN_DEGREE + CHAIN_ACTIVITY)
+_COLUMNS["v5a_exact"] = VISIBLE_V3 + CHAIN_DEGREE + CHAIN_ACTIVITY
+FEATURE_SETS = FEATURE_SETS + ("v4a_exact", "v5a_exact")
 
 
 def chain_table_path(base_dir, feature_set):

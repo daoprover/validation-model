@@ -18,6 +18,7 @@ from dataset.graph_cache import (
     GraphCache,
     load_prune_map,
     NodeBudgetBatchSampler,
+    THESIS_MAX_PAIRS_PER_TX,
     model_edge_dim,
     node_feature_dim,
 )
@@ -88,15 +89,30 @@ def cached_dataset(hyperparams, directory, label_encoder, logger, cache=None, pr
         prune=prune_map(hyperparams),
         graph_features=graph_feature_set(getattr(hyperparams, "model", None)),
         node_chain_table=_get(dataset, "node_chain_table", None),
+        thesis_max_pairs=_get(dataset, "thesis_max_pairs", THESIS_MAX_PAIRS_PER_TX),
     )
 
 
 def input_dims(hyperparams):
     dataset = hyperparams.dataset
+    node_features = _get(dataset, "node_features", "base")
     return (
-        node_feature_dim(_get(dataset, "node_features", "base")),
-        model_edge_dim(_get(dataset, "edge_time_feature", "time_of_day"), _get(dataset, "edge_direction", "forward")),
+        node_feature_dim(node_features),
+        model_edge_dim(_get(dataset, "edge_time_feature", "time_of_day"), _get(dataset, "edge_direction", "forward"),
+                       node_features),
     )
+
+
+def build_optimizer(training, parameters):
+    """``training.optimizer``: "adamw" (default, decoupled weight decay; every run before plan v1.1) or "adam"
+    (L2 weight decay, the 2024 optimiser: Adam, lr 1e-4, weight decay 5e-4; plan v1.1 C6)."""
+    kind = str(_get(training, "optimizer", "adamw")).lower()
+    weight_decay = _get(training, "weight_decay", 5e-4)
+    if kind == "adamw":
+        return torch.optim.AdamW(parameters, lr=training.learning_rate, weight_decay=weight_decay)
+    if kind == "adam":
+        return torch.optim.Adam(parameters, lr=training.learning_rate, weight_decay=weight_decay)
+    raise ValueError(f"training.optimizer must be adamw or adam, got {kind!r}")
 
 
 class GatTrainer():
@@ -222,8 +238,7 @@ class GatTrainer():
         model = build_model(_get(hyperparams, "model", None), node_dim, edge_dim, num_classes).to(device)
         self.logger.info("Model %s: %s parameters, node features %s, edge features %s, device %s",
                          type(model).__name__, sum(p.numel() for p in model.parameters()), node_dim, edge_dim, device)
-        optimizer = torch.optim.AdamW(model.parameters(), lr=training.learning_rate,
-                                      weight_decay=_get(training, "weight_decay", 5e-4))
+        optimizer = build_optimizer(training, model.parameters())
         if training.class_weighted_loss:
             total = sum(training_label_counts.values())
             class_weights = torch.tensor(

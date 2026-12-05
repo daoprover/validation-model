@@ -83,6 +83,8 @@ class DatasetParams:
         # typed_chain only: file name of the node chain table in <split root>/chain_features
         # (None = node_chain_v1.npy, statistics to the chain tip).
         self.node_chain_table = json_dictionary.get("node_chain_table")
+        # thesis_address only: address pairs kept per transaction (pairs with the labeled address always kept).
+        self.thesis_max_pairs = json_dictionary.get("thesis_max_pairs", 100)
         # "forward": address -> tx -> address edges only; "both" adds reverse
         # edges with a direction flag, so every node hears from all neighbours.
         self.edge_direction = json_dictionary.get("edge_direction", "forward")
@@ -186,6 +188,8 @@ class TrainingParams:
         self.seed = json_dictionary.get("seed", 42)
         self.class_weighted_loss = json_dictionary.get("class_weighted_loss", True)
         self.weight_decay = json_dictionary.get("weight_decay", 5e-4)
+        # "adamw" (decoupled weight decay, all runs before plan v1.1) or "adam" (L2 decay, the 2024 optimiser).
+        self.optimizer = json_dictionary.get("optimizer", "adamw")
         # A batch holds at most batch_size graphs and max_nodes_per_batch nodes
         # (a larger graph is trained alone); null disables the node budget.
         self.max_nodes_per_batch = json_dictionary.get("max_nodes_per_batch")
@@ -217,6 +221,21 @@ class TrainingParams:
         # counterparty, timing and amount features) or "v3" (adds payer and cash-out features).
         self.feature_set = json_dictionary.get("feature_set", "v1")
         self.tabular_grid = json_dictionary.get("tabular_grid")  # null or "wide"
+        # Tabular estimator (models/tabular/train_tabular.py): "hgb" (gradient boosting, all runs before plan
+        # v1.1), "logreg" or "rf" (plan v1.1 C8); estimator_grid overrides the estimator's default grid.
+        self.estimator = json_dictionary.get("estimator", "hgb")
+        self.estimator_grid = json_dictionary.get("estimator_grid")
+        self.n_jobs = json_dictionary.get("n_jobs", 3)
+        # Read exported feature matrices (<features_dir>/<set>_<split>.npz, evaluation/graph_meta.py) and labels
+        # from graph_meta instead of the graph cache (plan v1.1 C17); null = the graph cache.
+        self.features_dir = json_dictionary.get("features_dir")
+        self.graph_meta = json_dictionary.get("graph_meta")
+        # Restrict training / validation graphs to the names in a file (one stem per line, or an .npz with
+        # "names"); forward-in-time arms (plan v1.1 C26). Null = all graphs of the split.
+        self.train_names = json_dictionary.get("train_names")
+        self.valid_names = json_dictionary.get("valid_names")
+        # Use only these columns of the feature set (e.g. the BitcoinHeist Tier-1 subset, plan v1.1 C9).
+        self.feature_columns = json_dictionary.get("feature_columns")
 
     @staticmethod
     def default() -> TrainingParams:
