@@ -95,6 +95,11 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - `runs/RUNLOG.csv` had 1,755 NUL bytes (lines 75–77) from the power cut. No rows were lost: every finished job in both status files has a row. The NULs were stripped; the damaged copy is kept as `runs/RUNLOG.csv.nul-20261206`.
 - `runs/graph_meta.npz` is not in git (32 MB); its SHA-256 is in `runs/checks/graph_meta.sha256`.
 
+## Second outage on 2026-12-06
+
+- Clean system shutdown at 18:31, back at 22:42 (about 4 h 10 min lost).
+- The queue resumed GINE v_12_2 from its checkpoint at epoch 5; the best validation AP so far is 0.7948, at epoch 4.
+
 ## Running / queued
 
 - **GPU queue (runs/QUEUE.md), in order:**
