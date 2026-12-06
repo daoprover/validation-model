@@ -1,0 +1,82 @@
+{
+ "models": [
+  {
+   "id": "e_8_1",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v8_nc_replace.json"
+  },
+  {
+   "id": "e_8_0",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v8_nc.json"
+  },
+  {
+   "id": "e_8_2",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v8_nc_gine.json"
+  },
+  {
+   "id": "e_7_0",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f5.json"
+  },
+  {
+   "id": "e_6_1",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f4a.json"
+  },
+  {
+   "id": "e_6_0",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f4.json"
+  },
+  {
+   "id": "gine_v_12_0",
+   "kind": "single",
+   "hyperparams": "models/gnn/gine/hyperparams_v8_nc.json",
+   "member_kind": "gnn"
+  },
+  {
+   "id": "sage_ae_v_12_0",
+   "kind": "single",
+   "hyperparams": "models/gnn/encoder/hyperparams_v8_nc.json",
+   "member_kind": "gnn"
+  },
+  {
+   "id": "tab_v5_v_11_0",
+   "kind": "single",
+   "hyperparams": "models/tabular/hyperparams_v7_f5.json",
+   "member_kind": "tabular"
+  }
+ ],
+ "pairs": [
+  [
+   "e_8_1",
+   "e_7_0"
+  ],
+  [
+   "e_8_1",
+   "e_8_2"
+  ],
+  [
+   "e_8_1",
+   "e_8_0"
+  ],
+  [
+   "e_8_1",
+   "e_6_1"
+  ],
+  [
+   "e_8_1",
+   "gine_v_12_0"
+  ],
+  [
+   "e_6_1",
+   "e_6_0"
+  ],
+  [
+   "e_8_0",
+   "e_8_1"
+  ]
+ ]
+}
