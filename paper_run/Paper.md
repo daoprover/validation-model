@@ -187,7 +187,7 @@ R6 concerns features that describe the counterparties of an address on the whole
 ## 5 Dataset
 
 %% D1 · new, from notes §2 %%
-Our dataset holds 351,501 address graphs: 300,424 white and 51,077 anomaly (14.5%). Each graph is built around one labelled address. ^d1
+Our dataset holds 351,501 address graphs: 296,424 white and 55,077 anomaly (15.7%). Each graph is built around one labelled address. ^d1
 
 ### 5.1 Data taken from the chain
 
@@ -281,14 +281,14 @@ A random split of address graphs leaks: two graphs that share a transaction carr
 
 %% CHECK (reproducibility): Louvain weights, resolution and seed; graph-size bins; target ratios and assignment rule; whether any graphs were excluded from split_v4 (146 were from split_v3). Candidate appendix. %%
 
-**Table 4.** Split. ==Mock: train and validation anomaly counts are placeholders, split in proportion to the part sizes; replace with the counts from split_v4.==
+**Table 4.** Split (split_v4) and what each part is used for (Section 7).
 
-| Part | Graphs | Anomalies | Anomaly share |
-| --- | --- | --- | --- |
-| Train | 263,219 | ==38,251== | ==14.5%== |
-| Validation | 44,482 | ==6,464== | ==14.5%== |
-| Test | 43,800 | 6,362 | 14.5% |
-| Total | 351,501 | 51,077 | 14.5% |
+| Part | Graphs | Anomalies | Anomaly share | Used for |
+| --- | --- | --- | --- | --- |
+| Train | 263,219 | 42,031 | 16.0% | fitting the network weights and the trees |
+| Validation | 44,482 | 6,684 | 15.0% | choosing epochs, tree settings, stacker weights and thresholds |
+| Test | 43,800 | 6,362 | 14.5% | scoring once, with every choice fixed |
+| Total | 351,501 | 55,077 | 15.7% | |
 
 %% D15 · new %%
 Where a clean cut is impossible, the shared transactions are removed from the training graphs rather than dropping whole graphs; 73,271 training graphs were pruned this way. The final audit finds no target address and no transaction in more than one part. Of the test graphs, 38 have a graph-level feature vector identical to a training graph, all with the same label. ^d15
@@ -496,6 +496,12 @@ $$
 %% E1 %%
 Every model is trained on the training split, selected and calibrated on the validation split, and scored once on the test split: epochs, hyperparameters, stacker weights and thresholds are never chosen on test. The development of features and members, however, was sequential and guided by test results, and Sections 8.4 and 8.7 report that sequence as it happened. All results in Sections 8.1–8.6 are on the same 43,800 test graphs, so all numbers there are directly comparable; results in Section 8.7 marked as pilot or earlier dataset version are not. ^e1
 
+%% E1a · new, 2026-12-06 (counts: split_v4 split_report; roles: train_gat.py, train_tabular.py, ensemble.py) %%
+**Data used at each stage.** Every model uses the three parts of Table 4 in the same way. Only the training part (263,219 graphs, 42,031 anomalies) fits model parameters: the weights of the networks and the trees of the gradient-boosted models, which hold out a random 10% of it to stop boosting early. The validation part (44,482 graphs, 6,684 anomalies) makes every choice: the epoch of each network (best validation AP), the setting of each tree model from its grid, the stacker weights, and the thresholds, which are chosen by maximum $F_{0.5}$ on five-fold out-of-fold stacker scores. The test part (43,800 graphs, 6,362 anomalies) is scored once, with everything fixed. The three parts come from the grouped split of Section 5.6 and share no target address and no transaction. ^e1a
+
+%% E1b · new, 2026-12-06 %%
+**Seeds.** A seed is the starting value of a random-number generator. Fixing it makes a run repeatable; changing it shows how much a result depends on chance rather than on the method. In a network, the seed sets the initial weights, the dropout masks and the order in which training graphs are grouped into batches. In a tree model, it sets which 10% of the training graphs are held out for early stopping and, for the grid settings that use them, the random subsets of features. The seed does not change the data: the split, the counterparty cap of Section 5.3 and the five validation folds of the stacker use their own fixed seed (42) and are the same in every run. Single-model results use seed 42; repeats use seeds 43 and 44 and are reported as mean ± standard deviation over the three seeds. ^e1b
+
 %% CHECK (reviewer risk): report validation AP for the selections in Tables 11 and 14 (e.g. e_8_1 vs e_8_0 vs e_8_2) to show the same choices follow from validation; or build a sealed second test set from labels published after the snapshot. %%
 
 %% E0 · notation %%
@@ -536,7 +542,7 @@ We use three kinds of labels. Dataset versions D1–D4 are the four builds of th
 | Family hold-out | train without one family, measure it on test | whether unseen families are detected |
 
 %% E4 %%
-**Statistical checks.** Differences between ensembles are tested with a paired bootstrap [@efron1993bootstrap] over the test graphs, with 1,000 resamples, and reported with 95% intervals. To measure the effect of random initialisation, the ensembles of steps S2–S4 were rebuilt with every member retrained on seeds 42, 43 and 44; for S1 only the networks were reseeded. The test graphs stay fixed, so the seed changes the initialisation and batch order of the networks and the early-stopping holdout and feature subsampling of the tree models. ^e4
+**Statistical checks.** Differences between ensembles are tested with a paired bootstrap [@efron1993bootstrap] over the test graphs, with 1,000 resamples, and reported with 95% intervals. To measure the effect of random initialisation, the ensembles of steps S2–S4 were rebuilt with every member retrained on seeds 42, 43 and 44; for S1 only the networks were reseeded. The data and the test graphs stay the same; only the random choices listed under Seeds change. ^e4
 
 %% Reviewer risk: the bootstrap resamples graphs independently although test graphs come in groups; consider a group (cluster) bootstrap over split groups and repeated group splits for the tree models. %%
 

@@ -104,6 +104,18 @@ Each step below gives the question, what was run (run ids, commit, wall time), t
 | Check | Recomputed v_17_2 seeds and the v5 subsample from stored scores | Exact match | — |
 | RUNLOG repair | 1,755 NUL bytes from the power cut stripped; damaged copy kept | No rows lost (cross-checked against both status files) | Run log stays complete |
 
+## Paper edits made on the author's request (2026-12-06)
+
+The author asked for the meaning of seeds and the use of each data part to be added to the paper. Edited in `paper_run/Paper.md`; `reports/paper_snapshot.md`, the basis of the number diff, is unchanged.
+
+| Where | Change | Source |
+| --- | --- | --- |
+| §5 ^d1 | 300,424 white / 51,077 anomaly (14.5%) → 296,424 / 55,077 (15.7%) | split_report.json; `runs/graph_meta.npz` (W1 fact 9a) |
+| Table 4 | Mock train/validation counts replaced: 42,031 (16.0%) and 6,684 (15.0%); total 55,077 (15.7%); new column "Used for" | Same |
+| §7 new ^e1a | Data used at each stage: train fits parameters (trees hold out 10% for early stopping); validation makes every choice (epoch, tree setting, stacker weights, thresholds by F0.5 on 5-fold OOF); test scored once | `train_gat.py` (the external validation directory overrides validation_split), `train_tabular.py:107`, `evaluation/ensemble.py:172-180` |
+| §7 new ^e1b | What a seed is and what it changes (weights, dropout, batch order; tree early-stopping holdout and feature subsets); data, cap and stacker folds fixed at 42 | `train_gat.py:109,125,210`; seed configs differ from seed 42 only in `training.seed` |
+| §7 ^e4 | Last sentence shortened to point to ^e1b | — |
+
 ## Still open after step 1
 - Author gates listed in `paper_run/Run plan (executed).md` §11.
 - See `runs/STATE.md` for the queue and the next steps.
