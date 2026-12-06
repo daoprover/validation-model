@@ -88,6 +88,11 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - Forward in time: pre-cut training (arm B) loses 0.24–0.31 AP on late test; the size-matched arm C nearly matches arm A, so the loss comes from time, not training-set size.
   - LOSO: an unseen source costs 0.22–0.46 AP; Real-CATS recall at the held-out threshold falls to 0.004–0.011.
   - Spot check: arm A v1 at the 2020 cut recomputed from stored scores = 0.6142200 (exact).
+- **W3** (scripts vm-dev 9569d98):
+  - `reports/w3_subsample.json`: 5 draws of 80% of the train Louvain groups. Test AP: v1 0.757 ± 0.004, v3 0.808 ± 0.002, v4a_exact 0.828 ± 0.001, v5 0.838 ± 0.002. The ranking holds in every draw. Group resampling moves AP 2–7 times more than the tree seed.
+  - Exact-tree seeds (s42/43/44), test AP mean ± SD: v_17_0 0.8336 ± 0.0009, v_17_2 0.8373 ± 0.0011 (recomputed: exact), v_17_1 0.8298, v_17_3 0.8328. Export twins v_10_2e/v_10_3e are bit-identical to v_10_2/v_10_3 at seed 42.
+  - The interrupted v3 subsample left an empty `data/models/paper/w3_subsample/v3` (kept); the re-run is `v3_r2`.
+- `runs/RUNLOG.csv` had 1,755 NUL bytes (lines 75–77) from the power cut. No rows were lost: every finished job in both status files has a row. The NULs were stripped; the damaged copy is kept as `runs/RUNLOG.csv.nul-20261206`.
 - `runs/graph_meta.npz` is not in git (32 MB); its SHA-256 is in `runs/checks/graph_meta.sha256`.
 
 ## Running / queued
@@ -100,7 +105,7 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   5. tip seeds: GINE / SAGE+AE s43, then s44
   6. placement (i) and (ii)
 - **CPU (agents):**
-  - W3: last group-subsampled tree job (v5) in unit `w3-subsample-resume-20261206`; then write `reports/w3_subsample.json`. If the session ended first: check `runs/cpu_status.tsv` for `tab_subsample_v5_s42_20261206`, then summarise `data/models/paper/w3_subsample/{v3,v4a_exact,v5}`.
+  - None. W3 and W5 CPU work is done.
 
 ## Next
 

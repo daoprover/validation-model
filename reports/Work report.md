@@ -95,6 +95,15 @@ Each step below gives the question, what was run (run ids, commit, wall time), t
 | Inference time | `report/inference_time.py` | Tree ≈ 29 ms per address on CPU (record read 19 ms); GNN ≈ 1.9 ms per graph batched on GPU; graph building and counterparty lookups not measured | Deployment paragraph, with the unmeasured parts stated |
 | Check | Recomputed arm A v1 at the 2020 cut from stored scores | 0.6142200 = report | — |
 
+## Step 4: tree seeds and group-subsampled trees (W3, 2026-12-06, CPU)
+
+| Step | What was run | Outcome | How it helps the paper |
+| --- | --- | --- | --- |
+| Exact-tree seeds and export twins | 16 jobs, `runs/cpu_jobs/w3_exact_tree_seeds_20261206.tsv` (vm-run-w2@b50dd69) | Test AP over seeds 42/43/44: v4a_exact 0.8336 ± 0.0009, v5a_exact 0.8373 ± 0.0011, v4a export 0.8296 ± 0.0009. Seed-42 export twins are bit-identical to the stored v_10_2/v_10_3. Seed 42 has the highest validation AP in 5 of 6 rows | n = 3 means for the tree rows (decision 0.2); confirms the export path changes nothing |
+| Group-subsampled trees (Tier 2 substitute for re-splits, C23) | `tab_subsample_{v1,v3_r2,v4a_exact,v5}_s42` (5 draws of 80% of 158,317 train Louvain groups); resumed after the outage | Test AP v1 0.757 ± 0.004, v3 0.808 ± 0.002, v4a_exact 0.828 ± 0.001, v5 0.838 ± 0.002. The ranking v1 < v3 < v4a_exact < v5 holds in every draw; gaps are stable (v5 − v4a_exact +0.009 to +0.012) | Shows the feature-set ranking is not an artefact of one training set; the spread from training data is 2–7 times the tree-seed spread |
+| Check | Recomputed v_17_2 seeds and the v5 subsample from stored scores | Exact match | — |
+| RUNLOG repair | 1,755 NUL bytes from the power cut stripped; damaged copy kept | No rows lost (cross-checked against both status files) | Run log stays complete |
+
 ## Still open after step 1
 - Author gates listed in `paper_run/Run plan (executed).md` §11.
 - See `runs/STATE.md` for the queue and the next steps.

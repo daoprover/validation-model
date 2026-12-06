@@ -1,0 +1,428 @@
+{
+  "what": "W3.3 Tier-2 substitute (C23): tree models retrained on 5 random draws of 80% of the training Louvain groups (graph_meta louvain_id, recomputed per split: 158,317 train groups, largest 100 graphs); tree seed fixed at 42; validation (grid choice, threshold) and test unchanged. SD = sample SD over the 5 draws (ddof 1).",
+  "script": "scripts/group_subsample_trees.py (vm-run-w2@b50dd691cdd7)",
+  "draw_seeds": "1000..1004",
+  "job_lists": [
+    "runs/cpu_jobs/w3_subsample_20261206.tsv",
+    "runs/cpu_jobs/w3_subsample_resume_20261206.tsv"
+  ],
+  "created": "2026-12-06T17:47:01+0200",
+  "sets": {
+    "v1": {
+      "run_id": "tab_subsample_v1_s42_20261206",
+      "output": "data/models/paper/w3_subsample/v1",
+      "config": "models/tabular/hyperparams_v4.json",
+      "reference_run": "data/models/v4/tabular/v_7_0",
+      "groups": {
+        "groups": 158317,
+        "largest_share": 0.0003799117844836429,
+        "effective_groups": 20603.195964602022
+      },
+      "test_ap": {
+        "mean": 0.7565670040362551,
+        "sd": 0.0038323658126309884,
+        "min": 0.7510126127013854,
+        "max": 0.7605063654025549
+      },
+      "valid_ap": {
+        "mean": 0.7519551529716095,
+        "sd": 0.004390759394159165,
+        "min": 0.7448062783138945,
+        "max": 0.7552856330880359
+      },
+      "test_roc_auc": {
+        "mean": 0.9088052548672362,
+        "sd": 0.002144704575402031,
+        "min": 0.9064076057493123,
+        "max": 0.9115869265163694
+      },
+      "valid_roc_auc": {
+        "mean": 0.9046941576959433,
+        "sd": 0.0009894166772664724,
+        "min": 0.9039140081916442,
+        "max": 0.9063037549537718
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "groups_kept": 126654,
+          "train_graphs": 210412,
+          "train_anomalies": 33576,
+          "valid_ap": 0.7550620187683114,
+          "test_ap": 0.7578460435652314,
+          "test_roc_auc": 0.9080821819897004
+        },
+        {
+          "draw": 1,
+          "groups_kept": 126654,
+          "train_graphs": 210374,
+          "train_anomalies": 33555,
+          "valid_ap": 0.7538937650775864,
+          "test_ap": 0.7605063654025549,
+          "test_roc_auc": 0.9115869265163694
+        },
+        {
+          "draw": 2,
+          "groups_kept": 126654,
+          "train_graphs": 211450,
+          "train_anomalies": 33807,
+          "valid_ap": 0.7552856330880359,
+          "test_ap": 0.7590464806974316,
+          "test_roc_auc": 0.9104465647481315
+        },
+        {
+          "draw": 3,
+          "groups_kept": 126654,
+          "train_graphs": 210283,
+          "train_anomalies": 33214,
+          "valid_ap": 0.7448062783138945,
+          "test_ap": 0.7510126127013854,
+          "test_roc_auc": 0.9075029953326669
+        },
+        {
+          "draw": 4,
+          "groups_kept": 126654,
+          "train_graphs": 210929,
+          "train_anomalies": 33585,
+          "valid_ap": 0.7507280696102197,
+          "test_ap": 0.7544235178146719,
+          "test_roc_auc": 0.9064076057493123
+        }
+      ],
+      "full_train_seed42": {
+        "valid_ap": 0.7586060062385982,
+        "test_ap": 0.7598752892399926
+      },
+      "tree_seeds_full_train": {
+        "42": {
+          "valid_ap": 0.7586060062385982,
+          "test_ap": 0.7598752892399926
+        },
+        "43": {
+          "valid_ap": 0.7576530658204685,
+          "test_ap": 0.7614022202218668
+        },
+        "44": {
+          "valid_ap": 0.7572421273125816,
+          "test_ap": 0.7620733843634535
+        }
+      },
+      "tree_seed_sd": {
+        "test_ap": 0.0011264695365123267,
+        "valid_ap": 0.00069965844317088
+      }
+    },
+    "v3": {
+      "run_id": "tab_subsample_v3_s42_r2_20261206",
+      "output": "data/models/paper/w3_subsample/v3_r2",
+      "config": "models/tabular/hyperparams_v5_f3.json",
+      "reference_run": "data/models/v5/tabular/v_8_0",
+      "groups": {
+        "groups": 158317,
+        "largest_share": 0.0003799117844836429,
+        "effective_groups": 20603.195964602022
+      },
+      "test_ap": {
+        "mean": 0.8075559360530393,
+        "sd": 0.0021532085384858312,
+        "min": 0.8045488358202454,
+        "max": 0.8100170861373188
+      },
+      "valid_ap": {
+        "mean": 0.803421218007258,
+        "sd": 0.004005246093650001,
+        "min": 0.7972534201461556,
+        "max": 0.8067900531431045
+      },
+      "test_roc_auc": {
+        "mean": 0.9312683282173546,
+        "sd": 0.001444190429366197,
+        "min": 0.9296130747129502,
+        "max": 0.9332550218750854
+      },
+      "valid_roc_auc": {
+        "mean": 0.9275480974187996,
+        "sd": 0.0019698369194010466,
+        "min": 0.9246554703577357,
+        "max": 0.9299365356090357
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "groups_kept": 126654,
+          "train_graphs": 210412,
+          "train_anomalies": 33576,
+          "valid_ap": 0.8063594495505891,
+          "test_ap": 0.8100170861373188,
+          "test_roc_auc": 0.9309738490995881
+        },
+        {
+          "draw": 1,
+          "groups_kept": 126654,
+          "train_graphs": 210374,
+          "train_anomalies": 33555,
+          "valid_ap": 0.8051029119441897,
+          "test_ap": 0.808844281684958,
+          "test_roc_auc": 0.9332550218750854
+        },
+        {
+          "draw": 2,
+          "groups_kept": 126654,
+          "train_graphs": 211450,
+          "train_anomalies": 33807,
+          "valid_ap": 0.8067900531431045,
+          "test_ap": 0.8080536187689495,
+          "test_roc_auc": 0.9321354342627364
+        },
+        {
+          "draw": 3,
+          "groups_kept": 126654,
+          "train_graphs": 210283,
+          "train_anomalies": 33214,
+          "valid_ap": 0.7972534201461556,
+          "test_ap": 0.8045488358202454,
+          "test_roc_auc": 0.9303642611364127
+        },
+        {
+          "draw": 4,
+          "groups_kept": 126654,
+          "train_graphs": 210929,
+          "train_anomalies": 33585,
+          "valid_ap": 0.801600255252251,
+          "test_ap": 0.8063158578537248,
+          "test_roc_auc": 0.9296130747129502
+        }
+      ],
+      "full_train_seed42": {
+        "valid_ap": 0.8098271950178476,
+        "test_ap": 0.8119453113865668
+      },
+      "tree_seeds_full_train": {
+        "42": {
+          "valid_ap": 0.8098271950178476,
+          "test_ap": 0.8119453113865668
+        },
+        "43": {
+          "valid_ap": 0.8102592674818346,
+          "test_ap": 0.8115190287490132
+        },
+        "44": {
+          "valid_ap": 0.8092666186098432,
+          "test_ap": 0.8113156899347733
+        }
+      },
+      "tree_seed_sd": {
+        "test_ap": 0.000321321939549377,
+        "valid_ap": 0.0004977088014781509
+      }
+    },
+    "v4a_exact": {
+      "run_id": "tab_subsample_v4a_exact_s42_20261206",
+      "output": "data/models/paper/w3_subsample/v4a_exact",
+      "config": "models/tabular/hyperparams_paper_v4a_exact.json",
+      "reference_run": "data/models/paper/tabular/v_17_0",
+      "groups": {
+        "groups": 158317,
+        "largest_share": 0.0003799117844836429,
+        "effective_groups": 20603.195964602022
+      },
+      "test_ap": {
+        "mean": 0.8278326331731988,
+        "sd": 0.001438190872785984,
+        "min": 0.8255129779572212,
+        "max": 0.8291525254392003
+      },
+      "valid_ap": {
+        "mean": 0.8262579429278016,
+        "sd": 0.0027605851597648223,
+        "min": 0.822465857185584,
+        "max": 0.8287001246352734
+      },
+      "test_roc_auc": {
+        "mean": 0.9417275136430533,
+        "sd": 0.0011038867383268791,
+        "min": 0.9402926366499874,
+        "max": 0.9430905896449414
+      },
+      "valid_roc_auc": {
+        "mean": 0.9404414554751963,
+        "sd": 0.0007961605932467665,
+        "min": 0.9392057883747454,
+        "max": 0.9411149654741261
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "groups_kept": 126654,
+          "train_graphs": 210412,
+          "train_anomalies": 33576,
+          "valid_ap": 0.8287001246352734,
+          "test_ap": 0.8288595858445245,
+          "test_roc_auc": 0.9410289603992696
+        },
+        {
+          "draw": 1,
+          "groups_kept": 126654,
+          "train_graphs": 210374,
+          "train_anomalies": 33555,
+          "valid_ap": 0.827840543576487,
+          "test_ap": 0.8291525254392003,
+          "test_roc_auc": 0.9430905896449414
+        },
+        {
+          "draw": 2,
+          "groups_kept": 126654,
+          "train_graphs": 211450,
+          "train_anomalies": 33807,
+          "valid_ap": 0.8280919096285071,
+          "test_ap": 0.8280377328503852,
+          "test_roc_auc": 0.9424065581575013
+        },
+        {
+          "draw": 3,
+          "groups_kept": 126654,
+          "train_graphs": 210283,
+          "train_anomalies": 33214,
+          "valid_ap": 0.822465857185584,
+          "test_ap": 0.8255129779572212,
+          "test_roc_auc": 0.9402926366499874
+        },
+        {
+          "draw": 4,
+          "groups_kept": 126654,
+          "train_graphs": 210929,
+          "train_anomalies": 33585,
+          "valid_ap": 0.8241912796131567,
+          "test_ap": 0.8276003437746625,
+          "test_roc_auc": 0.9418188233635663
+        }
+      ],
+      "full_train_seed42": {
+        "valid_ap": 0.834070708779592,
+        "test_ap": 0.8346187383172632
+      },
+      "tree_seeds_full_train": {
+        "42": {
+          "valid_ap": 0.834070708779592,
+          "test_ap": 0.8346187383172632
+        },
+        "43": {
+          "valid_ap": 0.8329131581024238,
+          "test_ap": 0.8330945569893615
+        },
+        "44": {
+          "valid_ap": 0.8326928471018593,
+          "test_ap": 0.8329436260631757
+        }
+      },
+      "tree_seed_sd": {
+        "test_ap": 0.0009266345853497054,
+        "valid_ap": 0.0007401535099948903
+      }
+    },
+    "v5": {
+      "run_id": "tab_subsample_v5_s42_20261206",
+      "output": "data/models/paper/w3_subsample/v5",
+      "config": "models/tabular/hyperparams_v7_f5.json",
+      "reference_run": "data/models/v7/tabular/v_11_0",
+      "groups": {
+        "groups": 158317,
+        "largest_share": 0.0003799117844836429,
+        "effective_groups": 20603.195964602022
+      },
+      "test_ap": {
+        "mean": 0.8383635252710875,
+        "sd": 0.001885902595172565,
+        "min": 0.8356312902775985,
+        "max": 0.8408868318327668
+      },
+      "valid_ap": {
+        "mean": 0.8370663558704688,
+        "sd": 0.00103460220876869,
+        "min": 0.8355318397212976,
+        "max": 0.8384224407476302
+      },
+      "test_roc_auc": {
+        "mean": 0.9464364698183003,
+        "sd": 0.0007076933479730906,
+        "min": 0.9456080201609739,
+        "max": 0.9475036744813039
+      },
+      "valid_roc_auc": {
+        "mean": 0.9455005495685291,
+        "sd": 0.00039816283482563893,
+        "min": 0.9451646234104255,
+        "max": 0.9461477583015626
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "groups_kept": 126654,
+          "train_graphs": 210412,
+          "train_anomalies": 33576,
+          "valid_ap": 0.8371411337721026,
+          "test_ap": 0.8379552985391735,
+          "test_roc_auc": 0.9460387900009772
+        },
+        {
+          "draw": 1,
+          "groups_kept": 126654,
+          "train_graphs": 210374,
+          "train_anomalies": 33555,
+          "valid_ap": 0.8384224407476302,
+          "test_ap": 0.8408868318327668,
+          "test_roc_auc": 0.9475036744813039
+        },
+        {
+          "draw": 2,
+          "groups_kept": 126654,
+          "train_graphs": 211450,
+          "train_anomalies": 33807,
+          "valid_ap": 0.8373143166555165,
+          "test_ap": 0.8385356458682424,
+          "test_roc_auc": 0.9464555704538703
+        },
+        {
+          "draw": 3,
+          "groups_kept": 126654,
+          "train_graphs": 210283,
+          "train_anomalies": 33214,
+          "valid_ap": 0.8355318397212976,
+          "test_ap": 0.8356312902775985,
+          "test_roc_auc": 0.9456080201609739
+        },
+        {
+          "draw": 4,
+          "groups_kept": 126654,
+          "train_graphs": 210929,
+          "train_anomalies": 33585,
+          "valid_ap": 0.8369220484557975,
+          "test_ap": 0.838808559837656,
+          "test_roc_auc": 0.9465762939943762
+        }
+      ],
+      "full_train_seed42": {
+        "valid_ap": 0.8439144683985202,
+        "test_ap": 0.842427820124813
+      },
+      "tree_seeds_full_train": {
+        "42": {
+          "valid_ap": 0.8439144683985202,
+          "test_ap": 0.842427820124813
+        },
+        "43": {
+          "valid_ap": 0.8432037102760732,
+          "test_ap": 0.8423164241417498
+        },
+        "44": {
+          "valid_ap": 0.8434156459179186,
+          "test_ap": 0.8438204588868194
+        }
+      },
+      "tree_seed_sd": {
+        "test_ap": 0.0008380505454985257,
+        "valid_ap": 0.0003649012862091176
+      }
+    }
+  }
+}
