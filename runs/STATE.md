@@ -72,12 +72,21 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - BitcoinHeist Tier 1 0.48–0.53.
 - The dev branch is merged into the main branch (33c14e7), so all configs resolve from the main checkout.
 
+## Outage on 2026-12-06
+
+- The machine was off from about 12:00 to 16:07, then rebooted five times between 16:07 and 16:14.
+- The queue came back on its own: 2024 GINE (b) resumed from epoch 6.
+- At 16:17 the orchestrator stopped 2024 GINE (b) (rc 143) and re-queued it as `gine2024_v_13_1_s42_r3`, after SAGE+AE v_12_2, so the as-of networks that decide the headline run first.
+  - It learns slowly: validation AP 0.616 at epoch 6, about 22 min per epoch, cap 60.
+- The author chose the full plan (about 7 days) over the minimum path.
+- The CPU batches died: W3 subsample is 1/4 done and W5 generalisation 20/33. Both agents were resumed to finish them.
+
 ## Running / queued
 
 - **GPU queue (runs/QUEUE.md), in order:**
-  1. `gine2024_v_13_1_s42_r2` (running since 09:39)
-  2. `gine_v_12_2_s42` (GINE as-of, exact table)
-  3. `sage_ae_v_12_2_s42`
+  1. `gine_v_12_2_s42` (GINE as-of, exact table), running since 16:17
+  2. `sage_ae_v_12_2_s42`
+  3. `gine2024_v_13_1_s42_r3` (resumes from epoch 6)
   4. `gine2024_v_13_0_s42`
   5. tip seeds: GINE / SAGE+AE s43, then s44
   6. placement (i) and (ii)
