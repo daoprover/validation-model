@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-06 ~00:30 (session 1, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-06 ~10:20 (session 1, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -41,33 +41,57 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - largest component: 16.1% of test, 20.8% of validation, so Louvain is the cluster unit.
 - **W2, W3, W4 code** in tag w2 (176 tests pass). W4 outputs are in `reports/w4/`: Table 16 for e_8_1, the dry run, the 2024 GINE appendix note and the BitcoinHeist design.
 
-## Running / queued (serial queue, in this order)
+## Done on 2026-12-06 (morning)
 
-1. `gine_v_12_1_s42_20261205`: GINE as-of resume. Running at about 1.8 steps/s, about 38 min per epoch. Early stop at epoch 31 at the earliest, 37 at the latest.
-2. `meta_w1b_20261205` (disk, about 1.1–1.8 h): `runs/graph_meta.npz`, float64 feature export to `/mnt/mydrive/validation-model/paper_run/features/`, heights, Louvain for all splits. (`meta_w1_20261205` is skipped.)
-3. `ident_gine_v_12_0_w2_20261206` (GPU): C38 identity check. It writes `runs/checks/identity_w2.ok`, and every later dev-code job is guarded on that file.
-4. `score_gine_v_12_1_w2_20261206`: v_12_1 approximate-table scores and the W2.2 reliance check.
-5. `gine2024_v_13_1_s42_20261206`: 2024 GINE (b).
-6. `exact_asof_pass_20261206` (disk, about 2.5–3 h, MemoryMax 20G): exact as-of pass, then `export-features`.
-7. `score_exact_w2_20261206`: v_12_1, GINE v_12_0 and SAGE+AE v_12_0 scored on the exact table. This feeds decision 0.4.
-8. `sage_ae_v_12_2_s42_20261206`: SAGE+AE as-of on the exact table.
-9. `gine2024_v_13_0_s42_20261206`: 2024 GINE (a).
-10. Tip seeds, frozen code: `gine_v_12_0_s43`, `sage_ae_v_12_0_s43`, `gine_v_12_0_s44`, `sage_ae_v_12_0_s44`.
-11. Placement controls: `gine_v_14_0_s42` (i, dev code) and `gine_v_14_1_s42` (ii, frozen code).
+- **GINE as-of v_12_1** (approximate table) finished at 06:12 after 43 epochs; best epoch 32, validation AP 0.8469.
+- **Meta pass** done in 34 min. All checks pass: family counts match split_report, and the stored no-overlap set (7,963) reproduces.
+  - Outputs: `runs/graph_meta.npz` and the feature exports.
+- **Identity checks:**
+  - **GNN:** the 1e-6 tolerance failed, so a second stage compared against a frozen re-score. It shows GPU non-determinism, not a code change (frozen vs stored 1.37e-6; dev vs frozen 1.07e-6; ΔAP 6e-8). `runs/checks/identity_w2.ok` is written.
+  - **Trees:** v_10_0 retrained from the export is bit-identical to the stored scores.
+- **Exact as-of pass** (2 h 17 min) is valid:
+  - all 351,501 graphs answered at their exact height;
+  - the end checks equal the tip tables;
+  - 0 mismatches in 2.8M sampled rows.
+  - Exact exports v4a_exact and v5a_exact are written.
+- **Decision 0.4 is MATERIAL** (`reports/decision_0_4.json`): v_12_1 validation AP is 0.8469 on the approximate table vs 0.8405 on the exact one. So GINE v_12_2 is retrained on the exact table.
+  - Reliance check: replacing the rate column with its mean drops validation AP to 0.752, so the approximate table leaked the tip rate.
+- **Harness, published models** (`reports/results_existing_legacy*`): with Louvain intervals every published comparison holds.
+  - e_8_1 − e_8_0: +0.0008 [0.0001, 0.0015] with Louvain; the component interval crosses 0.
+  - e_6_1 − e_6_0: −0.0070.
+- **Number diff** (`reports/paper_number_diff.csv`): 736 numbers, 18 changed, none of them headline. Also `claims_to_recheck.md` and `check_closure_draft.md`.
+  - Combiners reproduce 0.8612–0.8620 (`reports/combiners_e_8_1.json`).
+  - Figure data are in `reports/figure_data/`.
+  - Era probe: R² 0.74–0.83 for predicting the year from features.
+- **Trees and baselines** (`reports/results_baselines_trees_*`), test AP:
+  - exact v4a 0.8346 vs approximate v4a 0.8290;
+  - exact v5a 0.8384 vs tip v5 0.8424;
+  - e_6_1x 0.8395 and e_7_0a 0.8434 vs e_7_0 0.8476;
+  - logistic regression 0.40 / 0.63 / 0.58 (v1 / v5 / v4a);
+  - random forest 0.755 / 0.826 / 0.816 (v1 / v5 / v4a);
+  - BitcoinHeist Tier 1 0.48–0.53.
+- The dev branch is merged into the main branch (33c14e7), so all configs resolve from the main checkout.
 
-## Next (orchestrator)
+## Running / queued
 
-- **After meta_w1b:**
-  - harness evaluate with graph_meta (Louvain cluster bootstrap, validation years);
-  - tree identity check from the export: train v_10_0's config with `features_dir` into a scratch directory and compare with the stored scores;
-  - CPU jobs from the export: W4.2 LR/RF (`models/tabular/hyperparams_w4_*.json`), Table 16 with year and batch rows, group-subsampled trees, era probe, generalisation trees;
-  - number diff.
-- **After score_exact:**
-  - decision 0.4: validation AP of `data/models/paper/gine_asof/v_12_1_exact` vs `v_12_1_approx`. If material (> 0.003), queue the GINE v_12_2 retrain (`hyperparams_paper_v12_2_exact.json`), run `make_configs.py --gine-asof v12_2_exact`, and re-tag.
-  - Exact trees v_17_0–3 (CPU, from the export).
-  - Then the ladder (e_6_1x, e_8_3x … e_8_6, mirrors e_9_x) and selection on group out-of-fold validation (decision 0.1).
-- **After selection:** seed configs for the as-of networks and v4a/v5a trees (`scripts/make_seed_configs.py`); queue the as-of seeds.
-- **If the exact pass fails or is cut:** use `make_configs.py --asof-table approx` and label results "approximately as-of".
+- **GPU queue (runs/QUEUE.md), in order:**
+  1. `gine2024_v_13_1_s42_r2` (running since 09:39)
+  2. `gine_v_12_2_s42` (GINE as-of, exact table)
+  3. `sage_ae_v_12_2_s42`
+  4. `gine2024_v_13_0_s42`
+  5. tip seeds: GINE / SAGE+AE s43, then s44
+  6. placement (i) and (ii)
+- **CPU (agents):**
+  - W3: seeds s43/s44 for the exact trees and the export variants of the v4a pair; group-subsampled trees.
+  - W5: forward-in-time, leave-one-source-out, evasion, inference time.
+
+## Next
+
+- After v_12_2 and SAGE+AE v_12_2 are scored: run `make_configs.py --gine-asof v12_2_exact` (vm-dev), commit and tag, then evaluate the ladder e_8_3x, e_8_4, e_8_5, e_8_6 against mirrors e_9_3/4/5 and e_8_1 (harness, group_oof, Louvain).
+  - Select the fresh-address result (decisions 0.1 and 0.3).
+  - Then make seed configs for the selected as-of networks and queue them (as-of seeds rank equal to tip seeds).
+- After the tip seeds: e_8_1_s43/_s44 (`models/ensemble/ensemble_v8_nc_replace_s43/44.json`), the seed-averaged row and n = 3 means.
+- At the end: Results report and Work report (§9).
 
 ## Blocked / waiting
 
