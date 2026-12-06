@@ -1,0 +1,373 @@
+{
+  "limit": 0,
+  "graphs": 351501,
+  "timings_s": {
+    "read_index": 3.7,
+    "louvain_train": 174.8,
+    "louvain_valid": 10.5,
+    "louvain_test": 8.1,
+    "components": 196.0,
+    "features": 60.2,
+    "sources": 9.1,
+    "counterparties": 344.8,
+    "records": 1442.2,
+    "total": 2068.1
+  },
+  "checks": {
+    "train_families_match_split_report": true,
+    "valid_families_match_split_report": true,
+    "test_families_match_split_report": true,
+    "test_shared_rows_equal_stored": true,
+    "test_no_overlap": 7963
+  },
+  "feature_files": [
+    {
+      "set": "v1",
+      "split": "train",
+      "rows": 263219,
+      "columns": 34,
+      "nan_share": 0.0039014705491267282,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v1_train.npz"
+    },
+    {
+      "set": "v1",
+      "split": "valid",
+      "rows": 44482,
+      "columns": 34,
+      "nan_share": 9.25688381552882e-06,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v1_valid.npz"
+    },
+    {
+      "set": "v1",
+      "split": "test",
+      "rows": 43800,
+      "columns": 34,
+      "nan_share": 1.7459038409884502e-05,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v1_test.npz"
+    },
+    {
+      "set": "v2",
+      "split": "train",
+      "rows": 263219,
+      "columns": 65,
+      "nan_share": 0.03809936563499186,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v2_train.npz"
+    },
+    {
+      "set": "v2",
+      "split": "valid",
+      "rows": 44482,
+      "columns": 65,
+      "nan_share": 0.023954719800230343,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v2_valid.npz"
+    },
+    {
+      "set": "v2",
+      "split": "test",
+      "rows": 43800,
+      "columns": 65,
+      "nan_share": 0.02397611520899192,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v2_test.npz"
+    },
+    {
+      "set": "v3",
+      "split": "train",
+      "rows": 263219,
+      "columns": 82,
+      "nan_share": 0.0478548929719007,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v3_train.npz"
+    },
+    {
+      "set": "v3",
+      "split": "valid",
+      "rows": 44482,
+      "columns": 82,
+      "nan_share": 0.026780358402028335,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v3_valid.npz"
+    },
+    {
+      "set": "v3",
+      "split": "test",
+      "rows": 43800,
+      "columns": 82,
+      "nan_share": 0.026999944314511637,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v3_test.npz"
+    },
+    {
+      "set": "v4",
+      "split": "train",
+      "rows": 263219,
+      "columns": 100,
+      "nan_share": 0.04916943685676186,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v4_train.npz"
+    },
+    {
+      "set": "v4",
+      "split": "valid",
+      "rows": 44482,
+      "columns": 100,
+      "nan_share": 0.026140461310192886,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v4_valid.npz"
+    },
+    {
+      "set": "v4",
+      "split": "test",
+      "rows": 43800,
+      "columns": 100,
+      "nan_share": 0.026318036529680365,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v4_test.npz"
+    },
+    {
+      "set": "v4a",
+      "split": "train",
+      "rows": 263219,
+      "columns": 103,
+      "nan_share": 0.0496651667774005,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v4a_train.npz"
+    },
+    {
+      "set": "v4a",
+      "split": "valid",
+      "rows": 44482,
+      "columns": 103,
+      "nan_share": 0.026190805662419138,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v4a_valid.npz"
+    },
+    {
+      "set": "v4a",
+      "split": "test",
+      "rows": 43800,
+      "columns": 103,
+      "nan_share": 0.026362769871880125,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v4a_test.npz"
+    },
+    {
+      "set": "v5",
+      "split": "train",
+      "rows": 263219,
+      "columns": 115,
+      "nan_share": 0.051389444762230556,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v5_train.npz"
+    },
+    {
+      "set": "v5",
+      "split": "valid",
+      "rows": 44482,
+      "columns": 115,
+      "nan_share": 0.02636591645277132,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v5_valid.npz"
+    },
+    {
+      "set": "v5",
+      "split": "test",
+      "rows": 43800,
+      "columns": 115,
+      "nan_share": 0.026518364105618423,
+      "path": "/mnt/mydrive/validation-model/paper_run/features/v5_test.npz"
+    }
+  ],
+  "columns": [
+    "graph_id",
+    "split",
+    "raw_label",
+    "label",
+    "family",
+    "category",
+    "component_id",
+    "component_size",
+    "louvain_id",
+    "kept_tx_count",
+    "pruned",
+    "pruned_tx_count",
+    "num_nodes",
+    "num_edges",
+    "full_nodes",
+    "full_edges",
+    "sampled_transactions",
+    "has_target",
+    "gexf_bytes",
+    "year_first",
+    "year_med",
+    "year_last",
+    "year",
+    "era_bin",
+    "source",
+    "white_kind",
+    "white_batch",
+    "source_set",
+    "shared_rows",
+    "no_overlap",
+    "min_ts",
+    "max_ts",
+    "first_block",
+    "last_block",
+    "target_exposed"
+  ],
+  "table": [
+    "runs/graph_meta.npz"
+  ],
+  "components": {
+    "train": {
+      "graphs": 263219,
+      "components": 149449,
+      "singletons": 140797,
+      "largest": 100737,
+      "largest_share": 0.3827117343352873,
+      "top10_sizes": [
+        100737,
+        183,
+        106,
+        103,
+        93,
+        77,
+        60,
+        51,
+        50,
+        47
+      ],
+      "top10_share": 0.3856370550758114,
+      "effective_components": 6.827216792253173,
+      "size_quantiles_by_graph": {
+        "p50": 1,
+        "p90": 100737,
+        "p99": 100737
+      },
+      "size_histogram": {
+        "1-1": {
+          "components": 140797,
+          "graphs": 140797
+        },
+        "2-10": {
+          "components": 8573,
+          "graphs": 19738
+        },
+        "11-100": {
+          "components": 75,
+          "graphs": 1555
+        },
+        "101-1000": {
+          "components": 3,
+          "graphs": 392
+        },
+        "1001-inf": {
+          "components": 1,
+          "graphs": 100737
+        }
+      },
+      "largest_anomalies": 17567,
+      "largest_whites": 83170,
+      "anomalies_in_components_with_both_classes": 18084,
+      "louvain_groups": 158317,
+      "louvain_largest_share": 0.0003799117844836429,
+      "louvain_effective_groups": 20603.195964602022
+    },
+    "valid": {
+      "graphs": 44482,
+      "components": 30770,
+      "singletons": 28490,
+      "largest": 9245,
+      "largest_share": 0.20783687783822669,
+      "top10_sizes": [
+        9245,
+        235,
+        111,
+        80,
+        76,
+        65,
+        33,
+        33,
+        32,
+        30
+      ],
+      "top10_share": 0.2234611753068657,
+      "effective_components": 23.111524386583074,
+      "size_quantiles_by_graph": {
+        "p50": 1,
+        "p90": 9245,
+        "p99": 9245
+      },
+      "size_histogram": {
+        "1-1": {
+          "components": 28490,
+          "graphs": 28490
+        },
+        "2-10": {
+          "components": 2229,
+          "graphs": 5415
+        },
+        "11-100": {
+          "components": 48,
+          "graphs": 986
+        },
+        "101-1000": {
+          "components": 2,
+          "graphs": 346
+        },
+        "1001-inf": {
+          "components": 1,
+          "graphs": 9245
+        }
+      },
+      "largest_anomalies": 1660,
+      "largest_whites": 7585,
+      "anomalies_in_components_with_both_classes": 1851,
+      "louvain_groups": 31430,
+      "louvain_largest_share": 0.002248100355199856,
+      "louvain_effective_groups": 4871.3823102186725
+    },
+    "test": {
+      "graphs": 43800,
+      "components": 31598,
+      "singletons": 29158,
+      "largest": 7045,
+      "largest_share": 0.1608447488584475,
+      "top10_sizes": [
+        7045,
+        270,
+        106,
+        91,
+        72,
+        47,
+        44,
+        42,
+        39,
+        38
+      ],
+      "top10_share": 0.17794520547945206,
+      "effective_components": 38.517344449911754,
+      "size_quantiles_by_graph": {
+        "p50": 1,
+        "p90": 7045,
+        "p99": 7045
+      },
+      "size_histogram": {
+        "1-1": {
+          "components": 29158,
+          "graphs": 29158
+        },
+        "2-10": {
+          "components": 2380,
+          "graphs": 5857
+        },
+        "11-100": {
+          "components": 57,
+          "graphs": 1364
+        },
+        "101-1000": {
+          "components": 2,
+          "graphs": 376
+        },
+        "1001-inf": {
+          "components": 1,
+          "graphs": 7045
+        }
+      },
+      "largest_anomalies": 837,
+      "largest_whites": 6208,
+      "anomalies_in_components_with_both_classes": 1148,
+      "louvain_groups": 32068,
+      "louvain_largest_share": 0.00226027397260274,
+      "louvain_effective_groups": 5352.133108658535
+    }
+  }
+}

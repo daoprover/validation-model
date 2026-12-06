@@ -1,0 +1,23 @@
+{
+ "fresh": "/mnt/mydrive/validation-model/paper_run/rescore/identity_w2_gine_v_12_0_valid.npz",
+ "stored": "data/models/v8/gine/v_12_0/scores_valid.npz",
+ "atol": 1e-06,
+ "time": "2026-12-06T06:49:20+0200",
+ "problems": [],
+ "graphs": {
+  "fresh": 44482,
+  "stored": 44482
+ },
+ "max_abs_diff": 1.3113021850585938e-06,
+ "graphs_different": 30851,
+ "graphs_beyond_atol": 4,
+ "ap": {
+  "fresh": 0.8532127534813981,
+  "stored": 0.8532128138584145
+ },
+ "roc_auc": {
+  "fresh": 0.9496121054093687,
+  "stored": 0.9496121133257139
+ },
+ "verdict": "DIFFERENT"
+}

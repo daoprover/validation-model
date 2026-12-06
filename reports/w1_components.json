@@ -1,60 +1,59 @@
 {
   "definition": "transaction-connected components within each split, on the transactions each graph's record kept (pruned train graphs: pruned record); effective_components = inverse Simpson (sum n)^2 / sum n^2",
-  "cache_index": "/mnt/mydrive/validation-model/cache_v4/v1_fanout100_seed42/index.pkl",
   "splits": {
-    "test": {
-      "graphs": 43800,
-      "components": 31598,
-      "singletons": 29158,
-      "largest": 7045,
-      "largest_share": 0.1608447488584475,
+    "train": {
+      "graphs": 263219,
+      "components": 149449,
+      "singletons": 140797,
+      "largest": 100737,
+      "largest_share": 0.3827117343352873,
       "top10_sizes": [
-        7045,
-        270,
+        100737,
+        183,
         106,
-        91,
-        72,
-        47,
-        44,
-        42,
-        39,
-        38
+        103,
+        93,
+        77,
+        60,
+        51,
+        50,
+        47
       ],
-      "top10_share": 0.17794520547945206,
-      "effective_components": 38.517344449911754,
+      "top10_share": 0.3856370550758114,
+      "effective_components": 6.827216792253173,
       "size_quantiles_by_graph": {
         "p50": 1,
-        "p90": 7045,
-        "p99": 7045
+        "p90": 100737,
+        "p99": 100737
       },
       "size_histogram": {
         "1-1": {
-          "components": 29158,
-          "graphs": 29158
+          "components": 140797,
+          "graphs": 140797
         },
         "2-10": {
-          "components": 2380,
-          "graphs": 5857
+          "components": 8573,
+          "graphs": 19738
         },
         "11-100": {
-          "components": 57,
-          "graphs": 1364
+          "components": 75,
+          "graphs": 1555
         },
         "101-1000": {
-          "components": 2,
-          "graphs": 376
+          "components": 3,
+          "graphs": 392
         },
         "1001-inf": {
           "components": 1,
-          "graphs": 7045
+          "graphs": 100737
         }
       },
-      "largest_anomalies": 837,
-      "largest_whites": 6208,
-      "anomalies_in_components_with_both_classes": 1148,
-      "louvain_groups": 32068,
-      "louvain_largest_share": 0.00226027397260274,
-      "louvain_effective_groups": 5352.133108658535
+      "largest_anomalies": 17567,
+      "largest_whites": 83170,
+      "anomalies_in_components_with_both_classes": 18084,
+      "louvain_groups": 158317,
+      "louvain_largest_share": 0.0003799117844836429,
+      "louvain_effective_groups": 20603.195964602022
     },
     "valid": {
       "graphs": 44482,
@@ -110,56 +109,59 @@
       "louvain_largest_share": 0.002248100355199856,
       "louvain_effective_groups": 4871.3823102186725
     },
-    "train": {
-      "graphs": 263219,
-      "components": 149449,
-      "singletons": 140797,
-      "largest": 100737,
-      "largest_share": 0.3827117343352873,
+    "test": {
+      "graphs": 43800,
+      "components": 31598,
+      "singletons": 29158,
+      "largest": 7045,
+      "largest_share": 0.1608447488584475,
       "top10_sizes": [
-        100737,
-        183,
+        7045,
+        270,
         106,
-        103,
-        93,
-        77,
-        60,
-        51,
-        50,
-        47
+        91,
+        72,
+        47,
+        44,
+        42,
+        39,
+        38
       ],
-      "top10_share": 0.3856370550758114,
-      "effective_components": 6.827216792253173,
+      "top10_share": 0.17794520547945206,
+      "effective_components": 38.517344449911754,
       "size_quantiles_by_graph": {
         "p50": 1,
-        "p90": 100737,
-        "p99": 100737
+        "p90": 7045,
+        "p99": 7045
       },
       "size_histogram": {
         "1-1": {
-          "components": 140797,
-          "graphs": 140797
+          "components": 29158,
+          "graphs": 29158
         },
         "2-10": {
-          "components": 8573,
-          "graphs": 19738
+          "components": 2380,
+          "graphs": 5857
         },
         "11-100": {
-          "components": 75,
-          "graphs": 1555
+          "components": 57,
+          "graphs": 1364
         },
         "101-1000": {
-          "components": 3,
-          "graphs": 392
+          "components": 2,
+          "graphs": 376
         },
         "1001-inf": {
           "components": 1,
-          "graphs": 100737
+          "graphs": 7045
         }
       },
-      "largest_anomalies": 17567,
-      "largest_whites": 83170,
-      "anomalies_in_components_with_both_classes": 18084
+      "largest_anomalies": 837,
+      "largest_whites": 6208,
+      "anomalies_in_components_with_both_classes": 1148,
+      "louvain_groups": 32068,
+      "louvain_largest_share": 0.00226027397260274,
+      "louvain_effective_groups": 5352.133108658535
     }
   }
 }
