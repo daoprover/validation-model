@@ -77,7 +77,8 @@ class GraphGAT(ResidualGraphClassifier):
         return conv(x, edge_index, edge_attr)
 
 
-ARCHITECTURES = ("graph_gat_conv", "graph_gat", "graph_sage", "graph_sage_autoencoder", "gcn", "graph_gine")
+ARCHITECTURES = ("graph_gat_conv", "graph_gat", "graph_sage", "graph_sage_autoencoder", "gcn", "graph_gine",
+                 "graph_gine_2024")
 
 
 def graph_feature_channels(model_params):
@@ -110,6 +111,13 @@ def build_model(model_params, in_channels, edge_in_channels, num_classes=2):
         return GraphGATConv(in_channels=in_channels, edge_in_channels=edge_in_channels, num_classes=num_classes)
     if architecture not in ARCHITECTURES:
         raise ValueError(f"Unknown model architecture {architecture!r}; known: {ARCHITECTURES}")
+    if architecture == "graph_gine_2024":
+        # The literal 2024 network (plan v1.1 C7): no width, depth, pooling or graph-level options.
+        from models.gnn.gine.model import GraphGINE2024
+
+        if graph_feature_set(model_params):
+            raise ValueError("graph_gine_2024 takes no graph-level features")
+        return GraphGINE2024(in_channels=in_channels, edge_in_channels=edge_in_channels, num_classes=num_classes)
     common = dict(
         in_channels=in_channels,
         edge_in_channels=edge_in_channels,

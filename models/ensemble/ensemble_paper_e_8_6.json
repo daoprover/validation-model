@@ -1,0 +1,58 @@
+{
+  "version": "e_8_6",
+  "output_dir": "./data/models/paper/ensemble",
+  "threshold_criterion": "f0.5",
+  "dominant_families": [
+    "Cerber",
+    "Locky"
+  ],
+  "min_family_count": 10,
+  "members": [
+    {
+      "name": "sage_autoencoder_nc_asof",
+      "kind": "gnn",
+      "hyperparams": "models/gnn/encoder/hyperparams_v8_nc_asof_exact.json"
+    },
+    {
+      "name": "gine_nc_asof",
+      "kind": "gnn",
+      "hyperparams": "models/gnn/gine/hyperparams_paper_v12_1_exact.json"
+    },
+    {
+      "name": "tabular_f3",
+      "kind": "tabular",
+      "hyperparams": "models/tabular/hyperparams_v5_f3.json"
+    },
+    {
+      "name": "tabular_f3_fb",
+      "kind": "tabular",
+      "hyperparams": "models/tabular/hyperparams_v5_f3_fb.json"
+    },
+    {
+      "name": "tabular",
+      "kind": "tabular",
+      "hyperparams": "models/tabular/hyperparams_v4.json"
+    },
+    {
+      "name": "tabular_f4a_exact",
+      "kind": "tabular",
+      "hyperparams": "models/tabular/hyperparams_paper_v4a_exact.json"
+    },
+    {
+      "name": "tabular_f4a_exact_fb",
+      "kind": "tabular",
+      "hyperparams": "models/tabular/hyperparams_paper_v4a_exact_fb.json"
+    },
+    {
+      "name": "tabular_f5a_exact",
+      "kind": "tabular",
+      "hyperparams": "models/tabular/hyperparams_paper_v5a_exact.json"
+    },
+    {
+      "name": "tabular_f5a_exact_fb",
+      "kind": "tabular",
+      "hyperparams": "models/tabular/hyperparams_paper_v5a_exact_fb.json"
+    }
+  ],
+  "review_recall": 0.9
+}
