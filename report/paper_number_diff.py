@@ -795,8 +795,19 @@ def rules():
     r(a, "0.008", "a", value=max(V["gnn_degree.gine"], V["gnn_degree.sage"]))
     r(a, "0.843", "a", "e_6_3.ap", "e_6_3 (f4 GNNs replace f3), S3 0.843"); r(a, "0.848", "a", "e_7_6.ap", "e_7_6, S4 0.848")
     a = "Table 14 | Other combiners: other regularisation, p"
-    r(a, "0.8612", "a", note="headroom script lost (scratchpad); recomputable on CPU from stored member logits", status="not-recomputable")
-    r(a, "0.8620", "a", note="see 0.8612", status="not-recomputable")
+    if Path("reports/combiners_e_8_1.json").exists():
+        cb = J("reports/combiners_e_8_1.json")
+        lo, hi = cb["chosen_test_ap_range"]
+        r(a, "0.8612", "a", value=lo, src="reports/combiners_e_8_1.json (report/combiners.py)",
+          note="test AP of each combiner family at its validation-chosen setting (LR L2/L1/unpenalised, degree-2 LR, "
+               "disagreement features, HGB); range over all grid settings "
+               f"{cb['all_settings_test_ap_range'][0]:.4f}-{cb['all_settings_test_ap_range'][1]:.4f}")
+        r(a, "0.8620", "a", value=hi, src="reports/combiners_e_8_1.json (report/combiners.py)",
+          note=f"best on validation: {cb['best_on_validation']['family']} {cb['best_on_validation']['setting']} "
+               f"(OOF {cb['best_on_validation']['valid_oof_ap']:.4f} vs 0.8651 for LR C=1; within 0.003 -> equivalent, LR kept)")
+    else:
+        r(a, "0.8612", "a", note="headroom script lost; run report/combiners.py", status="not-recomputable")
+        r(a, "0.8620", "a", note="see 0.8612", status="not-recomputable")
     r("^x18", "200", "e", value=200, note="co-spender cap (setting)")
     r("^x18", "71%", "b", "cospend.below05", "n-weighted share of co-spend labels scored < 0.5 by the v5 model")
     r("^x18", "0.5", "e", value=0.5)
