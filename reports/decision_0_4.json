@@ -1,0 +1,14 @@
+{
+  "decision": "0.4 (material difference) - clarified rule: single-network validation AP, same weights, approximate vs exact as-of table",
+  "time": "2026-12-06T09:45+02:00",
+  "inputs": {
+    "v_12_1_on_approx_table_val_ap": 0.8469, "v_12_1_on_approx_table_val_auc": 0.9478,
+    "v_12_1_on_exact_table_val_ap": 0.8405, "v_12_1_on_exact_table_val_auc": 0.9460,
+    "difference": -0.0064, "threshold": 0.003
+  },
+  "verdict": "MATERIAL -> retrain GINE as-of on the exact table (v_12_2); per clarification to decision 2, every headline as-of network uses the exact table",
+  "reliance_check_val_ap": {"approx": 0.8469, "rate_mean_replaced": 0.7519, "recv_share_mean_replaced": 0.8428, "rate_and_recv_mean_replaced": 0.7371},
+  "descriptive": {"tip_gine_v_12_0_on_exact_table_val_ap": 0.8003, "tip_sage_ae_v_12_0_on_exact_table_val_ap": 0.7986},
+  "sources": "data/models/paper/gine_asof/v_12_1_{approx,exact,rel_*}/scores_valid.npz; data/models/paper/{gine,sage_autoencoder}/v_12_0_on_exact/scores_valid.npz",
+  "test_scores_used": false
+}
