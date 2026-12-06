@@ -1,0 +1,23 @@
+{
+ "fresh": "/mnt/mydrive/validation-model/paper_run/identity/tabular/v_10_0/scores_test.npz",
+ "stored": "data/models/v7/tabular/v_10_0/scores_test.npz",
+ "atol": 0.0,
+ "time": "2026-12-06T09:16:33+0200",
+ "problems": [],
+ "graphs": {
+  "fresh": 43800,
+  "stored": 43800
+ },
+ "max_abs_diff": 0.0,
+ "graphs_different": 0,
+ "graphs_beyond_atol": 0,
+ "ap": {
+  "fresh": 0.8380366454442024,
+  "stored": 0.8380366454442024
+ },
+ "roc_auc": {
+  "fresh": 0.9461215171569254,
+  "stored": 0.9461215171569254
+ },
+ "verdict": "IDENTICAL"
+}
