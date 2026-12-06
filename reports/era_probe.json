@@ -1,0 +1,961 @@
+{
+ "definition": {
+  "year": "year_med (fractional year of the median transaction time), strata = floor(year_med)",
+  "era_bin": "evaluation.time_match.YEAR_BINS",
+  "probe": "HistGradientBoostingRegressor, train -> test",
+  "excluded_columns": [
+   "year_first",
+   "year_last",
+   "year_med",
+   "span_days",
+   "hold_days",
+   "frac_after_2019",
+   "weekday_frac"
+  ]
+ },
+ "scores": {
+  "e_8_1": {
+   "whites": 37438,
+   "pearson_score_year_whites": 0.040743066142549494,
+   "pearson_logit_year_whites": -0.10357467386964637,
+   "spearman_score_year_whites": -0.10218518165083293,
+   "ap": 0.8617105530903495,
+   "era_neutral_ap": 0.8446443646016254,
+   "ap_by_year": {
+    "2011": {
+     "graphs": 3,
+     "anomalies": 0,
+     "ap": NaN
+    },
+    "2012": {
+     "graphs": 24,
+     "anomalies": 2,
+     "ap": 0.30952380952380953
+    },
+    "2013": {
+     "graphs": 1886,
+     "anomalies": 41,
+     "ap": 0.07848017946042536
+    },
+    "2014": {
+     "graphs": 2255,
+     "anomalies": 32,
+     "ap": 0.3447656588229406
+    },
+    "2015": {
+     "graphs": 1784,
+     "anomalies": 34,
+     "ap": 0.5954028969356377
+    },
+    "2016": {
+     "graphs": 3488,
+     "anomalies": 1559,
+     "ap": 0.9976493937433761
+    },
+    "2017": {
+     "graphs": 2970,
+     "anomalies": 550,
+     "ap": 0.9812246354514078
+    },
+    "2018": {
+     "graphs": 3201,
+     "anomalies": 122,
+     "ap": 0.5523237395509893
+    },
+    "2019": {
+     "graphs": 3066,
+     "anomalies": 381,
+     "ap": 0.7644272573230996
+    },
+    "2020": {
+     "graphs": 6451,
+     "anomalies": 1163,
+     "ap": 0.7559071947970594
+    },
+    "2021": {
+     "graphs": 6144,
+     "anomalies": 1025,
+     "ap": 0.6708867369133624
+    },
+    "2022": {
+     "graphs": 4228,
+     "anomalies": 965,
+     "ap": 0.8881029271159685
+    },
+    "2023": {
+     "graphs": 4458,
+     "anomalies": 347,
+     "ap": 0.7219646693186095
+    },
+    "2024": {
+     "graphs": 3460,
+     "anomalies": 128,
+     "ap": 0.7135062798678247
+    },
+    "2025": {
+     "graphs": 292,
+     "anomalies": 11,
+     "ap": 0.5977003611361901
+    },
+    "2026": {
+     "graphs": 90,
+     "anomalies": 2,
+     "ap": 0.3333333333333333
+    }
+   },
+   "mean_ap_over_years_with_10_each": 0.6663339946489917,
+   "years_used_for_mean": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  "e_7_0": {
+   "whites": 37438,
+   "pearson_score_year_whites": 0.021145699744181297,
+   "pearson_logit_year_whites": -0.13001956501178158,
+   "spearman_score_year_whites": -0.11843991300065637,
+   "ap": 0.8476125354268128,
+   "era_neutral_ap": 0.8275766960596688,
+   "ap_by_year": {
+    "2011": {
+     "graphs": 3,
+     "anomalies": 0,
+     "ap": NaN
+    },
+    "2012": {
+     "graphs": 24,
+     "anomalies": 2,
+     "ap": 0.3333333333333333
+    },
+    "2013": {
+     "graphs": 1886,
+     "anomalies": 41,
+     "ap": 0.06403980092111747
+    },
+    "2014": {
+     "graphs": 2255,
+     "anomalies": 32,
+     "ap": 0.35324998746197517
+    },
+    "2015": {
+     "graphs": 1784,
+     "anomalies": 34,
+     "ap": 0.7659642942202621
+    },
+    "2016": {
+     "graphs": 3488,
+     "anomalies": 1559,
+     "ap": 0.9957401236507177
+    },
+    "2017": {
+     "graphs": 2970,
+     "anomalies": 550,
+     "ap": 0.9800168446319342
+    },
+    "2018": {
+     "graphs": 3201,
+     "anomalies": 122,
+     "ap": 0.5206655302163313
+    },
+    "2019": {
+     "graphs": 3066,
+     "anomalies": 381,
+     "ap": 0.7338047330876382
+    },
+    "2020": {
+     "graphs": 6451,
+     "anomalies": 1163,
+     "ap": 0.738028615071822
+    },
+    "2021": {
+     "graphs": 6144,
+     "anomalies": 1025,
+     "ap": 0.6561711081681729
+    },
+    "2022": {
+     "graphs": 4228,
+     "anomalies": 965,
+     "ap": 0.8782039615910263
+    },
+    "2023": {
+     "graphs": 4458,
+     "anomalies": 347,
+     "ap": 0.6859135087556053
+    },
+    "2024": {
+     "graphs": 3460,
+     "anomalies": 128,
+     "ap": 0.6564562351346406
+    },
+    "2025": {
+     "graphs": 292,
+     "anomalies": 11,
+     "ap": 0.6456566828728025
+    },
+    "2026": {
+     "graphs": 90,
+     "anomalies": 2,
+     "ap": 0.18333333333333335
+    }
+   },
+   "mean_ap_over_years_with_10_each": 0.6672239558295421,
+   "years_used_for_mean": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  "e_6_1": {
+   "whites": 37438,
+   "pearson_score_year_whites": 0.022205268057760328,
+   "pearson_logit_year_whites": -0.09519592650729583,
+   "spearman_score_year_whites": -0.09064779205092445,
+   "ap": 0.8356399533329225,
+   "era_neutral_ap": 0.8128202726360328,
+   "ap_by_year": {
+    "2011": {
+     "graphs": 3,
+     "anomalies": 0,
+     "ap": NaN
+    },
+    "2012": {
+     "graphs": 24,
+     "anomalies": 2,
+     "ap": 0.39285714285714285
+    },
+    "2013": {
+     "graphs": 1886,
+     "anomalies": 41,
+     "ap": 0.05723713825003029
+    },
+    "2014": {
+     "graphs": 2255,
+     "anomalies": 32,
+     "ap": 0.3170251180906964
+    },
+    "2015": {
+     "graphs": 1784,
+     "anomalies": 34,
+     "ap": 0.7204899909378435
+    },
+    "2016": {
+     "graphs": 3488,
+     "anomalies": 1559,
+     "ap": 0.9938322766905829
+    },
+    "2017": {
+     "graphs": 2970,
+     "anomalies": 550,
+     "ap": 0.979193638889008
+    },
+    "2018": {
+     "graphs": 3201,
+     "anomalies": 122,
+     "ap": 0.5161077382551109
+    },
+    "2019": {
+     "graphs": 3066,
+     "anomalies": 381,
+     "ap": 0.7059220515953798
+    },
+    "2020": {
+     "graphs": 6451,
+     "anomalies": 1163,
+     "ap": 0.7202919933539678
+    },
+    "2021": {
+     "graphs": 6144,
+     "anomalies": 1025,
+     "ap": 0.6403325370254926
+    },
+    "2022": {
+     "graphs": 4228,
+     "anomalies": 965,
+     "ap": 0.867691267145597
+    },
+    "2023": {
+     "graphs": 4458,
+     "anomalies": 347,
+     "ap": 0.6618310497541325
+    },
+    "2024": {
+     "graphs": 3460,
+     "anomalies": 128,
+     "ap": 0.6239600706663133
+    },
+    "2025": {
+     "graphs": 292,
+     "anomalies": 11,
+     "ap": 0.6174168508092681
+    },
+    "2026": {
+     "graphs": 90,
+     "anomalies": 2,
+     "ap": 0.18253968253968253
+    }
+   },
+   "mean_ap_over_years_with_10_each": 0.6477947478048787,
+   "years_used_for_mean": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  "gine_v_12_0": {
+   "whites": 37438,
+   "pearson_score_year_whites": 0.04825386296278902,
+   "pearson_logit_year_whites": -0.04504249868406028,
+   "spearman_score_year_whites": -0.06529763226903883,
+   "ap": 0.847243003510213,
+   "era_neutral_ap": 0.8311177876776589,
+   "ap_by_year": {
+    "2011": {
+     "graphs": 3,
+     "anomalies": 0,
+     "ap": NaN
+    },
+    "2012": {
+     "graphs": 24,
+     "anomalies": 2,
+     "ap": 0.19642857142857142
+    },
+    "2013": {
+     "graphs": 1886,
+     "anomalies": 41,
+     "ap": 0.07518772215662382
+    },
+    "2014": {
+     "graphs": 2255,
+     "anomalies": 32,
+     "ap": 0.22789749448451702
+    },
+    "2015": {
+     "graphs": 1784,
+     "anomalies": 34,
+     "ap": 0.3446094125112236
+    },
+    "2016": {
+     "graphs": 3488,
+     "anomalies": 1559,
+     "ap": 0.9971145496085458
+    },
+    "2017": {
+     "graphs": 2970,
+     "anomalies": 550,
+     "ap": 0.9789860258204949
+    },
+    "2018": {
+     "graphs": 3201,
+     "anomalies": 122,
+     "ap": 0.51592293646117
+    },
+    "2019": {
+     "graphs": 3066,
+     "anomalies": 381,
+     "ap": 0.7467610146575461
+    },
+    "2020": {
+     "graphs": 6451,
+     "anomalies": 1163,
+     "ap": 0.7285295890743122
+    },
+    "2021": {
+     "graphs": 6144,
+     "anomalies": 1025,
+     "ap": 0.652833046367484
+    },
+    "2022": {
+     "graphs": 4228,
+     "anomalies": 965,
+     "ap": 0.8772970309294077
+    },
+    "2023": {
+     "graphs": 4458,
+     "anomalies": 347,
+     "ap": 0.7127813798345142
+    },
+    "2024": {
+     "graphs": 3460,
+     "anomalies": 128,
+     "ap": 0.6605578549472548
+    },
+    "2025": {
+     "graphs": 292,
+     "anomalies": 11,
+     "ap": 0.5563114185123754
+    },
+    "2026": {
+     "graphs": 90,
+     "anomalies": 2,
+     "ap": 0.225
+    }
+   },
+   "mean_ap_over_years_with_10_each": 0.6211376519511901,
+   "years_used_for_mean": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  "sage_ae_v_12_0": {
+   "whites": 37438,
+   "pearson_score_year_whites": 0.008826677262113522,
+   "pearson_logit_year_whites": -0.15391910316840676,
+   "spearman_score_year_whites": -0.15744472322466907,
+   "ap": 0.8477064370214975,
+   "era_neutral_ap": 0.831666777321713,
+   "ap_by_year": {
+    "2011": {
+     "graphs": 3,
+     "anomalies": 0,
+     "ap": NaN
+    },
+    "2012": {
+     "graphs": 24,
+     "anomalies": 2,
+     "ap": 0.20833333333333331
+    },
+    "2013": {
+     "graphs": 1886,
+     "anomalies": 41,
+     "ap": 0.08481095270055425
+    },
+    "2014": {
+     "graphs": 2255,
+     "anomalies": 32,
+     "ap": 0.3511322873246547
+    },
+    "2015": {
+     "graphs": 1784,
+     "anomalies": 34,
+     "ap": 0.6307986777113643
+    },
+    "2016": {
+     "graphs": 3488,
+     "anomalies": 1559,
+     "ap": 0.9959083729756394
+    },
+    "2017": {
+     "graphs": 2970,
+     "anomalies": 550,
+     "ap": 0.9790843414342841
+    },
+    "2018": {
+     "graphs": 3201,
+     "anomalies": 122,
+     "ap": 0.554775271817467
+    },
+    "2019": {
+     "graphs": 3066,
+     "anomalies": 381,
+     "ap": 0.7370826121681491
+    },
+    "2020": {
+     "graphs": 6451,
+     "anomalies": 1163,
+     "ap": 0.7441106359003055
+    },
+    "2021": {
+     "graphs": 6144,
+     "anomalies": 1025,
+     "ap": 0.6520796333648036
+    },
+    "2022": {
+     "graphs": 4228,
+     "anomalies": 965,
+     "ap": 0.8784639970763056
+    },
+    "2023": {
+     "graphs": 4458,
+     "anomalies": 347,
+     "ap": 0.6937730368928303
+    },
+    "2024": {
+     "graphs": 3460,
+     "anomalies": 128,
+     "ap": 0.6745834484856746
+    },
+    "2025": {
+     "graphs": 292,
+     "anomalies": 11,
+     "ap": 0.4749706486521902
+    },
+    "2026": {
+     "graphs": 90,
+     "anomalies": 2,
+     "ap": 0.5833333333333333
+    }
+   },
+   "mean_ap_over_years_with_10_each": 0.6501210705003249,
+   "years_used_for_mean": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  "tab_v5_v_11_0": {
+   "whites": 37438,
+   "pearson_score_year_whites": 0.03695916840042836,
+   "pearson_logit_year_whites": -0.09188296140246655,
+   "spearman_score_year_whites": -0.08950903450686194,
+   "ap": 0.842427820124813,
+   "era_neutral_ap": 0.8235243254773857,
+   "ap_by_year": {
+    "2011": {
+     "graphs": 3,
+     "anomalies": 0,
+     "ap": NaN
+    },
+    "2012": {
+     "graphs": 24,
+     "anomalies": 2,
+     "ap": 0.41666666666666663
+    },
+    "2013": {
+     "graphs": 1886,
+     "anomalies": 41,
+     "ap": 0.04536382264640879
+    },
+    "2014": {
+     "graphs": 2255,
+     "anomalies": 32,
+     "ap": 0.3194004135178474
+    },
+    "2015": {
+     "graphs": 1784,
+     "anomalies": 34,
+     "ap": 0.7061975176699862
+    },
+    "2016": {
+     "graphs": 3488,
+     "anomalies": 1559,
+     "ap": 0.9959232571016492
+    },
+    "2017": {
+     "graphs": 2970,
+     "anomalies": 550,
+     "ap": 0.9787064078396985
+    },
+    "2018": {
+     "graphs": 3201,
+     "anomalies": 122,
+     "ap": 0.513648032221874
+    },
+    "2019": {
+     "graphs": 3066,
+     "anomalies": 381,
+     "ap": 0.7244690264293012
+    },
+    "2020": {
+     "graphs": 6451,
+     "anomalies": 1163,
+     "ap": 0.7276553058192723
+    },
+    "2021": {
+     "graphs": 6144,
+     "anomalies": 1025,
+     "ap": 0.6383476752879205
+    },
+    "2022": {
+     "graphs": 4228,
+     "anomalies": 965,
+     "ap": 0.8739794290839796
+    },
+    "2023": {
+     "graphs": 4458,
+     "anomalies": 347,
+     "ap": 0.6648367601961174
+    },
+    "2024": {
+     "graphs": 3460,
+     "anomalies": 128,
+     "ap": 0.6329417964945471
+    },
+    "2025": {
+     "graphs": 292,
+     "anomalies": 11,
+     "ap": 0.5783374207369466
+    },
+    "2026": {
+     "graphs": 90,
+     "anomalies": 2,
+     "ap": 0.35
+    }
+   },
+   "mean_ap_over_years_with_10_each": 0.6461389896188885,
+   "years_used_for_mean": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  "tab_v4a_v_10_2": {
+   "whites": 37438,
+   "pearson_score_year_whites": 0.04421916657286631,
+   "pearson_logit_year_whites": -0.0601119496555214,
+   "spearman_score_year_whites": -0.06284865068765427,
+   "ap": 0.8290098677637109,
+   "era_neutral_ap": 0.8086399180479018,
+   "ap_by_year": {
+    "2011": {
+     "graphs": 3,
+     "anomalies": 0,
+     "ap": NaN
+    },
+    "2012": {
+     "graphs": 24,
+     "anomalies": 2,
+     "ap": 0.3666666666666667
+    },
+    "2013": {
+     "graphs": 1886,
+     "anomalies": 41,
+     "ap": 0.039170858643002446
+    },
+    "2014": {
+     "graphs": 2255,
+     "anomalies": 32,
+     "ap": 0.23934453719199045
+    },
+    "2015": {
+     "graphs": 1784,
+     "anomalies": 34,
+     "ap": 0.6237434311028858
+    },
+    "2016": {
+     "graphs": 3488,
+     "anomalies": 1559,
+     "ap": 0.9944277443191791
+    },
+    "2017": {
+     "graphs": 2970,
+     "anomalies": 550,
+     "ap": 0.9798849550859855
+    },
+    "2018": {
+     "graphs": 3201,
+     "anomalies": 122,
+     "ap": 0.5141773862911331
+    },
+    "2019": {
+     "graphs": 3066,
+     "anomalies": 381,
+     "ap": 0.694087874302249
+    },
+    "2020": {
+     "graphs": 6451,
+     "anomalies": 1163,
+     "ap": 0.7065615799462833
+    },
+    "2021": {
+     "graphs": 6144,
+     "anomalies": 1025,
+     "ap": 0.619202489497066
+    },
+    "2022": {
+     "graphs": 4228,
+     "anomalies": 965,
+     "ap": 0.8618245271599274
+    },
+    "2023": {
+     "graphs": 4458,
+     "anomalies": 347,
+     "ap": 0.6287431862335665
+    },
+    "2024": {
+     "graphs": 3460,
+     "anomalies": 128,
+     "ap": 0.6011830082859894
+    },
+    "2025": {
+     "graphs": 292,
+     "anomalies": 11,
+     "ap": 0.6120711054178796
+    },
+    "2026": {
+     "graphs": 90,
+     "anomalies": 2,
+     "ap": 0.29166666666666663
+    }
+   },
+   "mean_ap_over_years_with_10_each": 0.6241863602674721,
+   "years_used_for_mean": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  "tab_v3_v_8_0": {
+   "whites": 37438,
+   "pearson_score_year_whites": 0.08229609182010376,
+   "pearson_logit_year_whites": 0.08463319163565235,
+   "spearman_score_year_whites": 0.0665390333700533,
+   "ap": 0.8119453113865668,
+   "era_neutral_ap": 0.7922884602762175,
+   "ap_by_year": {
+    "2011": {
+     "graphs": 3,
+     "anomalies": 0,
+     "ap": NaN
+    },
+    "2012": {
+     "graphs": 24,
+     "anomalies": 2,
+     "ap": 0.41666666666666663
+    },
+    "2013": {
+     "graphs": 1886,
+     "anomalies": 41,
+     "ap": 0.03754275805889273
+    },
+    "2014": {
+     "graphs": 2255,
+     "anomalies": 32,
+     "ap": 0.2670324500374346
+    },
+    "2015": {
+     "graphs": 1784,
+     "anomalies": 34,
+     "ap": 0.4425542910814854
+    },
+    "2016": {
+     "graphs": 3488,
+     "anomalies": 1559,
+     "ap": 0.9934798131289151
+    },
+    "2017": {
+     "graphs": 2970,
+     "anomalies": 550,
+     "ap": 0.9716528161287176
+    },
+    "2018": {
+     "graphs": 3201,
+     "anomalies": 122,
+     "ap": 0.4768529553338163
+    },
+    "2019": {
+     "graphs": 3066,
+     "anomalies": 381,
+     "ap": 0.652919563164275
+    },
+    "2020": {
+     "graphs": 6451,
+     "anomalies": 1163,
+     "ap": 0.6822814319442263
+    },
+    "2021": {
+     "graphs": 6144,
+     "anomalies": 1025,
+     "ap": 0.5884811716675069
+    },
+    "2022": {
+     "graphs": 4228,
+     "anomalies": 965,
+     "ap": 0.8523342320148346
+    },
+    "2023": {
+     "graphs": 4458,
+     "anomalies": 347,
+     "ap": 0.5961451072442926
+    },
+    "2024": {
+     "graphs": 3460,
+     "anomalies": 128,
+     "ap": 0.5312300601980635
+    },
+    "2025": {
+     "graphs": 292,
+     "anomalies": 11,
+     "ap": 0.43143858956925685
+    },
+    "2026": {
+     "graphs": 90,
+     "anomalies": 2,
+     "ap": 0.6428571428571428
+    }
+   },
+   "mean_ap_over_years_with_10_each": 0.5787650184285936,
+   "years_used_for_mean": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  }
+ },
+ "pending": [
+  "aggregated node statistics (tip vs as-of) as probe inputs: needs a pass over node_chain*_v1.npy"
+ ],
+ "features": {
+  "v1": {
+   "columns": 34,
+   "iterations": 500,
+   "r2": 0.7405452839643325,
+   "mae_years": 1.162615658769133,
+   "era_bin_accuracy": 0.355958904109589,
+   "era_bin_accuracy_majority_baseline": 0.18949771689497716,
+   "r2_whites": 0.734817171577212,
+   "mae_whites": 1.2221097715788931,
+   "era_bin_accuracy_whites": 0.34088359420909237,
+   "r2_anomalies": 0.7923306624091911,
+   "mae_anomalies": 0.8125149678901953,
+   "era_bin_accuracy_anomalies": 0.4446714869537881,
+   "seconds": 8.5
+  },
+  "v2": {
+   "columns": 63,
+   "iterations": 500,
+   "r2": 0.7742468796869881,
+   "mae_years": 1.0838082912422173,
+   "era_bin_accuracy": 0.3811415525114155,
+   "era_bin_accuracy_majority_baseline": 0.18949771689497716,
+   "r2_whites": 0.7702201916355339,
+   "mae_whites": 1.1390170849872716,
+   "era_bin_accuracy_whites": 0.36468294246487526,
+   "r2_anomalies": 0.8104356342046815,
+   "mae_anomalies": 0.7589251066733179,
+   "era_bin_accuracy_anomalies": 0.4779943414020748,
+   "seconds": 12.1
+  },
+  "v3": {
+   "columns": 80,
+   "iterations": 500,
+   "r2": 0.776368627825555,
+   "mae_years": 1.0768842192982166,
+   "era_bin_accuracy": 0.37924657534246575,
+   "era_bin_accuracy_majority_baseline": 0.18949771689497716,
+   "r2_whites": 0.7725352055379402,
+   "mae_whites": 1.1303263989505583,
+   "era_bin_accuracy_whites": 0.36342753352208984,
+   "r2_anomalies": 0.8107773008911612,
+   "mae_anomalies": 0.7623969005581412,
+   "era_bin_accuracy_anomalies": 0.47233574347689405,
+   "seconds": 12.4
+  },
+  "v4": {
+   "columns": 98,
+   "iterations": 500,
+   "r2": 0.81445211632629,
+   "mae_years": 0.9664210706405956,
+   "era_bin_accuracy": 0.42219178082191783,
+   "era_bin_accuracy_majority_baseline": 0.18949771689497716,
+   "r2_whites": 0.8119981878298813,
+   "mae_whites": 1.0121476149883966,
+   "era_bin_accuracy_whites": 0.40843527966237514,
+   "r2_anomalies": 0.8362685276289802,
+   "mae_anomalies": 0.6973373914056105,
+   "era_bin_accuracy_anomalies": 0.5031436655139893,
+   "seconds": 17.0
+  },
+  "v4a": {
+   "columns": 101,
+   "iterations": 500,
+   "r2": 0.814510575930535,
+   "mae_years": 0.9564601607153399,
+   "era_bin_accuracy": 0.42118721461187214,
+   "era_bin_accuracy_majority_baseline": 0.18949771689497716,
+   "r2_whites": 0.8127172143524481,
+   "mae_whites": 0.9988504891043344,
+   "era_bin_accuracy_whites": 0.4078743522624072,
+   "r2_anomalies": 0.8302071816395468,
+   "mae_anomalies": 0.7070088695762033,
+   "era_bin_accuracy_anomalies": 0.4995284501729016,
+   "seconds": 18.2
+  },
+  "v5": {
+   "columns": 113,
+   "iterations": 500,
+   "r2": 0.8260025844225418,
+   "mae_years": 0.9332439740752094,
+   "era_bin_accuracy": 0.4339269406392694,
+   "era_bin_accuracy_majority_baseline": 0.18949771689497716,
+   "r2_whites": 0.8233764947284758,
+   "mae_whites": 0.978237802842837,
+   "era_bin_accuracy_whites": 0.41962711683316417,
+   "r2_anomalies": 0.8494712640218729,
+   "mae_anomalies": 0.66847205307514,
+   "era_bin_accuracy_anomalies": 0.5180760767054385,
+   "seconds": 19.9
+  }
+ }
+}

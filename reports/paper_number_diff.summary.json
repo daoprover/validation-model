@@ -19,18 +19,17 @@
   "c": 46
  },
  "by_status": {
-  "same": 455,
+  "same": 456,
   "literature": 52,
   "verified-from-stored-log": 136,
-  "not-recomputable": 61,
+  "not-recomputable": 59,
   "changed": 18,
-  "rounding": 14
+  "rounding": 15
  },
  "by_class_status": {
   "a/changed": 2,
-  "a/not-recomputable": 2,
-  "a/rounding": 6,
-  "a/same": 243,
+  "a/rounding": 7,
+  "a/same": 244,
   "b/changed": 2,
   "b/not-recomputable": 5,
   "b/rounding": 1,
