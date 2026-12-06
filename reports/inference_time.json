@@ -1,0 +1,66 @@
+{
+ "sample_graphs": 200,
+ "record": {
+  "read_ms_median": 19.077270502748434,
+  "read_ms_p95": 109.33696970096193,
+  "record_kb_median": 5.3330078125,
+  "nodes_median": 26.5,
+  "nodes_p95": 1958.849999999999
+ },
+ "graph_features_v3": {
+  "ms_median": 0.9579190009390004,
+  "ms_p95": 1.780439749563811,
+  "ms_mean": 1.1034762099734508
+ },
+ "trees": {
+  "tree_v3 (v_8_0)": {
+   "single_graph_ms_median": 7.968867001181934,
+   "batch_us_per_graph": 239.69795618731993,
+   "batch_graphs": 43800,
+   "columns": 82
+  },
+  "tree_v5 (v_11_0)": {
+   "single_graph_ms_median": 8.91354049963411,
+   "batch_us_per_graph": 165.39424525126793,
+   "batch_graphs": 43800,
+   "columns": 115
+  },
+  "tree_v4a_exact (v_17_0)": {
+   "single_graph_ms_median": 12.87001349919592,
+   "batch_us_per_graph": 109.67064349306509,
+   "batch_graphs": 43800,
+   "columns": 103
+  }
+ },
+ "gnn": {
+  "GINE (as-of, exact table)": {
+   "valid_seconds": 86,
+   "test_seconds": 83,
+   "ms_per_graph_valid": 1.9333663054718762,
+   "ms_per_graph_test": 1.8949771689497716,
+   "note": "GPU (RTX 4070), batch 64, warm page cache; includes reading the cached records and the node table; from runs/logs/score_exact_w2_20261206.log and the npz mtimes in /mnt/mydrive/validation-model/paper_run/rescore/"
+  },
+  "GINE v_12_0 on exact table": {
+   "valid_seconds": 92,
+   "test_seconds": 80,
+   "ms_per_graph_valid": 2.0682523267838677,
+   "ms_per_graph_test": 1.82648401826484,
+   "note": "GPU (RTX 4070), batch 64, warm page cache; includes reading the cached records and the node table; from runs/logs/score_exact_w2_20261206.log and the npz mtimes in /mnt/mydrive/validation-model/paper_run/rescore/"
+  },
+  "SAGE+AE v_12_0 on exact table": {
+   "valid_seconds": 90,
+   "test_seconds": 82,
+   "ms_per_graph_valid": 2.0232903196798704,
+   "ms_per_graph_test": 1.8721461187214612,
+   "note": "GPU (RTX 4070), batch 64, warm page cache; includes reading the cached records and the node table; from runs/logs/score_exact_w2_20261206.log and the npz mtimes in /mnt/mydrive/validation-model/paper_run/rescore/"
+  }
+ },
+ "not_measured": [
+  "graph construction for a new address from the node (needs an address index such as electrs)",
+  "chain statistics of a new address's counterparties (needs the 156.8M-address tip/as-of tables or an index)"
+ ],
+ "summary": {
+  "tree_per_address_ms": 28.948730003321543,
+  "gnn_per_address_ms_batched": 1.82648401826484
+ }
+}

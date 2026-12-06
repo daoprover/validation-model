@@ -1,0 +1,273 @@
+{
+ "definition": "For the tree models on set v4a_exact (v_17_0) and set v5 (v_11_0): each test anomaly's chain columns are replaced by x + a (median_white - x), a in {0.25, 0.5, 0.75, 1}, with the medians taken over the TRAINING whites (what an attacker could estimate); whites are unchanged. Two column groups: \"degree\" (mean / max log degree, service share, service value share, one-shot share per role; counts and ages left as they are) and \"all_chain\" (every cd_/cs_ or ca_ column). Reported: test AP, ROC AUC, recall at the model's validation threshold, and the drops against the unmodified scores. Stored models and exported matrices only.",
+ "alphas": [
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "models": {
+  "tree_v4a_exact (v_17_0)": {
+   "run": "data/models/paper/tabular/v_17_0",
+   "threshold": 0.8931082682199211,
+   "max_abs_diff_vs_stored_scores": 0.0,
+   "unmodified": {
+    "ap": 0.8346187383172632,
+    "roc_auc": 0.944753714488768,
+    "recall_at_threshold": 0.5422823011631562,
+    "false_alarm_rate": 0.006330466371066831
+   },
+   "groups": {
+    "degree": {
+     "columns": [
+      "ca_sender_mean_logd",
+      "ca_sender_max_logd",
+      "ca_sender_service_frac",
+      "ca_sender_service_value",
+      "ca_sender_one_shot_frac",
+      "ca_receiver_mean_logd",
+      "ca_receiver_max_logd",
+      "ca_receiver_service_frac",
+      "ca_receiver_service_value",
+      "ca_receiver_one_shot_frac",
+      "ca_co_output_mean_logd",
+      "ca_co_output_max_logd",
+      "ca_co_output_service_frac",
+      "ca_co_output_service_value",
+      "ca_co_output_one_shot_frac"
+     ],
+     "by_alpha": {
+      "0.25": {
+       "ap": 0.815302402378542,
+       "roc_auc": 0.9394013716216199,
+       "recall_at_threshold": 0.5039295818924866,
+       "false_alarm_rate": 0.006330466371066831,
+       "ap_drop": 0.019316335938721174,
+       "recall_drop": 0.03835271927066963
+      },
+      "0.5": {
+       "ap": 0.8071548564948076,
+       "roc_auc": 0.9404487786987952,
+       "recall_at_threshold": 0.47736560829927693,
+       "false_alarm_rate": 0.006330466371066831,
+       "ap_drop": 0.027463881822455627,
+       "recall_drop": 0.0649166928638793
+      },
+      "0.75": {
+       "ap": 0.7928296769304497,
+       "roc_auc": 0.9368989591241025,
+       "recall_at_threshold": 0.45048726815466833,
+       "false_alarm_rate": 0.006330466371066831,
+       "ap_drop": 0.041789061386813486,
+       "recall_drop": 0.0917950330084879
+      },
+      "1.0": {
+       "ap": 0.7731311443234967,
+       "roc_auc": 0.9286993519319856,
+       "recall_at_threshold": 0.4273813266268469,
+       "false_alarm_rate": 0.006330466371066831,
+       "ap_drop": 0.061487593993766465,
+       "recall_drop": 0.11490097453630932
+      }
+     }
+    },
+    "all_chain": {
+     "columns": [
+      "ca_sender_n",
+      "ca_sender_mean_logd",
+      "ca_sender_max_logd",
+      "ca_sender_service_frac",
+      "ca_sender_service_value",
+      "ca_sender_one_shot_frac",
+      "ca_sender_mean_logage",
+      "ca_receiver_n",
+      "ca_receiver_mean_logd",
+      "ca_receiver_max_logd",
+      "ca_receiver_service_frac",
+      "ca_receiver_service_value",
+      "ca_receiver_one_shot_frac",
+      "ca_receiver_mean_logage",
+      "ca_co_output_n",
+      "ca_co_output_mean_logd",
+      "ca_co_output_max_logd",
+      "ca_co_output_service_frac",
+      "ca_co_output_service_value",
+      "ca_co_output_one_shot_frac",
+      "ca_co_output_mean_logage"
+     ],
+     "by_alpha": {
+      "0.25": {
+       "ap": 0.8141300457146717,
+       "roc_auc": 0.9398964456191797,
+       "recall_at_threshold": 0.4988997170701037,
+       "false_alarm_rate": 0.006330466371066831,
+       "ap_drop": 0.020488692602591452,
+       "recall_drop": 0.04338258409305251
+      },
+      "0.5": {
+       "ap": 0.8014795515059021,
+       "roc_auc": 0.9412068044714784,
+       "recall_at_threshold": 0.4489154353976737,
+       "false_alarm_rate": 0.006330466371066831,
+       "ap_drop": 0.03313918681136108,
+       "recall_drop": 0.09336686576548253
+      },
+      "0.75": {
+       "ap": 0.7879894105904834,
+       "roc_auc": 0.9399451187778737,
+       "recall_at_threshold": 0.406475950958818,
+       "false_alarm_rate": 0.006330466371066831,
+       "ap_drop": 0.046629327726779746,
+       "recall_drop": 0.13580635020433823
+      },
+      "1.0": {
+       "ap": 0.7742493211374819,
+       "roc_auc": 0.9367798687983581,
+       "recall_at_threshold": 0.3725243634077334,
+       "false_alarm_rate": 0.006330466371066831,
+       "ap_drop": 0.06036941717978128,
+       "recall_drop": 0.1697579377554228
+      }
+     }
+    }
+   }
+  },
+  "tree_v5 (v_11_0)": {
+   "run": "data/models/v7/tabular/v_11_0",
+   "threshold": 0.8759195260525328,
+   "max_abs_diff_vs_stored_scores": 0.0,
+   "unmodified": {
+    "ap": 0.842427820124813,
+    "roc_auc": 0.9478682382452747,
+    "recall_at_threshold": 0.5708896573404589,
+    "false_alarm_rate": 0.008226935199529889
+   },
+   "groups": {
+    "degree": {
+     "columns": [
+      "cd_sender_mean_logd",
+      "cd_sender_max_logd",
+      "cd_sender_service_frac",
+      "cd_sender_service_value",
+      "cd_sender_one_shot_frac",
+      "cd_receiver_mean_logd",
+      "cd_receiver_max_logd",
+      "cd_receiver_service_frac",
+      "cd_receiver_service_value",
+      "cd_receiver_one_shot_frac",
+      "cd_co_output_mean_logd",
+      "cd_co_output_max_logd",
+      "cd_co_output_service_frac",
+      "cd_co_output_service_value",
+      "cd_co_output_one_shot_frac"
+     ],
+     "by_alpha": {
+      "0.25": {
+       "ap": 0.8136382499050866,
+       "roc_auc": 0.9400841393619049,
+       "recall_at_threshold": 0.5149324111914493,
+       "false_alarm_rate": 0.008226935199529889,
+       "ap_drop": 0.02878957021972639,
+       "recall_drop": 0.055957246149009654
+      },
+      "0.5": {
+       "ap": 0.8037167762777627,
+       "roc_auc": 0.9375142024607583,
+       "recall_at_threshold": 0.49544168500471547,
+       "false_alarm_rate": 0.008226935199529889,
+       "ap_drop": 0.038711043847050264,
+       "recall_drop": 0.07544797233574346
+      },
+      "0.75": {
+       "ap": 0.7976195646776381,
+       "roc_auc": 0.9356371222846588,
+       "recall_at_threshold": 0.48569632191134865,
+       "false_alarm_rate": 0.008226935199529889,
+       "ap_drop": 0.04480825544717493,
+       "recall_drop": 0.08519333542911028
+      },
+      "1.0": {
+       "ap": 0.790168917245925,
+       "roc_auc": 0.9324559893965484,
+       "recall_at_threshold": 0.47720842502357746,
+       "false_alarm_rate": 0.008226935199529889,
+       "ap_drop": 0.052258902878888014,
+       "recall_drop": 0.09368123231688147
+      }
+     }
+    },
+    "all_chain": {
+     "columns": [
+      "cd_sender_n",
+      "cd_sender_mean_logd",
+      "cd_sender_max_logd",
+      "cd_sender_service_frac",
+      "cd_sender_service_value",
+      "cd_sender_one_shot_frac",
+      "cd_receiver_n",
+      "cd_receiver_mean_logd",
+      "cd_receiver_max_logd",
+      "cd_receiver_service_frac",
+      "cd_receiver_service_value",
+      "cd_receiver_one_shot_frac",
+      "cd_co_output_n",
+      "cd_co_output_mean_logd",
+      "cd_co_output_max_logd",
+      "cd_co_output_service_frac",
+      "cd_co_output_service_value",
+      "cd_co_output_one_shot_frac",
+      "cs_sender_mean_lograte",
+      "cs_sender_max_lograte",
+      "cs_sender_mean_loglife",
+      "cs_sender_recv_share",
+      "cs_sender_unspent_frac",
+      "cs_receiver_mean_lograte",
+      "cs_receiver_max_lograte",
+      "cs_receiver_mean_loglife",
+      "cs_receiver_recv_share",
+      "cs_receiver_unspent_frac",
+      "cs_co_output_mean_lograte",
+      "cs_co_output_max_lograte",
+      "cs_co_output_mean_loglife",
+      "cs_co_output_recv_share",
+      "cs_co_output_unspent_frac"
+     ],
+     "by_alpha": {
+      "0.25": {
+       "ap": 0.8169751767625723,
+       "roc_auc": 0.9438790545102262,
+       "recall_at_threshold": 0.507073247406476,
+       "false_alarm_rate": 0.008226935199529889,
+       "ap_drop": 0.025452643362240734,
+       "recall_drop": 0.06381640993398296
+      },
+      "0.5": {
+       "ap": 0.8054014037289187,
+       "roc_auc": 0.9435123621090212,
+       "recall_at_threshold": 0.4816095567431625,
+       "false_alarm_rate": 0.008226935199529889,
+       "ap_drop": 0.037026416395894324,
+       "recall_drop": 0.08928010059729641
+      },
+      "0.75": {
+       "ap": 0.7793278253628896,
+       "roc_auc": 0.942062466257741,
+       "recall_at_threshold": 0.38604212511788744,
+       "false_alarm_rate": 0.008226935199529889,
+       "ap_drop": 0.0630999947619234,
+       "recall_drop": 0.1848475322225715
+      },
+      "1.0": {
+       "ap": 0.7570222573710115,
+       "roc_auc": 0.9373316266840857,
+       "recall_at_threshold": 0.31342345174473435,
+       "false_alarm_rate": 0.008226935199529889,
+       "ap_drop": 0.08540556275380151,
+       "recall_drop": 0.2574662055957246
+      }
+     }
+    }
+   }
+  }
+ }
+}

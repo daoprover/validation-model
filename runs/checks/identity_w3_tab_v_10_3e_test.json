@@ -1,0 +1,23 @@
+{
+ "fresh": "data/models/paper/tabular/v_10_3e/scores_test.npz",
+ "stored": "data/models/v7/tabular/v_10_3/scores_test.npz",
+ "atol": 0.0,
+ "time": "2026-12-06T11:11:00+0200",
+ "problems": [],
+ "graphs": {
+  "fresh": 43800,
+  "stored": 43800
+ },
+ "max_abs_diff": 0.0,
+ "graphs_different": 0,
+ "graphs_beyond_atol": 0,
+ "ap": {
+  "fresh": 0.8263029598002355,
+  "stored": 0.8263029598002355
+ },
+ "roc_auc": {
+  "fresh": 0.9417323889360643,
+  "stored": 0.9417323889360643
+ },
+ "verdict": "IDENTICAL"
+}
