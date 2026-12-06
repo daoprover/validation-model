@@ -1,0 +1,49 @@
+{
+ "numbers": 736,
+ "dropped_notation": {
+  "list number": 7,
+  "dataset name": 5,
+  "formula index": 11,
+  "licence version": 6,
+  "formula constant": 2,
+  "section number": 4,
+  "power base (10^x)": 4,
+  "exponent in n^{-1/k}": 6
+ },
+ "by_class": {
+  "e": 271,
+  "a": 253,
+  "f": 52,
+  "d": 70,
+  "b": 44,
+  "c": 46
+ },
+ "by_status": {
+  "same": 455,
+  "literature": 52,
+  "verified-from-stored-log": 136,
+  "not-recomputable": 61,
+  "changed": 18,
+  "rounding": 14
+ },
+ "by_class_status": {
+  "a/changed": 2,
+  "a/not-recomputable": 2,
+  "a/rounding": 6,
+  "a/same": 243,
+  "b/changed": 2,
+  "b/not-recomputable": 5,
+  "b/rounding": 1,
+  "b/verified-from-stored-log": 36,
+  "c/verified-from-stored-log": 46,
+  "d/not-recomputable": 14,
+  "d/rounding": 3,
+  "d/verified-from-stored-log": 53,
+  "e/changed": 14,
+  "e/not-recomputable": 40,
+  "e/rounding": 4,
+  "e/same": 212,
+  "e/verified-from-stored-log": 1,
+  "f/literature": 52
+ }
+}

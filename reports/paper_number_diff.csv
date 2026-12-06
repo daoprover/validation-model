@@ -1,0 +1,737 @@
+anchor,line,quote,paper_value,recomputed_value,class,source_run,status,note
+Abstract (para),24,"the labels. We build a dataset of 351,501 address graphs from seven","351,501",351501,e,split_v4/split_report.json,same,
+Abstract (para),24,"models are stacked by logistic regression. On 43,800 test graphs the ensemble","43,800",43800,e,split_v4/split_report.json,same,
+Abstract (para),24,ensemble reaches an average precision (AP) of 0.862 and a ROC AUC,0.862,0.861711,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Abstract (para),24,of 0.862 and a ROC AUC of 0.955 (one training seed per,0.955,0.955476,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Abstract (para),24,per network); at its threshold it flags 61% of the anomalies with,61%,60.657,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Abstract (para),24,flags 61% of the anomalies with precision 0.921 and a false-alarm rate,0.921,0.920783,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Abstract (para),24,"precision 0.921 and a false-alarm rate of 0.89% , and without the",0.89%,0.8868,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Abstract (para),24,two dominant ransomware families its AP is 0.738 . These results use,0.738,0.738052,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Abstract (para),24,the best ensemble so far reaches AP 0.836 (update with ).== Rebuilding,0.836,0.83564,a,data/models/v7/ensemble/e_6_1,same,as-of result so far = e_6_1; changes when e_8_3..e_8_6 exist (W2)
+Abstract (para),24,"of the counterparties raised ensemble AP by 0.037 over three steps, and",0.037,0.0368798,a,data/models/v8/ensemble/e_8_1 - data/models/v5/ensemble/e_4_0,same,S5 - S2 (e_8_1 - e_4_0)
+^p1,26,"Bitcoin , launched in 2009 , lets users transfer",2009,,f,,literature,
+^p2,34,"to illicit activity received at least US$ 154 billion in 2025, against",154,,f,,literature,
+^p2,34,"activity received at least US$154 billion in 2025 , against a revised",2025,,f,,literature,
+^p2,34,"billion in 2025, against a revised US$ 57.2 billion in 2024 .",57.2,,f,,literature,
+^p2,34,"2025, against a revised US$57.2 billion in 2024 . These figures are",2024,,f,,literature,
+^p2,34,are lower bounds: the first estimate for 2024 was US$40.9 billion and,2024,,f,,literature,
+^p2,34,the first estimate for 2024 was US$ 40.9 billion and grew as,40.9,,f,,literature,
+^p2,34,"the same time, illicit activity stays below 1% of all on-chain volume",1%,,f,,literature,
+^p2b,37,"Most illicit volume now moves in stablecoins, 84% of it in 2025",84%,,f,,literature,
+^p2b,37,"moves in stablecoins, 84% of it in 2025 , but a stablecoin",2025,,f,,literature,
+^p2b,37,"issuer that can freeze it: by late 2025 , Tether and Circle",2025,,f,,literature,
+^p2b,37,"2025, Tether and Circle had blacklisted about 5,700 wallets holding some US$2.5","5,700",,f,,literature,
+^p2b,37,"blacklisted about 5,700 wallets holding some US$ 2.5 billion . Bitcoin has",2.5,,f,,literature,
+^p4,45,"forest classifiers trained without class balancing on 108 malicious and 200,000 normal",108,,f,,literature,
+^p4,45,"without class balancing on 108 malicious and 200,000 normal transactions (sampled from","200,000",,f,,literature,
+^p4,45,"and 200,000 normal transactions (sampled from about 30 million) labelled every transaction",30,,f,,literature,
+^p5,48,"experiments, models that reached average precision (AP) 0.96 –0.98 on the first",0.96,0.960435,d,"data/models/{sage,tabular}/v_4_0*",verified-from-stored-log,"D1 models 0.96-0.98 (tree 0.956-0.960, networks up to 0.976)"
+^p5,48,models that reached average precision (AP) 0.96– 0.98 on the first version,0.98,0.976205,d,"data/models/{sage,tabular}/v_4_0*",verified-from-stored-log,"D1 models 0.96-0.98 (tree 0.956-0.960, networks up to 0.976)"
+^p5,48,"our dataset, where Cerber and Locky were 84 –87% of the test",84,,d,,not-recomputable,D1 Cerber+Locky share of test anomalies: D1 audit log not located
+^p5,48,"dataset, where Cerber and Locky were 84– 87% of the test anomalies,",87%,,d,,not-recomputable,see 84
+^p5,48,"84–87% of the test anomalies, fell to 0.65 –0.68 once harder families",0.65,0.645651,d,data/models/v2,verified-from-stored-log,D2 models AP range
+^p5,48,"of the test anomalies, fell to 0.65– 0.68 once harder families and",0.68,0.677221,d,data/models/v2,verified-from-stored-log,D2 models AP range
+^p6,51,white addresses reported per-class F1 scores of 0.81 (white) and 0.77 (anomaly).,0.81,,f,,literature,2024 thesis per-class F1 (own earlier work)
+^p6,51,per-class F1 scores of 0.81 (white) and 0.77 (anomaly). That result is,0.77,,f,,literature,2024 thesis per-class F1 (own earlier work)
+Contribution 1,53,"dataset with diverse labels and service-related negatives.** 351,501 address graphs from seven","351,501",351501,e,split_v4/split_report.json,same,
+Contribution 5,57,seven gradient-boosted tree models reach ROC AUC 0.955 and AP 0.862 on,0.955,0.955476,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Contribution 5,57,"models reach ROC AUC 0.955 and AP 0.862 on 43,800 test graphs,",0.862,0.861711,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Contribution 5,57,"ROC AUC 0.955 and AP 0.862 on 43,800 test graphs, with precision","43,800",43800,e,split_v4/split_report.json,same,
+Contribution 5,57,"0.862 on 43,800 test graphs, with precision 0.921 and recall 0.607 at",0.921,0.920783,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Contribution 5,57,"test graphs, with precision 0.921 and recall 0.607 at a false-alarm rate",0.607,0.60657,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Contribution 5,57,"recall 0.607 at a false-alarm rate of 0.89% , with chain statistics",0.89%,0.8868,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^b7,101,"being legitimate. Service addresses with at most 1,000 transactions, together with addresses","1,000",1000,e,models/gnn/*/hyperparams_v8_nc.json,same,transaction limit (config max_transactions_per_address)
+^r2,119,". Larger behaviour datasets followed: BABD-13 labels 544,462 addresses in 13 behaviour","544,462",,f,,literature,
+^r2,119,"544,462 addresses in 13 behaviour types with 148 features , and Real-CATS",148,,f,,literature,
+^r2,119,"148 features , and Real-CATS pairs about 103,000 criminal addresses from Chainabuse","103,000",,f,,literature,
+^r2,119,"criminal addresses from Chainabuse reports with about 106,000 benign addresses of exchange","106,000",,f,,literature,
+^r3,124,"et al. released the Elliptic dataset of 203,769 transactions, 4,545 of them","203,769",,f,,literature,
+^r3,124,"released the Elliptic dataset of 203,769 transactions, 4,545 of them labelled illicit,","4,545",,f,,literature,
+^r3,124,"learning matches a fully supervised model with 5% of the labels ,",5%,,f,,literature,
+^r4,127,"graph learning followed. Elliptic++ adds more than 822,000 addresses with 56 features","822,000",,f,,literature,
+^r4,127,"Elliptic++ adds more than 822,000 addresses with 56 features each to the",56,,f,,literature,
+^r4,127,"Elliptic transactions , and Elliptic2 labels about 122,000 subgraphs of address clusters","122,000",,f,,literature,
+^r4,127,address clusters inside a background graph of 49 million nodes . BAClassifier,49,,f,,literature,
+^r5,132,F1 of a random forest falls from 0.846 to 0.291 under their,0.846,,f,,literature,
+^r5,132,"a random forest falls from 0.846 to 0.291 under their leakage-resistant pipeline,",0.291,,f,,literature,
+^r5,132,"0.291 under their leakage-resistant pipeline, and to 0.257 with a temporal split",0.257,,f,,literature,
+^r5,132,"GCN, GraphSAGE and GAT on Elliptic (F1 0.821 against at most 0.689),",0.821,,f,,literature,
+^r5,132,"on Elliptic (F1 0.821 against at most 0.689 ), and randomly rewired",0.689,,f,,literature,
+^r6,135,"four times the catalogued payments, over US$ 900 million . Labels expanded",900,,f,,literature,
+Table 1 | Elliptic [@weber2019elliptic],141,"| transaction | illicit, licit, unknown | 203,769 transactions, 4,545 illicit |","203,769",,f,,literature,
+Table 1 | Elliptic [@weber2019elliptic],141,"| illicit, licit, unknown | 203,769 transactions, 4,545 illicit | temporal |","4,545",,f,,literature,
+Table 1 | Elliptic++ [@elmougy2023],142,"transaction | Elliptic labels, no families | 822,000 + addresses | positional","822,000",,f,,literature,
+Table 1 | Elliptic2 [@bellei2024elliptic2],143,"address clusters | labelled subgraphs | about 122,000 subgraphs | — |","122,000",,f,,literature,
+Table 1 | BitcoinHeist [@akcora2020],144,"and day | ransomware, with families | 2.9 million rows | —",2.9,,f,,literature,
+Table 1 | BABD-13 [@xiang2023babd],145,"| address | 13 behaviour types | 544,462 addresses | random |","544,462",,f,,literature,
+Table 1 | BAClassifier [@huang2023baclassifier],146,| BAClassifier | address graph | 4 behaviour types | 2,4,,f,,literature,
+Table 1 | BAClassifier [@huang2023baclassifier],146,address graph | 4 behaviour types | 2 million+ addresses | —,2,,f,,literature,
+Table 1 | Real-CATS [@shi2025realcats],147,"reports; exchange customers as benign | about 103,000 criminal and 106,000 benign","103,000",,f,,literature,
+Table 1 | Real-CATS [@shi2025realcats],147,"as benign | about 103,000 criminal and 106,000 benign (Bitcoin and Ethereum)","106,000",,f,,literature,
+Table 1 | Ransomwhere [@cable2022],148,"| crowd-sourced ransomware payments, with families | 10,454 addresses ==(count from ;","10,454",,f,,literature,
+Table 1 | Ours,149,"counterparty) | seven sources, with families | 351,501 graphs | grouped by","351,501",351501,e,split_v4/split_report.json,same,
+^q2,168,"The positive class is 14.5% of our graphs, far",14.5%,15.6691,e,split_v4/split_report.json,changed,overall share is 15.67%; 14.5% is the test share
+^q2,168,"activity on the chain, which is under 1% of volume ( ).",1%,,f,,literature,Chainalysis 2026
+Table 2 | R2,180,in the input | anomalies cluster in 2016 –2017 | time of,2016,0.3315,e,test labels + test_year_med.npy,same,anomalies cluster in 2016-2017: 33% of test anomalies
+Table 2 | R2,180,the input | anomalies cluster in 2016– 2017 | time of day,2017,0.3315,e,test labels + test_year_med.npy,same,see 2016
+Table 2 | R3,181,"services, any busy address looks anomalous | 99,824 service-related white addresses (","99,824",99824,e,data/external/hard_whites_v3.json,same,"labelled service whites; 88,731 of them have graphs (W1 9g)"
+Table 2 | R4,182,"false-alarm rate, although illicit activity is under 1% of on-chain volume |",1%,,f,,literature,
+Table 2 | R5,183,dominant families | Cerber and Locky are 31% of test anomalies |,31%,31.0437,e,test labels,same,
+^q4,187,graph during training. Known anomalies cluster in 2016 and 2017 (a third,2016,0.3315,e,test labels + test_year_med.npy,same,
+^q4,187,training. Known anomalies cluster in 2016 and 2017 (a third of our,2017,0.3315,e,test labels + test_year_med.npy,same,
+^q4,187,absolute timestamp and white addresses drawn from 2016 –2017 alone were enough,2016,,d,,not-recomputable,D1-era white sampling from 2016-2017 (history; evolution log)
+^q4,187,timestamp and white addresses drawn from 2016– 2017 alone were enough to,2017,,d,,not-recomputable,see above
+^q4,187,"features as a reference rises from AP 0.812 to 0.847, which measures",0.812,0.811945,a,data/models/v5/tabular/v_8_0,same,
+^q4,187,"a reference rises from AP 0.812 to 0.847 , which measures the",0.847,0.847122,b,data/models/v7/time_control_chain_degree.json,verified-from-stored-log,v3 + year features control run
+^q5,190,and numerous: Cerber and Locky alone are 31% of our test anomalies.,31%,31.0437,e,test labels,same,
+^q7,196,"of our node (the *chain tip*, block 975,359 ), they include what","975,359",975359,e,runs/STATE.md,same,"dataset end block (preflight, STATE.md)"
+^d1,201,"Our dataset holds 351,501 address graphs: 300,424 white","351,501",351501,e,split_v4/split_report.json,same,
+^d1,201,"Our dataset holds 351,501 address graphs: 300,424 white and 51,077 anomaly","300,424",296424,e,split_v4/split_report.json,changed,
+^d1,201,"holds 351,501 address graphs: 300,424 white and 51,077 anomaly (14.5%). Each graph","51,077",55077,e,split_v4/split_report.json,changed,
+^d1,201,"graphs: 300,424 white and 51,077 anomaly ( 14.5% ). Each graph is",14.5%,15.6691,e,split_v4/split_report.json,changed,
+^d2,206,"Bitcoin full node, synchronised up to block 975,359 , so no third-party","975,359",975359,e,runs/STATE.md,same,"dataset end block (preflight, STATE.md)"
+^d3,211,"three earlier studies and covers ransomware from 2013 to 2018, mostly the",2013,,f,,literature,BitcoinHeist coverage
+^d3,211,"studies and covers ransomware from 2013 to 2018 , mostly the Cerber",2018,,f,,literature,
+Table 3 | BitcoinHeist [@akcora2020],217,"BitcoinHeist | CC BY 4.0 (UCI) | 20,849 anomalies | Ransomware 2013–2018,","20,849",20848,e,reports/w1_facts.json#9b,changed,"W1 9b: 20,848 unique anomaly addresses"
+Table 3 | BitcoinHeist [@akcora2020],217,"4.0 (UCI) | 20,849 anomalies | Ransomware 2013 –2018, mostly Cerber and",2013,,f,,literature,
+Table 3 | BitcoinHeist [@akcora2020],217,"(UCI) | 20,849 anomalies | Ransomware 2013– 2018 , mostly Cerber and",2018,,f,,literature,
+Table 3 | Ransomwhere [@cable2022],218,"| Ransomwhere | CC BY 4.0 | 11,178 anomalies (4,565 not in","11,178",11178,e,reports/w1_facts.json#9c,same,
+Table 3 | Ransomwhere [@cable2022],218,"CC BY 4.0 | 11,178 anomalies ( 4,565 not in BitcoinHeist) |","4,565",4565,e,reports/w1_facts.json#9b,same,
+Table 3 | Real-CATS (Chainabuse reports) [@shi2025,219,"licence stated== / MIT / public | 27,994 anomalies | Scams, extortion,","27,994",27994,e,reports/w1_facts.json#9b,same,"row also names Conti payments, which contribute no address (W1 9e, C25)"
+Table 3 | WatchYourBack tag database [@gomez2022wa,220,"GraphSense TagPacks | GPL-3.0 / MIT | 124,918 anomalies | Sextortion, blackmail,","124,918",124918,e,reports/w1_facts.json#9b,same,
+"Table 3 | Real-CATS benign set, GraphSense, WatchY",221,"licence stated== / MIT / GPL-3.0 | 99,824 whites | Service-related whites:","99,824",99824,e,data/external/hard_whites_v3.json,same,
+"Table 3 | Block-sampled whites, 2013–2024",222,"| Block-sampled whites, 2013 –2024 | — |",2013,,e,,same,white batches 2013_2018 .. 2024_v2 in graph_meta
+"Table 3 | Block-sampled whites, 2013–2024",222,"| Block-sampled whites, 2013– 2024 | — | 201,445",2024,,e,,same,see 2013
+"Table 3 | Block-sampled whites, 2013–2024",222,"| Block-sampled whites, 2013–2024 | — | 201,445 whites | Random participants","201,445",,e,,not-recomputable,"sum of the two rounds (88,904 + 112,541) as stated; graph_meta has 207,693 non-service white graphs (scan 82,596 + top-ups); address counts need the scan white lists"
+^d4,227,"less; they were sampled in two rounds, 88,904 and 112,541 addresses, which","88,904",,e,,not-recomputable,"address count of round 1 (scan white lists not read); graph_meta: 82,596 graphs in batch 'scan'"
+^d4,227,"were sampled in two rounds, 88,904 and 112,541 addresses, which together cover","112,541",,e,,not-recomputable,"address count of top-up rounds (not read); graph_meta: 125,097 top-up white graphs"
+^d4,227,"88,904 and 112,541 addresses, which together cover 2013 –2024. Service-related whites are",2013,,e,,same,white batch names 2013-2024
+^d4,227,"and 112,541 addresses, which together cover 2013– 2024 . Service-related whites are",2024,,e,,same,white batch names
+^d4,227,scores on the training split showed that 2.4 –2.7% of whites from,2.4,,b,data/models/hard_mining,not-recomputable,out-of-fold mining on train (data/models/hard_mining/oof_train.py); the log does not hold the shares; train_oof_tabular_v2.npz could be re-read
+^d4,227,on the training split showed that 2.4– 2.7% of whites from 2020,2.7%,,b,data/models/hard_mining,not-recomputable,out-of-fold mining on train (data/models/hard_mining/oof_train.py); the log does not hold the shares; train_oof_tabular_v2.npz could be re-read
+^d4,227,split showed that 2.4–2.7% of whites from 2020 onward scored at least,2020,,b,data/models/hard_mining,not-recomputable,out-of-fold mining on train (data/models/hard_mining/oof_train.py); the log does not hold the shares; train_oof_tabular_v2.npz could be re-read
+^d4,227,"whites from 2020 onward scored at least 0.8 , against about 1%",0.8,,b,data/models/hard_mining,not-recomputable,out-of-fold mining on train (data/models/hard_mining/oof_train.py); the log does not hold the shares; train_oof_tabular_v2.npz could be re-read
+^d4,227,"onward scored at least 0.8, against about 1% for earlier years, and",1%,,b,data/models/hard_mining,not-recomputable,out-of-fold mining on train (data/models/hard_mining/oof_train.py); the log does not hold the shares; train_oof_tabular_v2.npz could be re-read
+^d5,232,"kept. One white entity contributes at most 3,000 addresses, since a single","3,000",3000,e,data/external/hard_whites_v3.json,same,
+^d5,232,"publish hundreds of thousands (BitMEX alone publishes 336,000 ). Coinbase and mining-pool","336,000",335932,e,data/external/hard_whites_v3.json,rounding,"tag-pack size 335,932 (W1 x2); cite the tag pack"
+^d6,237,"labelled addresses yield no graph. Of the 242,646 addresses added in the","242,646",,e,,not-recomputable,topup build log of the last dataset version not re-read
+^d6,237,"in the last version of the dataset, 128,626 never received a transaction,","128,626",,e,,not-recomputable,"see 242,646"
+^d6,237,"a transaction, mostly unpaid sextortion addresses, and 15,741 had more than 1,000","15,741",,e,,not-recomputable,"see 242,646"
+^d6,237,"sextortion addresses, and 15,741 had more than 1,000 transactions, the limit of","1,000",1000,e,,same,config limit
+^d6,237,"our graph construction. This is why about 178,000 unique labelled anomaly addresses","178,000",178325,e,reports/w1_facts.json#9b,rounding,"'about'; exact 178,325 (W1 9b)"
+^d6,237,"about 178,000 unique labelled anomaly addresses become 51,077 anomaly graphs. The limit","51,077",55077,e,split_v4/split_report.json,changed,
+^d6,237,"graphs. The limit costs few anomalies: of 2,936 Ransomwhere addresses without a","2,936",,e,,not-recomputable,"W1 9c: 2,938 Ransomwhere addresses without transactions (definition differs: 'without a graph')"
+^d6,237,"of 2,936 Ransomwhere addresses without a graph, 2,933 never received a transaction.","2,933",,e,,not-recomputable,"see 2,936"
+^d7,244,"node of $V_T$; addresses with more than 1,000 transactions get no graph","1,000",1000,e,,same,config limit
+^d8,251,"transaction, counterparty. A transaction with more than 100 counterparties keeps only 100",100,100,e,models/gnn/*/hyperparams_v8_nc.json,same,max_tx_fanout 100 (W1 7)
+^d8,251,with more than 100 counterparties keeps only 100 of them. shows the,100,100,e,models/gnn/*/hyperparams_v8_nc.json,same,max_tx_fanout 100 (W1 7)
+^d9,255,"$\mathcal{D} = \{(G_{a_i}, y_i)\}_{i=1}^{N}$ with $N = 351,501 $, where $y_i \in","351,501",351501,e,split_v4/split_report.json,same,
+^d10,263,"second collects the transactions of those with 1 –1,000 and samples the",1,1,e,,same,"config: 1-1,000 transactions"
+^d10,263,"collects the transactions of those with 1– 1,000 and samples the block-sampled","1,000",1000,e,,same,config
+^d10,263,parsed once into a tensor cache about 40 times smaller.,40,,e,,not-recomputable,GEXF vs cache size ratio: needs a size scan of the HDD folders
+^d11,268,month as anomalous; known anomalies cluster in 2016 and 2017 (requirement ).,2016,0.3315,e,test labels + test_year_med.npy,same,
+^d11,268,anomalous; known anomalies cluster in 2016 and 2017 (requirement ). Let $t$,2017,0.3315,e,test labels + test_year_med.npy,same,
+^d13,286,"checked the pipeline against independent sources. For 15,715 transactions, the parsed data","15,715",,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d13,286,own block output with no mismatch. For 98 sampled graphs (63 checked,98,,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d13,286,no mismatch. For 98 sampled graphs ( 63 checked against blockchain.info and,63,,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d13,286,"sampled graphs (63 checked against blockchain.info and 35 , including 3 large",35,,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d13,286,"(63 checked against blockchain.info and 35, including 3 large ones, against mempool.space),",3,,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d13,286,"explorers. White sampling was reproduced exactly on 25 of 25 blocks, and",25,,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d13,286,"sampling was reproduced exactly on 25 of 25 blocks, and an automatic",25,,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d13,286,"25 blocks, and an automatic validator passed 22 of 22 checks on",22,,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d13,286,"and an automatic validator passed 22 of 22 checks on labels, target",22,,e,,not-recomputable,"pipeline validation (pre-split checks, explorer comparisons): logs not in data/models; not re-read"
+^d14,291,"a first attempt, one connected group of 31,834 graphs held most families","31,834",,d,,not-recomputable,first grouped split attempt (earlier dataset); log not located
+^d14,291,and test. A group of more than 100 connected graphs is therefore,100,100,e,split_v4/split_report.json,same,max_group 100 (split_report.json)
+Table 4 | Train,299,"| Train | 263,219 | ==38,251== | ==14.5%==","263,219",263219,e,split_v4/split_report.json,same,
+Table 4 | Train,299,"| Train | 263,219 | == 38,251 == | ==14.5%== |","38,251",42031,e,split_v4/split_report.json,changed,mock value in the paper
+Table 4 | Train,299,"Train | 263,219 | ==38,251== | == 14.5% == |",14.5%,15.9681,e,split_v4/split_report.json,changed,
+Table 4 | Validation,300,"| Validation | 44,482 | ==6,464== | ==14.5%==","44,482",44482,e,split_v4/split_report.json,same,
+Table 4 | Validation,300,"| Validation | 44,482 | == 6,464 == | ==14.5%== |","6,464",6684,e,split_v4/split_report.json,changed,mock value in the paper
+Table 4 | Validation,300,"Validation | 44,482 | ==6,464== | == 14.5% == |",14.5%,15.0263,e,split_v4/split_report.json,changed,
+Table 4 | Test,301,"| Test | 43,800 | 6,362 | 14.5%","43,800",43800,e,split_v4/split_report.json,same,
+Table 4 | Test,301,"| Test | 43,800 | 6,362 | 14.5% |","6,362",6362,e,split_v4/split_report.json,same,
+Table 4 | Test,301,"| Test | 43,800 | 6,362 | 14.5% |",14.5%,14.5251,e,split_v4/split_report.json,same,
+Table 4 | Total,302,"| Total | 351,501 | 51,077 | 14.5%","351,501",351501,e,split_v4/split_report.json,same,
+Table 4 | Total,302,"| Total | 351,501 | 51,077 | 14.5% |","51,077",55077,e,split_v4/split_report.json,changed,
+Table 4 | Total,302,"| Total | 351,501 | 51,077 | 14.5% |",14.5%,15.6691,e,split_v4/split_report.json,changed,
+^d15,305,"training graphs rather than dropping whole graphs; 73,271 training graphs were pruned","73,271",73271,e,split_v4/split_report.json,same,
+^d15,305,"than one part. Of the test graphs, 38 have a graph-level feature",38,38,e,data/models/audit/split_v4_audit_noaddr.json,same,
+^d16,310,"counterparty addresses through different transactions. In total, 7,963 test graphs (18%) share","7,963",7963,e,data/models/v7/test_shared_with_train.npz,same,
+^d16,310,"transactions. In total, 7,963 test graphs ( 18% ) share no counterparty",18%,18.1804,e,data/models/v7/test_shared_with_train.npz,same,
+^d17,313,"theft, terrorism financing and sanctions have only 34 –255 graphs each. Three",34,34,e,test labels,same,
+^d17,313,terrorism financing and sanctions have only 34– 255 graphs each. Three quarters,255,255,e,test labels,same,
+Figure 3 caption,317,"** .** Composition of the test set: 6,362 anomaly graphs by category","6,362",6362,e,split_v4/split_report.json,same,
+Figure 3 caption,317,"set: 6,362 anomaly graphs by category and 37,438 white graphs by kind.","37,438",37438,e,split_v4 test labels,same,
+^m1,331,for the tree models. Graph-level set ( 82 features) also enters the,82,82,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m2,334,**Node features.** Each node carries 12 values ( ). The,12,12,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m2,334,"passes over all blocks up to block 975,359 , which recorded the","975,359",975359,e,runs/STATE.md,same,"dataset end block (preflight, STATE.md)"
+^m2,334,"last block of every one of the 156,820,326 addresses that appear as","156,820,326",156820326,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+"Table 5 | Aggregates, log-scaled",340,"transactions, total fees, mean transaction value | 5 |",5,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+Table 5 | Type flags,341,transaction; node is the target address | 2 |,2,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+Table 5 | Chain statistics of an address,342,its transactions in which it receives | 4 |,4,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+Table 5 | Has-statistics flag,343,| Has-statistics flag | 1 when the node carries,1,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+Table 5 | Has-statistics flag,343,when the node carries chain statistics | 1 |,1,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+^m4,349,**Edge features.** Each edge carries 8 values ( ): the,8,8,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+Table 6 | Payment,355,"amount, log fee, log transaction size | 3 |",3,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+Table 6 | Time of day,356,Time of day | one-hot over four 6 -hour UTC intervals (,6,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+Table 6 | Time of day,356,four 6-hour UTC intervals ( ) | 4 |,4,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+Table 6 | Direction,357,| Direction | 1 for the reverse copy,1,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+Table 6 | Direction,357,the reverse copy of an edge | 1 |,1,,e,,same,"node/edge feature counts (W1 2b, graph_cache typed_chain)"
+^m5,360,a fixed vector ( ). Set has 34 features and has 115.,34,34,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m5,360,). Set has 34 features and has 115 . We call a,115,115,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m5,360,"its *chain degree*. A sixth set, ( 103 features), replaces the chain",103,103,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+Table 7 | v1,368,| | 34 | 34 | Graph,34,34,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v1,368,| | 34 | 34 | Graph size and,34,34,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v1,368,34 | Graph size and shape ( 5 ); the target address:,5,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v1,368,"sent, received, transactions, fees, balance, degrees ( 10 ); its transactions: fees,",10,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v1,368,"input and output counts, coinbase share ( 10 ); edge amounts and",10,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v1,368,"share (10); edge amounts and sizes ( 3 ); received amounts, with",3,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v1,368,with the share of round ones ( 3 ); activity of the,3,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v1,368,ones (3); activity of the neighbours ( 2 ); share of night-time,2,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v1,368,neighbours (2); share of night-time transactions ( 1 ) |,1,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v2,369,| | 31 | 65 | Wallet,31,31,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v2,369,| | 31 | 65 | Wallet co-inputs: addresses,65,65,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v2,369,"addresses spent together with the target ( 6 ); counterparties: senders, receivers,",6,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v2,369,"counterparties: senders, receivers, repeats, change reuse ( 7 ); timing: activity span,",7,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v2,369,"holding time, gaps, bursts, active days ( 8 ); amounts: repeated sizes,",8,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v2,369,"repeated sizes, dust, spread, round outgoing ( 5 ); spend shape: two-output",5,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v2,369,spend shape: two-output and batch spends ( 5 ) |,5,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v3,370,| | 17 | 82 | How,17,17,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v3,370,| | 17 | 82 | How it is,82,82,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v3,370,"batch withdrawals, personal wallets, fresh payers ( 4 ); spread and concentration",4,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v3,370,"received amounts, including the Gini coefficient ( 5 ); how fast money",5,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v3,370,"latency, sweeps, peel chains, fresh destinations ( 7 ); entropy of the",7,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v3,370,entropy of the hour of day ( 1 ) |,1,,e,,not-recomputable,size of a feature group inside the set: editorial grouping of the column list (totals verified); check against the appendix list (W1 12h)
+Table 7 | v4,371,| | 18 | 100 | Chain,18,18,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v4,371,| | 18 | 100 | Chain degree of,100,100,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v4,371,"whole chain, share of service-like counterparties ( 1,000 or more transactions), share","1,000",1000,e,data/models/v7/ablation_chain_degree.json,same,"service >= 1,000 / one-shot <= 2 transactions (W1 6)"
+Table 7 | v4,371,"through them, share of one-shot counterparties ( 2 or fewer transactions) |",2,2,e,data/models/v7/ablation_chain_degree.json,same,"service >= 1,000 / one-shot <= 2 transactions (W1 6)"
+Table 7 | v5,372,| | 15 | 115 | Chain,15,15,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+Table 7 | v5,372,| | 15 | 115 | Chain activity of,115,115,e,models/tabular/features.py,same,len(feature_columns) in models/tabular/features.py
+^m6b,378,"chain tables were checked before use. All 574,326,962 counterparty rows of the","574,326,962",574326962,e,data/models/v7,same,v7 counterparty rows (validate_chain_degree)
+^m6b,378,"than transactions inside a graph. For the 266,698 addresses that the dataset","266,698",266698,e,data/models/v7,same,validate_chain_degree: exact match with scan counts
+^m6b,378,"the node statistics, one pass re-read all 351,501 graph files, replayed the","351,501",351501,e,split_v4/split_report.json,same,
+^m6b,378,"cache, and matched every address node ( 296.8 million of 311.9 million",296.8,,e,data/models/v8/build_node_chain_features.log,verified-from-stored-log,nodes with statistics: build_node_chain_features.log (not re-read)
+^m6b,378,matched every address node (296.8 million of 311.9 million nodes) to the,311.9,311.899,e,data/models/v8/validate_node_chain.json,same,validate_node_chain.json nodes
+^m6b,378,"311.9 million nodes) to the chain tables; 13 checks passed, including an",13,13,e,data/models/v8/validate_node_chain.json,same,13 checks in validate_node_chain.json
+^m6b,378,"checks passed, including an exact comparison of 3.06 million sampled node values.",3.06,3.05946,e,data/models/v8/validate_node_chain.json,same,"nodes_checked 3,059,460"
+^m7,387,"E)$ with node features $x_v \in \mathbb{R}^{ 12 }$, edge features $e_{uv}",12,12,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m7,387,"\in \mathbb{R}^{12}$, edge features $e_{uv} \in \mathbb{R}^{ 8 }$ ( ), the",8,8,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m7,387,the graph-level feature vector $g \in \mathbb{R}^{ 82 }$ (set ). Every,82,82,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m8a,391,node to the hidden width $d = 128 $:,128,128,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m10,405,a two-layer multilayer perceptron (MLP) of width 128 :,128,128,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m10b,411,"an ordinary user. The network has about 180,000 parameters.","180,000",182789,e,data/models/v8/gine/train_v_12_0.log,rounding,"'about'; exact 182,789 (W1 2a) - replace"
+^m11,417,autoencoder compresses $\tilde{x}_v$ to a code of 16 numbers and reconstructs it:,16,16,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m11b,423,"where $f_{\text{enc}}$ has layers of width 128 , 128 and 16",128,128,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m11b,423,"where $f_{\text{enc}}$ has layers of width 128, 128 and 16 and $f_{\text{dec}}$",128,128,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m11b,423,"has layers of width 128, 128 and 16 and $f_{\text{dec}}$ mirrors it.",16,16,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m11c,429,"trained jointly with the classifier, and its 16 -number code, not the",16,16,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m11c,429,"place of $x_v$. The network has about 220,000 parameters.","220,000",221222,e,data/models/v8/sage_autoencoder/train_v_12_0.log,rounding,"'about'; exact 221,222 (W1 2a) - replace"
+^m9c,447,Compared with the 2024 model (two GINE layers,2024,,e,,same,2024 thesis model (C6)
+^m9c,447,"2024 model (two GINE layers of width 16 and max pooling only),",16,16,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m9d,449,the reconstruction error with weight $\lambda = 0.1 $:,0.1,0.1,e,reports/w1_facts.json,same,"configuration / feature definition (W1 2a-2d, 12h; hyperparams_v8_nc.json)"
+^m12,462,"learning rate, for up to $M = 2,000 $ rounds and early","2,000",2000,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"= 2,000$ rounds and early stopping on 10% of the training graphs.",10%,10,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,AP is taken from a grid of 8 settings (4 for set,8,8,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,from a grid of 8 settings ( 4 for set ): $\eta$,4,4,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"settings (4 for set ): $\eta$ from 0.02 to 0.1, 31 to",0.02,0.02,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"for set ): $\eta$ from 0.02 to 0.1 , 31 to 255",0.1,0.1,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"set ): $\eta$ from 0.02 to 0.1, 31 to 255 leaves, L2",31,31,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"$\eta$ from 0.02 to 0.1, 31 to 255 leaves, L2 penalty 0",255,255,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"0.1, 31 to 255 leaves, L2 penalty 0 to 3, minimum leaf",0,0,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"to 255 leaves, L2 penalty 0 to 3 , minimum leaf size",3,3,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"penalty 0 to 3, minimum leaf size 20 to 100 and feature",20,20,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,"to 3, minimum leaf size 20 to 100 and feature subsampling 0.5",100,100,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,size 20 to 100 and feature subsampling 0.5 to 1.0.,0.5,0.5,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m12,462,to 100 and feature subsampling 0.5 to 1.0 .,1.0,1,e,models/tabular/train_tabular.py,same,tree grid (train_tabular.py GRID/GRID_WIDE; W1 12d)
+^m13b,471,costs a tree model no AP ( 0.812 against 0.811 for set,0.812,0.811945,a,data/models/v5/tabular/v_8_0,same,
+^m13b,471,a tree model no AP (0.812 against 0.811 for set ) but,0.811,0.810791,a,data/models/v5/tabular/v_8_1,same,
+^m13b,471,but raises its macro family AP from 0.162 to 0.170 and lowers,0.162,0.16173,a,data/models/v5/tabular/v_8_0,same,
+^m13b,471,its macro family AP from 0.162 to 0.170 and lowers its false,0.170,0.169594,a,data/models/v5/tabular/v_8_1,same,
+^m13b,471,"0.170 and lowers its false alarms from 0.84% to 0.64%, which is",0.84%,0.83872,a,data/models/v5/tabular/v_8_0,same,
+^m13b,471,"lowers its false alarms from 0.84% to 0.64% , which is why",0.64%,0.64106,a,data/models/v5/tabular/v_8_1,same,
+^m14,476,"the logits $\ell_i = (\ell_i^{(1)}, \dots, \ell_i^{( 9 )})$ of the nine",9,9,e,,same,nine members
+^m14,476,"validation split with L2 penalty ($C = 1 $), where $\sigma$ is",1,1,e,,same,C = 1
+^m15,485,"so the decision threshold $\tau$ maximises $F_{ 0.5 }$, in which, with",0.5,0.5,e,,same,beta / default threshold
+^m15,485,"maximises $F_{0.5}$, in which, with $\beta = 0.5 $, recall $R$ counts",0.5,0.5,e,,same,beta / default threshold
+^m15,485,stacker predictions for the validation split ( 5 -fold cross-validation within that,5,5,e,,same,5-fold OOF (ensemble.py:173)
+^m15,485,a graph attention network with ROC AUC 0.992 gave precision 0.822 and,0.992,0.99234,d,data/models/gat/v_4_0,verified-from-stored-log,
+^m15,485,network with ROC AUC 0.992 gave precision 0.822 and 528 false alarms,0.822,0.822042,d,data/models/gat/v_4_0,verified-from-stored-log,
+^m15,485,ROC AUC 0.992 gave precision 0.822 and 528 false alarms at the,528,,d,data/models/gat/v_4_0,verified-from-stored-log,derived from stored precision 0.822 / recall 0.9717 on D1 test (~529)
+^m15,485,"false alarms at the default threshold of 0.5 , and 0.924 with",0.5,0.5,e,,same,beta / default threshold
+^m15,485,"at the default threshold of 0.5, and 0.924 with 187 false alarms",0.924,0.924015,d,data/models/gat/v_4_0,verified-from-stored-log,
+^m15,485,"default threshold of 0.5, and 0.924 with 187 false alarms at its",187,,d,data/models/gat/v_4_0,verified-from-stored-log,derived from stored precision 0.924 / recall 0.906 (~188)
+^m16,492,which the out-of-fold validation predictions reach recall 0.9 . Each address then,0.9,0.9,e,,same,review_recall 0.9 (config)
+^e1,508,"All results in are on the same 43,800 test graphs, so all","43,800",43800,e,split_v4/split_report.json,same,
+^e2,516,"Each network trains on one GPU with 12 GB of memory, and",12,12,e,,same,RTX 4070 12 GB
+^e2,516,one run on the final dataset takes 7 –9 hours. Training is,7,7.6,e,data/models/v8/sage_autoencoder/history.jsonl,same,"range 7-9 h: SAGE+AE 7.6 h, GINE 9.1 h (W1 2e)"
+^e2,516,run on the final dataset takes 7– 9 hours. Training is limited,9,9.1,e,data/models/v8/gine/history.jsonl,same,W1 2e: GINE 9.1 h
+^e2,516,"by disk reads, not computation: with about 35% of time in I/O",35%,,e,,not-recomputable,iowait measurement (memory/evolution log)
+^e2,516,warming the page cache raised throughput from 3.8 to 11–16 steps per,3.8,,e,,not-recomputable,throughput measurement (memory)
+^e2,516,"page cache raised throughput from 3.8 to 11 –16 steps per second,",11,,e,,not-recomputable,throughput measurement (memory)
+^e2,516,"cache raised throughput from 3.8 to 11– 16 steps per second, about",16,,e,,not-recomputable,throughput measurement (memory)
+^e2,516,"3.8 to 11–16 steps per second, about 8 minutes per epoch. A",8,11.1,e,history.jsonl,changed,C34: GINE 11.1 min/epoch (46 epochs in 9.1 h); SAGE+AE 8.3 min
+^e2,516,chain for the degree table takes about 2 hours. The implementation uses,2,1.97,e,data/models/v7/chain_degree_20261121_012200.log,same,C4: full chain pass 1 h 58 min
+"Table 8 | Hidden width, blocks, dropout",522,"| Hidden width, blocks, dropout | 128 , 3, 0.3 |",128,128,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+"Table 8 | Hidden width, blocks, dropout",522,"| Hidden width, blocks, dropout | 128, 3 , 0.3 |",3,3,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+"Table 8 | Hidden width, blocks, dropout",522,"Hidden width, blocks, dropout | 128, 3, 0.3 |",0.3,0.3,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Optimizer,523,"Optimizer | AdamW , learning rate $10^{ -3 }$, weight decay $10^{-4}$,",-3,-3,e,,same,learning rate 1e-3 (exponent)
+Table 8 | Optimizer,523,", learning rate $10^{-3}$, weight decay $10^{ -4 }$, gradient clipping at",-4,-4,e,,same,weight decay 1e-4 (exponent; code default 5e-4 not used)
+Table 8 | Optimizer,523,"weight decay $10^{-4}$, gradient clipping at norm 1.0 |",1.0,1,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Learning-rate schedule,524,"Learning-rate schedule | reduce on plateau: factor 0.5 , patience 3 epochs,",0.5,0.5,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Learning-rate schedule,524,"| reduce on plateau: factor 0.5, patience 3 epochs, minimum $10^{-5}$ |",3,3,e,,same,lr_scheduler patience 3
+Table 8 | Learning-rate schedule,524,"factor 0.5, patience 3 epochs, minimum $10^{ -5 }$ |",-5,-5,e,,same,min_lr 1e-5 (exponent)
+Table 8 | Batch,525,"| Batch | 64 graphs, at most 150,000",64,64,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Batch,525,"| Batch | 64 graphs, at most 150,000 nodes |","150,000",150000,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Epochs,526,| Epochs | up to 60 ; early stopping after,60,60,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Loss,528,Loss | class-weighted negative log-likelihood; plus $ 0.1 \times$ reconstruction error for,0.1,0.1,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Seeds,529,| Seeds | 42 ; 43 and 44,42,42,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Seeds,529,| Seeds | 42; 43 and 44 for the,43,43,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 8 | Seeds,529,| Seeds | 42; 43 and 44 for the repeats of,44,44,e,models/gnn/*/hyperparams_v8_nc.json,same,hyperparams_v8_nc.json
+Table 9 | Average precision (AP),538,precision–recall curve | primary metric; anomalies are 14.5% of graphs |,14.5%,15.6691,e,split_v4/split_report.json,changed,true for test (14.53%); overall 15.67%
+Table 9 | Precision and recall at the threshold,540,| threshold from validation by maximum $F_{ 0.5 }$ | the operating,0.5,0.5,e,,same,F0.5
+Table 9 | AP without Cerber and Locky,544,families removed from test | they are 31% of test anomalies and,31%,31.0437,e,test labels,same,
+Table 9 | Per-family and macro family AP,545,against all white graphs; mean over the 36 families with at least,36,36,a,,same,families >= 10 test graphs (gate)
+Table 9 | Per-family and macro family AP,545,over the 36 families with at least 10 test graphs | a,10,10,e,,same,min_family_count
+Table 9 | No-overlap AP,546,"| No-overlap AP | on the 7,963 test graphs that share","7,963",7963,e,data/models/v7/test_shared_with_train.npz,same,
+^e4,550,"paired bootstrap over the test graphs, with 1,000 resamples, and reported with","1,000",1000,e,,same,bootstrap resamples; no stored code (C14); harness reproduces the interval
+^e4,550,"graphs, with 1,000 resamples, and reported with 95% intervals. To measure the",95%,95,e,,same,interval level
+^e4,550,"rebuilt with every member retrained on seeds 42 , 43 and 44;",42,42,e,,same,seed ids
+^e4,550,"with every member retrained on seeds 42, 43 and 44; for only",43,43,e,,same,seed ids
+^e4,550,"member retrained on seeds 42, 43 and 44 ; for only the",44,44,e,,same,seed ids
+^x1,564,"On the 43,800 test graphs the best","43,800",43800,e,split_v4/split_report.json,same,
+^x1,564,test graphs the best ensemble reaches AP 0.862 and ROC AUC 0.955.,0.862,0.861711,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x1,564,ensemble reaches AP 0.862 and ROC AUC 0.955 . At its threshold,0.955,0.955476,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x1,564,"AUC 0.955. At its threshold it flags 4,191 graphs with precision 0.921","4,191",4191,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x1,564,"threshold it flags 4,191 graphs with precision 0.921 and recall 0.607, a",0.921,0.920783,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x1,564,"4,191 graphs with precision 0.921 and recall 0.607 , a false-alarm rate",0.607,0.60657,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x1,564,"and recall 0.607, a false-alarm rate of 0.89% . These figures use",0.89%,0.8868,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x2,569,"sets and (counterparties, timing, amounts, cash-out) add 0.052 AP over set ,",0.052,0.05207,a,,same,v3 - v1 tree
+^x2,569,degree of the counterparties adds a further 0.026 ( to ). The,0.026,0.0260913,a,,same,v4 - v3 tree
+^x2,569,"). The best tree model reaches AP 0.842 , against 0.847 and",0.842,0.842428,a,data/models/v7/tabular/v_11_0,same,
+^x2,569,"best tree model reaches AP 0.842, against 0.847 and 0.848 for the",0.847,0.847243,a,data/models/v8/gine/v_12_0,same,
+^x2,569,"model reaches AP 0.842, against 0.847 and 0.848 for the two networks:",0.848,0.847706,a,data/models/v8/sage_autoencoder/v_12_0,same,
+^x2,569,tree models on hand-built features come within 0.006 AP of graph neural,0.006,0.00527862,a,,same,bound 'within 0.006' holds: best network - best tree = 0.0053
+^x2,569,the Elliptic benchmark . The ensemble adds 0.014 AP over its best,0.014,0.0140041,a,,same,ensemble - best member
+Table 10 caption,571,the ensemble on the test set (seed 42 ; gives seed means).,42,42,e,,same,seed ids
+"Table 10 | Tree model, set v1",575,"| Tree model, set | 34 graph features | 0.760",34,34,e,,same,feature count
+"Table 10 | Tree model, set v1",575,"model, set | 34 graph features | 0.760 | 0.911 | 0.739",0.760,0.759875,a,data/models/v4/tabular/v_7_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v1",575,| 34 graph features | 0.760 | 0.911 | 0.739 | 0.903,0.911,0.910982,a,data/models/v4/tabular/v_7_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v1",575,graph features | 0.760 | 0.911 | 0.739 | 0.903 | 0.463,0.739,0.739424,a,data/models/v4/tabular/v_7_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v1",575,| 0.760 | 0.911 | 0.739 | 0.903 | 0.463 |,0.903,0.903315,a,data/models/v4/tabular/v_7_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v1",575,| 0.911 | 0.739 | 0.903 | 0.463 |,0.463,0.46259,a,data/models/v4/tabular/v_7_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v3",576,"| Tree model, set | 82 | 0.812 | 0.934",82,82,e,,same,feature count
+"Table 10 | Tree model, set v3",576,"| Tree model, set | 82 | 0.812 | 0.934 | 0.792",0.812,0.811945,a,data/models/v5/tabular/v_8_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v3",576,"model, set | 82 | 0.812 | 0.934 | 0.792 | 0.916",0.934,0.933717,a,data/models/v5/tabular/v_8_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v3",576,| 82 | 0.812 | 0.934 | 0.792 | 0.916 | 0.537,0.792,0.792288,a,data/models/v5/tabular/v_8_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v3",576,| 0.812 | 0.934 | 0.792 | 0.916 | 0.537 |,0.916,0.915795,a,data/models/v5/tabular/v_8_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v3",576,| 0.934 | 0.792 | 0.916 | 0.537 |,0.537,0.536781,a,data/models/v5/tabular/v_8_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v4",577,"| Tree model, set | 100 | 0.838 | 0.946",100,100,e,,same,feature count
+"Table 10 | Tree model, set v4",577,"| Tree model, set | 100 | 0.838 | 0.946 | 0.819",0.838,0.838037,a,data/models/v7/tabular/v_10_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v4",577,"model, set | 100 | 0.838 | 0.946 | 0.819 | 0.928",0.946,0.946122,a,data/models/v7/tabular/v_10_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v4",577,| 100 | 0.838 | 0.946 | 0.819 | 0.928 | 0.555,0.819,0.818835,a,data/models/v7/tabular/v_10_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v4",577,| 0.838 | 0.946 | 0.819 | 0.928 | 0.555 |,0.928,0.927689,a,data/models/v7/tabular/v_10_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v4",577,| 0.946 | 0.819 | 0.928 | 0.555 |,0.555,0.554543,a,data/models/v7/tabular/v_10_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v5",578,"| Tree model, set | 115 | 0.842 | 0.948",115,115,e,,same,feature count
+"Table 10 | Tree model, set v5",578,"| Tree model, set | 115 | 0.842 | 0.948 | 0.824",0.842,0.842428,a,data/models/v7/tabular/v_11_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v5",578,"model, set | 115 | 0.842 | 0.948 | 0.824 | 0.922",0.948,0.947868,a,data/models/v7/tabular/v_11_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v5",578,| 115 | 0.842 | 0.948 | 0.824 | 0.922 | 0.571,0.824,0.823524,a,data/models/v7/tabular/v_11_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v5",578,| 0.842 | 0.948 | 0.824 | 0.922 | 0.571 |,0.922,0.921827,a,data/models/v7/tabular/v_11_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+"Table 10 | Tree model, set v5",578,| 0.948 | 0.824 | 0.922 | 0.571 |,0.571,0.57089,a,data/models/v7/tabular/v_11_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | GINE,579,"GINE | graph with node statistics, and 82 graph features | 0.847",82,82,e,,same,feature count
+Table 10 | GINE,579,"node statistics, and 82 graph features | 0.847 | 0.949 | 0.831",0.847,0.847243,a,data/models/v8/gine/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | GINE,579,and 82 graph features | 0.847 | 0.949 | 0.831 | 0.929,0.949,0.948544,a,data/models/v8/gine/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | GINE,579,graph features | 0.847 | 0.949 | 0.831 | 0.929 | 0.570,0.831,0.831118,a,data/models/v8/gine/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | GINE,579,| 0.847 | 0.949 | 0.831 | 0.929 | 0.570 |,0.929,0.928993,a,data/models/v8/gine/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | GINE,579,| 0.949 | 0.831 | 0.929 | 0.570 |,0.570,0.569632,a,data/models/v8/gine/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | SAGE+AE,580,| SAGE+AE | same | 0.848 | 0.949 | 0.832,0.848,0.847706,a,data/models/v8/sage_autoencoder/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | SAGE+AE,580,| SAGE+AE | same | 0.848 | 0.949 | 0.832 | 0.920,0.949,0.949016,a,data/models/v8/sage_autoencoder/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | SAGE+AE,580,| same | 0.848 | 0.949 | 0.832 | 0.920 | 0.590,0.832,0.831667,a,data/models/v8/sage_autoencoder/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | SAGE+AE,580,| 0.848 | 0.949 | 0.832 | 0.920 | 0.590 |,0.920,0.920098,a,data/models/v8/sage_autoencoder/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | SAGE+AE,580,| 0.949 | 0.832 | 0.920 | 0.590 |,0.590,0.590066,a,data/models/v8/sage_autoencoder/v_12_0,same,AP/AUC/era-neutral on raw scores (C19); P/R at the member's F0.5 threshold (e_8_1 result.json)
+Table 10 | Ensemble,581,| Ensemble | all nine members | 0.862 | 0.955 | 0.845,0.862,0.861711,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Table 10 | Ensemble,581,| all nine members | 0.862 | 0.955 | 0.845 | 0.921,0.955,0.955476,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Table 10 | Ensemble,581,nine members | 0.862 | 0.955 | 0.845 | 0.921 | 0.607,0.845,0.844644,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Table 10 | Ensemble,581,| 0.862 | 0.955 | 0.845 | 0.921 | 0.607 |,0.921,0.920783,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+Table 10 | Ensemble,581,| 0.955 | 0.845 | 0.921 | 0.607 |,0.607,0.60657,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x2b,584,tree models are stable across seeds: AP 0.8116 ± 0.0003 with set,0.8116,0.811593,a,"data/models/v5/tabular/v_8_0, data/models/v5/tabular/v_8_0_s43, data/models/v5/tabular/v_8_0_s44",same,
+^x2b,584,"are stable across seeds: AP 0.8116 ± 0.0003 with set , 0.8369",0.0003,0.000321322,a,"data/models/v5/tabular/v_8_0, data/models/v5/tabular/v_8_0_s43, data/models/v5/tabular/v_8_0_s44",same,
+^x2b,584,"AP 0.8116 ± 0.0003 with set , 0.8369 ± 0.0011 with and",0.8369,0.836921,a,"data/models/v7/tabular/v_10_0, data/models/v7/tabular/v_10_0_s43, data/models/v7/tabular/v_10_0_s44",same,
+^x2b,584,"± 0.0003 with set , 0.8369 ± 0.0011 with and 0.8429 ±",0.0011,0.00107369,a,"data/models/v7/tabular/v_10_0, data/models/v7/tabular/v_10_0_s43, data/models/v7/tabular/v_10_0_s44",same,
+^x2b,584,"set , 0.8369 ± 0.0011 with and 0.8429 ± 0.0008 with (mean",0.8429,0.842855,a,"data/models/v7/tabular/v_11_0, data/models/v7/tabular/v_11_0_s43, data/models/v7/tabular/v_11_0_s44",same,
+^x2b,584,0.8369 ± 0.0011 with and 0.8429 ± 0.0008 with (mean ± standard,0.0008,0.000838051,a,"data/models/v7/tabular/v_11_0, data/models/v7/tabular/v_11_0_s43, data/models/v7/tabular/v_11_0_s44",same,
+^x2b,584,"with (mean ± standard deviation over seeds 42 , 43 and 44).",42,42,e,,same,seed ids
+^x2b,584,"(mean ± standard deviation over seeds 42, 43 and 44). In the",43,43,e,,same,seed ids
+^x2b,584,"standard deviation over seeds 42, 43 and 44 ). In the stacker,",44,44,e,,same,seed ids
+^x2b,584,"to the tree model on set ( 0.37 ), GINE (0.30) and",0.37,0.3726,a,data/models/v8/ensemble/e_8_1,same,e_8_1 weight of plain v5 tree (v_11_0)
+^x2b,584,"tree model on set (0.37), GINE ( 0.30 ) and SAGE+AE (0.18).",0.30,0.2952,a,data/models/v8/ensemble/e_8_1,same,GINE weight
+^x2b,584,"set (0.37), GINE (0.30) and SAGE+AE ( 0.18 ).",0.18,0.1764,a,data/models/v8/ensemble/e_8_1,same,SAGE+AE weight
+^x3,593,"with earlier members, the networks reached AP 0.524 (SAGE+AE) and 0.294 (GINE)",0.524,0.523601,a,data/models/v4/sage_autoencoder/v_7_1,same,"members of step S1 (ensemble_v4.json), not 'earlier members' in general"
+^x3,593,the networks reached AP 0.524 (SAGE+AE) and 0.294 (GINE) on CryptoWall against,0.294,0.294353,a,data/models/v4/gine/v_7_1,same,
+^x3,593,"(SAGE+AE) and 0.294 (GINE) on CryptoWall against 0.028 for the tree model,",0.028,0.0284498,a,data/models/v4/tabular/v_7_1,same,
+^x3,593,tree model led on giveaway scams ( 0.403 against 0.329 for SAGE+AE,0.403,0.402742,a,data/models/v4/tabular/v_7_1,same,
+^x3,593,model led on giveaway scams (0.403 against 0.329 for SAGE+AE and 0.267,0.329,0.32869,a,data/models/v4/sage_autoencoder/v_7_1,same,
+^x3,593,scams (0.403 against 0.329 for SAGE+AE and 0.267 for GINE).,0.267,0.267259,a,data/models/v4/gine/v_7_1,same,
+^x4,598,In that region the ensemble's recall is 1.6 –3 percentage points higher,1.6,1.58755,a,data/models/v8/ensemble/e_8_1,same,"ensemble - best single model, recall at FAR 0.1%-5%"
+^x4,598,that region the ensemble's recall is 1.6– 3 percentage points higher than,3,2.89217,a,data/models/v8/ensemble/e_8_1,same,max gap 2.97 pp (range 1.59-2.97)
+^x4,598,"chain statistics on the nodes, it finds 3,809 instead of 3,648 anomalies","3,809",3809,a,data/models/v8/ensemble/e_8_1,same,
+^x4,598,"the nodes, it finds 3,809 instead of 3,648 anomalies at 300 false","3,648",3648,a,data/models/v7/ensemble/e_7_0,same,
+^x4,598,"finds 3,809 instead of 3,648 anomalies at 300 false alarms, and its",300,300,e,,same,
+^x4,598,"300 false alarms, and its AP is 0.014 higher (95% paired bootstrap",0.014,0.014098,a,data/models/v8/ensemble/e_8_1,same,
+^x4,598,and its AP is 0.014 higher ( 95% paired bootstrap interval 0.012–0.016).,95%,95,e,,same,
+^x4,598,is 0.014 higher (95% paired bootstrap interval 0.012 –0.016).,0.012,0.012136,a,reports/results_bootstrap.csv,same,"harness paired iid bootstrap, 1,000 draws (reports/results_bootstrap.csv); cluster (Louvain) interval pending"
+^x4,598,0.014 higher (95% paired bootstrap interval 0.012– 0.016 ).,0.016,0.016079,a,reports/results_bootstrap.csv,same,see 0.012
+^x5,603,"At its threshold the ensemble flags 3,859 of the 6,362 test","3,859",3859,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x5,603,"threshold the ensemble flags 3,859 of the 6,362 test anomalies and raises","6,362",6362,e,split_v4/split_report.json,same,
+^x5,603,"of the 6,362 test anomalies and raises 332 false alarms among the",332,332,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x5,603,"and raises 332 false alarms among the 37,438 white graphs ( ).","37,438",37438,e,split_v4 test labels,same,
+^x5,603,"compare operating points, not rankings. The $F_{ 0.5 }$ threshold falls on",0.5,0.5,e,,same,
+^x5,603,"only the networks reseeded, it moved between 0.63 and 0.68 and precision",0.63,0.63137,a,data/models/v5/ensemble/e_4_0,same,
+^x5,603,"networks reseeded, it moved between 0.63 and 0.68 and precision between 0.912",0.68,0.675408,a,data/models/v5/ensemble/e_4_0,same,
+^x5,603,"between 0.63 and 0.68 and precision between 0.912 and 0.924, while AP",0.912,0.91211,a,data/models/v5/ensemble/e_4_0,same,
+^x5,603,"and 0.68 and precision between 0.912 and 0.924 , while AP varied",0.924,0.924181,a,data/models/v5/ensemble/e_4_0,same,
+^x5,603,"0.912 and 0.924, while AP varied by 0.0003 . We therefore compare",0.0003,0.000306856,a,"data/models/v5/ensemble/e_4_0, data/models/v5/ensemble/e_4_1, data/models/v5/ensemble/e_4_2",same,SD of e_4_0/1/2 AP (range 0.0006)
+^x6,608,"of extends this. Its lower threshold sends 6,290 more graphs to review,","6,290",6290,a,data/models/v8/ensemble/e_8_1,same,
+^x6,608,"threshold sends 6,290 more graphs to review, 1,812 of them anomalies; flag","1,812",1812,a,data/models/v8/ensemble/e_8_1,same,
+^x6,608,"them anomalies; flag and review together catch 89.1% of the anomalies, and",89.1%,89.1386,a,data/models/v8/ensemble/e_8_1,same,
+^x6,608,"the anomalies, and the review tier holds 12.0% of the white graphs.",12.0%,11.9611,a,data/models/v8/ensemble/e_8_1,same,
+^x6,608,"either misses these anomalies or flags the 4,478 whites beside them.","4,478",4478,a,data/models/v8/ensemble/e_8_1,same,
+^x6b,613,"The test set has 14.5% anomalies, far more than",14.5%,14.5251,e,split_v4/split_report.json,same,
+^x6b,613,"At an assumed rate of $\pi = 0.01 $, the same recall",0.01,0.01,e,,same,
+^x6b,613,"= 0.01$, the same recall $R = 0.607 $ and false-alarm rate",0.607,0.60657,a,data/models/v8/ensemble/e_8_1,same,
+^x6b,613,= 0.607$ and false-alarm rate $\mathrm{FAR} = 0.0089 $ give the flag,0.0089,0.008868,a,data/models/v8/ensemble/e_8_1,same,
+^x6b,613,"the flag tier a precision of about 0.41 , computed as $\pi",0.41,0.408602,a,data/models/v8/ensemble/e_8_1,same,
+^x7,618,gain is largest where both are weak: +0.07 recall for investment scams,+0.07,0.0672269,a,"report/paper_notes_data.py figure models (tree v5, GINE)",same,"investment scams vs best of tree v5 and GINE (the plotted models); vs both networks the gains are +0.025 (investment), +0.042 (reported ransomware) - text says 'both networks'"
+^x7,618,"reported ransomware without a family name, and +0.06 for darknet markets. Cerber,",+0.06,0.0584416,a,"report/paper_notes_data.py figure models (tree v5, GINE)",same,darknet vs tree v5/GINE; vs both networks +0.006
+^x7,618,Cerber and Locky the ensemble reaches AP 0.738 ; the mean over,0.738,0.738052,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x7,618,reaches AP 0.738; the mean over the 36 families with at least,36,36,a,,same,
+^x7,618,"test graphs, the macro family AP, is 0.21 . For reference, a",0.21,0.209308,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x7,618,"plus all white graphs, for example AP 0.0006 for a family of",0.0006,0.000640649,a,arithmetic,same,
+^x7,618,example AP 0.0006 for a family of 24 graphs.,24,24,e,,same,example family size
+^x8,623,"blackmail and sextortion improved, while CryptoWall ( 47 test graphs) fell from",47,47,e,data/models/v8/ensemble/e_8_1,same,
+^x8,623,"CryptoWall (47 test graphs) fell from AP 0.358 to 0.152, and AP",0.358,0.357898,a,data/models/v7/ensemble/e_7_0,same,
+^x8,623,"test graphs) fell from AP 0.358 to 0.152 , and AP for",0.152,0.151535,a,data/models/v8/ensemble/e_8_1,same,
+^x8,623,also depends on the year: recall is 0.98 and 0.95 for the,0.98,0.978191,a,data/models/v8/ensemble/e_8_1,same,
+^x8,623,"on the year: recall is 0.98 and 0.95 for the 2,109 test",0.95,0.950909,a,data/models/v8/ensemble/e_8_1,same,
+^x8,623,"recall is 0.98 and 0.95 for the 2,109 test anomalies from 2016","2,109",2109,a,data/models/v8/ensemble/e_8_1,same,
+^x8,623,"0.95 for the 2,109 test anomalies from 2016 and 2017, the years",2016,,e,,same,calendar year = floor(year_med)
+^x8,623,"the 2,109 test anomalies from 2016 and 2017 , the years of",2017,,e,,same,calendar year
+^x8,623,"years of Cerber and Locky, and between 0.31 and 0.61 for every",0.31,0.312195,a,data/models/v8/ensemble/e_8_1,same,
+^x8,623,"Cerber and Locky, and between 0.31 and 0.61 for every year from",0.61,0.607254,a,data/models/v8/ensemble/e_8_1,same,
+^x8,623,0.31 and 0.61 for every year from 2018 to 2024.,2018,,e,,same,
+^x8,623,0.61 for every year from 2018 to 2024 .,2024,,e,,same,
+^x9,628,networks. The gains of steps and ( +0.018 and +0.006 AP) are,+0.018,0.0177604,a,,same,S3 - S2 (seed 42)
+^x9,628,The gains of steps and (+0.018 and +0.006 AP) are ten to,+0.006,0.00582001,a,,same,S4 - S3 seed means (seed 42 alone: +0.0050)
+Table 11 caption,630,". Mean ± standard deviation over seeds 42 , 43 and 44.",42,42,e,,same,seed ids
+Table 11 caption,630,"Mean ± standard deviation over seeds 42, 43 and 44.",43,43,e,,same,seed ids
+Table 11 caption,630,"standard deviation over seeds 42, 43 and 44 .",44,44,e,,same,seed ids
+Table 11 header,632,AP | ROC AUC | AP over 3 seeds |,3,3,e,,same,three seeds
+Table 11 | S1,634,first ensemble on (graph-level set ) | 0.826 | 0.941 | 0.8241,0.826,0.825822,a,data/models/v4/ensemble/e_3_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S1,634,on (graph-level set ) | 0.826 | 0.941 | 0.8241 ± 0.0015,0.941,0.940911,a,data/models/v4/ensemble/e_3_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S1,634,set ) | 0.826 | 0.941 | 0.8241 ± 0.0015 (networks reseeded;,0.8241,0.824051,a,data/models/v4/ensemble/e_3_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S1,634,| 0.826 | 0.941 | 0.8241 ± 0.0015 (networks reseeded; tree models,0.0015,0.00153924,a,data/models/v4/ensemble/e_3_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S2,635,| | graph-level set | 0.825 | 0.941 | 0.8243,0.825,0.824831,a,data/models/v5/ensemble/e_4_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S2,635,| | graph-level set | 0.825 | 0.941 | 0.8243 ± 0.0006,0.941,0.941035,a,data/models/v5/ensemble/e_4_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S2,635,graph-level set | 0.825 | 0.941 | 0.8243 ± 0.0006 |,0.8243,0.824319,a,data/models/v5/ensemble/e_4_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S2,635,| 0.825 | 0.941 | 0.8243 ± 0.0006 |,0.0006,0.000601139,a,data/models/v5/ensemble/e_4_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S3,636,in the tree models (set ) | 0.843 | 0.949 | 0.8420,0.843,0.842591,a,data/models/v7/ensemble/e_6_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S3,636,tree models (set ) | 0.843 | 0.949 | 0.8420 ± 0.0006,0.949,0.948727,a,data/models/v7/ensemble/e_6_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S3,636,(set ) | 0.843 | 0.949 | 0.8420 ± 0.0006 |,0.8420,0.842048,a,data/models/v7/ensemble/e_6_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S3,636,| 0.843 | 0.949 | 0.8420 ± 0.0006 |,0.0006,0.00059521,a,data/models/v7/ensemble/e_6_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S4,637,| chain activity added (set ) | 0.848 | 0.950 | 0.8479,0.848,0.847613,a,data/models/v7/ensemble/e_7_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S4,637,activity added (set ) | 0.848 | 0.950 | 0.8479 ± 0.0006,0.950,0.950383,a,data/models/v7/ensemble/e_7_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S4,637,(set ) | 0.848 | 0.950 | 0.8479 ± 0.0006 |,0.8479,0.847868,a,data/models/v7/ensemble/e_7_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S4,637,| 0.848 | 0.950 | 0.8479 ± 0.0006 |,0.0006,0.000573282,a,data/models/v7/ensemble/e_7_0,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S5 (final),638,on every node of the networks | 0.862 | 0.955 | ==one,0.862,0.861711,a,data/models/v8/ensemble/e_8_1,same,stored ensembles; seed mean ± SD (ddof 1)
+Table 11 | S5 (final),638,node of the networks | 0.862 | 0.955 | ==one seed== |,0.955,0.955476,a,data/models/v8/ensemble/e_8_1,same,stored ensembles; seed mean ± SD (ddof 1)
+^x10,641,the set- model's AP falls only from 0.838 to 0.835. From set,0.838,0.838037,a,data/models/v7/tabular/v_10_0,same,
+^x10,641,model's AP falls only from 0.838 to 0.835 . From set to,0.835,0.834897,b,data/models/v7/validate_degree_model.json,verified-from-stored-log,
+^x10,641,"set to set , AP rises from 0.846 to 0.860 on the",0.846,0.846451,b,data/models/v7/validate_degree_model.json,verified-from-stored-log,
+^x10,641,"set , AP rises from 0.846 to 0.860 on the test graphs",0.860,0.859928,b,data/models/v7/validate_degree_model.json,verified-from-stored-log,
+^x10,641,"share no counterparty with training, and from 0.792 to 0.819 under the",0.792,0.792288,a,data/models/v5/tabular/v_8_0,same,
+^x10,641,"counterparty with training, and from 0.792 to 0.819 under the era-neutral metric.",0.819,0.818835,a,data/models/v7/tabular/v_10_0,same,
+^x10,641,graphs the senders' mean log degree correlates 0.38 with the graph's year.,0.38,0.376,b,data/models/v7/time_control_chain_degree.json,verified-from-stored-log,
+^x10,641,"as a control, the gain shrinks from +0.026 to +0.015 AP, and",+0.026,0.0260913,a,,same,
+^x10,641,"control, the gain shrinks from +0.026 to +0.015 AP, and within 2013–2018",+0.015,0.0151161,b,data/models/v7/time_control_chain_degree.json,verified-from-stored-log,
+^x10,641,"from +0.026 to +0.015 AP, and within 2013 –2018 alone it is",2013,,e,,same,"era window [2013, 2019)"
+^x10,641,"+0.026 to +0.015 AP, and within 2013– 2018 alone it is +0.008.",2018,,e,,same,
+^x10,641,"AP, and within 2013–2018 alone it is +0.008 . With one family",+0.008,0.00776258,b,data/models/v7/time_control_chain_degree.json,verified-from-stored-log,
+^x10,641,"largest families outside Cerber and Locky (blackmail 0.243 to 0.303, for example)",0.243,0.2429,b,data/models/v7/validate_degree_model.json,verified-from-stored-log,
+^x10,641,"outside Cerber and Locky (blackmail 0.243 to 0.303 , for example) and",0.303,0.3028,b,data/models/v7/validate_degree_model.json,verified-from-stored-log,
+^x10,641,"activity features add a smaller step ( +0.006 AP), and that step",+0.006,0.00593362,a,,same,v5 - v4 tree seed means
+^x11,644,"as graph-level input, GINE moves from AP 0.806 to 0.813; given degree,",0.806,0.805674,a,data/models/v5/gine/v_8_0,same,
+^x11,644,"input, GINE moves from AP 0.806 to 0.813 ; given degree, activity",0.813,0.813271,a,data/models/v7/gine/v_10_0,same,
+^x11,644,"receive share on each node, it reaches 0.847 . SAGE+AE goes from",0.847,0.847243,a,data/models/v8/gine/v_12_0,same,
+^x11,644,"node, it reaches 0.847. SAGE+AE goes from 0.812 to 0.820 and to",0.812,0.812424,a,data/models/v5/sage_autoencoder/v_8_0,same,
+^x11,644,reaches 0.847. SAGE+AE goes from 0.812 to 0.820 and to 0.848. The,0.820,0.820246,a,data/models/v7/sage_autoencoder/v_10_0,same,
+^x11,644,goes from 0.812 to 0.820 and to 0.848 . The two inputs,0.848,0.847706,a,data/models/v8/sage_autoencoder/v_12_0,same,
+^x11,644,"then matches the ensemble of step (AP 0.848 ). The per-node gain,",0.848,0.847613,a,data/models/v7/ensemble/e_7_0,same,S4 ensemble
+^x11,644,"input, holds on the era-neutral metric ( +0.049 and +0.043 AP) and",+0.049,0.0489354,a,,same,
+^x11,644,holds on the era-neutral metric (+0.049 and +0.043 AP) and on the,+0.043,0.0429229,a,,same,
+^x11,644,test graphs without a shared counterparty ( +0.028 and +0.023).,+0.028,0.0280732,a,,same,
+^x11,644,graphs without a shared counterparty (+0.028 and +0.023 ).,+0.023,0.0233048,a,,same,
+Table 12 | Unchanged,655,| Unchanged | 0.847 | 0.949 | 0.855,0.847,0.847243,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Unchanged,655,| Unchanged | 0.847 | 0.949 | 0.855 | 0.848,0.949,0.948544,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Unchanged,655,| Unchanged | 0.847 | 0.949 | 0.855 | 0.848 |,0.855,0.855048,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Unchanged,655,| 0.847 | 0.949 | 0.855 | 0.848 |,0.848,0.847706,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Rounded: logs to 0.5, share to 0.1",656,"| Rounded: logs to 0.5 , share to 0.1",0.5,0.5,e,,same,perturbation setting
+"Table 12 | Rounded: logs to 0.5, share to 0.1",656,"| Rounded: logs to 0.5, share to 0.1 | 0.848 | 0.949",0.1,0.1,e,,same,perturbation setting
+"Table 12 | Rounded: logs to 0.5, share to 0.1",656,"logs to 0.5, share to 0.1 | 0.848 | 0.949 | 0.855",0.848,0.847567,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Rounded: logs to 0.5, share to 0.1",656,"0.5, share to 0.1 | 0.848 | 0.949 | 0.855 | 0.847",0.949,0.94873,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Rounded: logs to 0.5, share to 0.1",656,to 0.1 | 0.848 | 0.949 | 0.855 | 0.847 |,0.855,0.854841,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Rounded: logs to 0.5, share to 0.1",656,| 0.848 | 0.949 | 0.855 | 0.847 |,0.847,0.84661,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Rounded: logs to 1.0, share to 0.25",657,"| Rounded: logs to 1.0 , share to 0.25",1.0,1,e,,same,perturbation setting
+"Table 12 | Rounded: logs to 1.0, share to 0.25",657,"| Rounded: logs to 1.0, share to 0.25 | 0.847 | 0.948",0.25,0.25,e,,same,perturbation setting
+"Table 12 | Rounded: logs to 1.0, share to 0.25",657,"logs to 1.0, share to 0.25 | 0.847 | 0.948 | 0.855",0.847,0.846739,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Rounded: logs to 1.0, share to 0.25",657,"1.0, share to 0.25 | 0.847 | 0.948 | 0.855 | 0.846",0.948,0.947917,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Rounded: logs to 1.0, share to 0.25",657,to 0.25 | 0.847 | 0.948 | 0.855 | 0.846 |,0.855,0.855269,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Rounded: logs to 1.0, share to 0.25",657,| 0.847 | 0.948 | 0.855 | 0.846 |,0.846,0.845867,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Gaussian noise, sd 0.25 on logs, 0.05 on",658,"| Gaussian noise, sd 0.25 on logs, 0.05 on",0.25,0.25,e,,same,perturbation setting
+"Table 12 | Gaussian noise, sd 0.25 on logs, 0.05 on",658,"| Gaussian noise, sd 0.25 on logs, 0.05 on share | 0.845",0.05,0.05,e,,same,perturbation setting
+"Table 12 | Gaussian noise, sd 0.25 on logs, 0.05 on",658,"0.25 on logs, 0.05 on share | 0.845 | 0.948 | 0.853",0.845,0.844755,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Gaussian noise, sd 0.25 on logs, 0.05 on",658,"logs, 0.05 on share | 0.845 | 0.948 | 0.853 | |",0.948,0.947617,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+"Table 12 | Gaussian noise, sd 0.25 on logs, 0.05 on",658,on share | 0.845 | 0.948 | 0.853 | |,0.853,0.852618,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Shuffled among the address nodes of each,659,the address nodes of each graph | 0.743 | 0.905 | 0.786,0.743,0.742703,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Shuffled among the address nodes of each,659,nodes of each graph | 0.743 | 0.905 | 0.786 | 0.768,0.905,0.90521,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Shuffled among the address nodes of each,659,each graph | 0.743 | 0.905 | 0.786 | 0.768 |,0.786,0.786052,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Shuffled among the address nodes of each,659,| 0.743 | 0.905 | 0.786 | 0.768 |,0.768,0.767578,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Transaction count replaced by its mean,660,Transaction count replaced by its mean | 0.664 | 0.870 | 0.767,0.664,0.663705,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Transaction count replaced by its mean,660,replaced by its mean | 0.664 | 0.870 | 0.767 | 0.630,0.870,0.870399,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Transaction count replaced by its mean,660,its mean | 0.664 | 0.870 | 0.767 | 0.630 |,0.767,0.76654,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Transaction count replaced by its mean,660,| 0.664 | 0.870 | 0.767 | 0.630 |,0.630,0.629537,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Activity rate replaced by its mean,661,Activity rate replaced by its mean | 0.755 | 0.910 | 0.814,0.755,0.754773,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Activity rate replaced by its mean,661,replaced by its mean | 0.755 | 0.910 | 0.814 | |,0.910,0.910343,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Activity rate replaced by its mean,661,its mean | 0.755 | 0.910 | 0.814 | |,0.814,0.814157,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Lifetime replaced by its mean,662,| Lifetime replaced by its mean | 0.752 | 0.911 | 0.804,0.752,0.752177,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Lifetime replaced by its mean,662,replaced by its mean | 0.752 | 0.911 | 0.804 | |,0.911,0.911489,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Lifetime replaced by its mean,662,its mean | 0.752 | 0.911 | 0.804 | |,0.804,0.804444,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Receive share replaced by its mean,663,Receive share replaced by its mean | 0.845 | 0.947 | 0.851,0.845,0.844559,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Receive share replaced by its mean,663,replaced by its mean | 0.845 | 0.947 | 0.851 | |,0.947,0.947394,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | Receive share replaced by its mean,663,its mean | 0.845 | 0.947 | 0.851 | |,0.851,0.851107,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | All removed,664,| All removed | 0.498 | 0.712 | 0.708,0.498,0.497831,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | All removed,664,| All removed | 0.498 | 0.712 | 0.708 | 0.551,0.712,0.712297,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | All removed,664,All removed | 0.498 | 0.712 | 0.708 | 0.551 |,0.708,0.708011,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+Table 12 | All removed,664,| 0.498 | 0.712 | 0.708 | 0.551 |,0.551,0.55137,c,data/models/v8/gine/v_12_0/perturb_node_chain.json; data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,"stored perturbation JSON (no per-graph scores: intervals need a GPU re-score, C24)"
+^x13,667,"identical values, changes AP by at most 0.002 , so the networks",0.002,0.00183942,c,,verified-from-stored-log,max |coarse - exact| AP
+^x13,667,the same graph at test time costs 0.10 AP for GINE and,0.10,0.10454,c,,verified-from-stored-log,
+^x13,667,"time costs 0.10 AP for GINE and 0.08 for SAGE+AE, more than",0.08,0.0801287,c,,verified-from-stored-log,
+^x14,672,"of later information. For the node statistics, 71% of nodes keep the",71%,,e,data/models/v8/build_node_chain_asof.py,not-recomputable,as-of table build: W1 5 measured ~69% unchanged on 2 x 2M-row slices; full-table share not stored
+^x14,672,the mean log transaction count falls by 0.21 .,0.21,,e,,not-recomputable,mean log count drop: not in build_node_chain_asof.log
+"Table 13 | Tree model, set v3",678,"| Tree model, set | none | 0.812 | 0.934 | 0.792",0.812,0.811945,a,data/models/v5/tabular/v_8_0,same,stored scores / result.json
+"Table 13 | Tree model, set v3",678,"model, set | none | 0.812 | 0.934 | 0.792 |",0.934,0.933717,a,data/models/v5/tabular/v_8_0,same,stored scores / result.json
+"Table 13 | Tree model, set v3",678,| none | 0.812 | 0.934 | 0.792 |,0.792,0.792288,a,data/models/v5/tabular/v_8_0,same,stored scores / result.json
+"Table 13 | Tree model, set v4",679,"model, set | to the tip | 0.838 | 0.946 | 0.819",0.838,0.838037,a,data/models/v7/tabular/v_10_0,same,stored scores / result.json
+"Table 13 | Tree model, set v4",679,| to the tip | 0.838 | 0.946 | 0.819 |,0.946,0.946122,a,data/models/v7/tabular/v_10_0,same,stored scores / result.json
+"Table 13 | Tree model, set v4",679,the tip | 0.838 | 0.946 | 0.819 |,0.819,0.818835,a,data/models/v7/tabular/v_10_0,same,stored scores / result.json
+"Table 13 | Tree model, set v4a",680,set | as of the graph | 0.829 | 0.943 | 0.807,0.829,0.82901,a,data/models/v7/tabular/v_10_2,same,stored scores / result.json
+"Table 13 | Tree model, set v4a",680,as of the graph | 0.829 | 0.943 | 0.807 |,0.943,0.942909,a,data/models/v7/tabular/v_10_2,same,stored scores / result.json
+"Table 13 | Tree model, set v4a",680,the graph | 0.829 | 0.943 | 0.807 |,0.807,0.807302,b,data/models/v7/ablation_chain_union.json,verified-from-stored-log,the fixed-parameter ablation run (AP 0.8288); member v_10_2 (used in e_6_1) has era-neutral 0.8086 = 0.809: the row mixes runs - state which model the row is
+Table 13 | Ensemble S2,681,| Ensemble | none | 0.825 | 0.941 | 0.802,0.825,0.824831,a,data/models/v5/ensemble/e_4_0,same,stored scores / result.json
+Table 13 | Ensemble S2,681,| Ensemble | none | 0.825 | 0.941 | 0.802 |,0.941,0.941035,a,data/models/v5/ensemble/e_4_0,same,stored scores / result.json
+Table 13 | Ensemble S2,681,| none | 0.825 | 0.941 | 0.802 |,0.802,0.802233,a,data/models/v5/ensemble/e_4_0,same,stored scores / result.json
+Table 13 | Ensemble S3 (v4 tree models),682,tree models) | to the tip | 0.843 | 0.949 | 0.821,0.843,0.842591,a,data/models/v7/ensemble/e_6_0,same,stored scores / result.json
+Table 13 | Ensemble S3 (v4 tree models),682,| to the tip | 0.843 | 0.949 | 0.821 |,0.949,0.948727,a,data/models/v7/ensemble/e_6_0,same,stored scores / result.json
+Table 13 | Ensemble S3 (v4 tree models),682,the tip | 0.843 | 0.949 | 0.821 |,0.821,0.821226,a,data/models/v7/ensemble/e_6_0,same,stored scores / result.json
+Table 13 | Ensemble S3 with v4a tree models instead,683,instead | as of the graph | 0.836 | 0.946 | 0.813,0.836,0.83564,a,data/models/v7/ensemble/e_6_1,same,stored scores / result.json
+Table 13 | Ensemble S3 with v4a tree models instead,683,as of the graph | 0.836 | 0.946 | 0.813 |,0.946,0.946289,a,data/models/v7/ensemble/e_6_1,same,stored scores / result.json
+Table 13 | Ensemble S3 with v4a tree models instead,683,the graph | 0.836 | 0.946 | 0.813 |,0.813,0.81282,a,data/models/v7/ensemble/e_6_1,same,stored scores / result.json
+"Table 13 | GINE trained on tip statistics, scored w",684,tip statistics | to the tip | 0.847 | 0.949 | 0.831,0.847,0.847243,a,data/models/v8/gine/v_12_0,same,stored scores / result.json
+"Table 13 | GINE trained on tip statistics, scored w",684,| to the tip | 0.847 | 0.949 | 0.831 |,0.949,0.948544,a,data/models/v8/gine/v_12_0,same,stored scores / result.json
+"Table 13 | GINE trained on tip statistics, scored w",684,the tip | 0.847 | 0.949 | 0.831 |,0.831,0.831118,a,data/models/v8/gine/v_12_0,same,stored scores / result.json
+"Table 13 | GINE trained with tip statistics, tested",685,statistics | trained: tip; tested: as-of | 0.778 | | |,0.778,0.777992,c,data/models/v8/gine/v_12_0/perturb_node_chain.json,verified-from-stored-log,
+"Table 13 | SAGE+AE trained with tip statistics, tes",686,statistics | trained: tip; tested: as-of | 0.799 | | |,0.799,0.79868,c,data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,
+^x15,691,"AP gain of the tip degree ( 0.017 of 0.026, ; 55%",0.017,0.0170646,a,,same,
+^x15,691,"gain of the tip degree (0.017 of 0.026 , ; 55% under",0.026,0.0260913,a,,same,
+^x15,691,"the tip degree (0.017 of 0.026, ; 55% under the era-neutral metric)",55%,55.4586,b,data/models/v7/ablation_chain_union.json,verified-from-stored-log,ablation runs (base/degree/asof); with the ensemble members v_8_0/v_10_0/v_10_2 it is 62%
+^x15,691,metric) and passes the same checks: AP 0.8297 ± 0.0009 over three,0.8297,0.829692,b,data/models/v7/validate_degree_model_asof.json,verified-from-stored-log,
+^x15,691,"passes the same checks: AP 0.8297 ± 0.0009 over three seeds, unchanged",0.0009,0.000906077,b,data/models/v7/validate_degree_model_asof.json,verified-from-stored-log,
+^x15,691,and higher on the no-overlap subset ( 0.846 to 0.851). A large,0.846,0.846451,b,data/models/v7/validate_degree_model.json,verified-from-stored-log,
+^x15,691,higher on the no-overlap subset (0.846 to 0.851 ). A large part,0.851,0.851227,b,data/models/v7/validate_degree_model_asof.json,verified-from-stored-log,
+^x15,691,"tested with as-of statistics falls to AP 0.778 , below a GINE",0.778,0.777992,c,data/models/v8/gine/v_12_0/perturb_node_chain.json,verified-from-stored-log,
+^x15,691,"below a GINE without any statistics ( 0.806 ), and to 0.728",0.806,0.805674,a,data/models/v5/gine/v_8_0,same,
+^x15,691,"GINE without any statistics (0.806), and to 0.728 on the graphs without",0.728,0.728477,c,data/models/v8/gine/v_12_0/perturb_node_chain.json,verified-from-stored-log,
+^x15,691,without a shared counterparty; SAGE+AE falls to 0.799 .,0.799,0.79868,c,data/models/v8/sage_autoencoder/v_12_0/perturb_node_chain.json,verified-from-stored-log,
+^x16,694,The ensemble result of 0.862 therefore holds for judging,0.862,0.861711,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^x16,694,"the best result so far is AP 0.836 ( , ensemble with",0.836,0.83564,a,data/models/v7/ensemble/e_6_1,same,changes when e_8_3..e_8_6 exist (W2)
+Table 14 | Label expansion by co-spending: co-input,711,"of weak-category anomalies inherit their label ( 48,199 labels) | tree model","48,199",48199,b,data/models/v6/topup_v6.log,verified-from-stored-log,topup_v6.log '48199 addresses'
+Table 14 | Label expansion by co-spending: co-input,711,"label (48,199 labels) | tree model AP 0.812 → 0.755 (0.789 at",0.812,0.811945,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+Table 14 | Label expansion by co-spending: co-input,711,labels) | tree model AP 0.812 → 0.755 (0.789 at weight 0.3);,0.755,0.754581,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+Table 14 | Label expansion by co-spending: co-input,711,tree model AP 0.812 → 0.755 ( 0.789 at weight 0.3); lower,0.789,0.788928,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+Table 14 | Label expansion by co-spending: co-input,711,AP 0.812 → 0.755 (0.789 at weight 0.3 ); lower in every,0.3,0.3,e,,same,weight setting
+Table 14 | Reweighting white addresses (6 variants,712,| Reweighting white addresses ( 6 variants by type and,6,7,b,data/models/v7/ablation_white_weights.json,changed,stored JSON has 7 non-base variants
+Table 14 | Reweighting white addresses (6 variants,712,"variants by type and year) | AP 0.811 –0.812 in five variants,",0.811,0.808616,b,data/models/v7/ablation_white_weights.json,changed,"range of the six variants other than 'exchange customers dropped' (0.8086-0.8121): one variant (excust_x0.5_recent_x2) is 0.809, so 'five at 0.811-0.812' holds only for five of six"
+Table 14 | Reweighting white addresses (6 variants,712,"by type and year) | AP 0.811– 0.812 in five variants, where",0.812,0.812075,b,data/models/v7/ablation_white_weights.json,verified-from-stored-log,
+Table 14 | Reweighting white addresses (6 variants,712,"variants, where only precision moved against recall; 0.789 with exchange customers dropped",0.789,0.789181,b,data/models/v7/ablation_white_weights.json,verified-from-stored-log,
+Table 14 | Hub counts: in how many dataset graphs a,713,dataset graphs a counterparty appears | AP 0.812 → 0.84 only when,0.812,0.811945,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+Table 14 | Hub counts: in how many dataset graphs a,713,a counterparty appears | AP 0.812 → 0.84 only when evaluation graphs,0.84,0.839642,b,data/models/v7/ablation_counterparty.json,verified-from-stored-log,two runs: 0.8396 (ablation_counterparty) / 0.8391 (hub_leak_check)
+Table 14 | Hub counts: in how many dataset graphs a,713,when evaluation graphs contribute to the counts; 0.755 when counted over training,0.755,0.755487,b,data/models/v7/hub_leak_check.json,verified-from-stored-log,
+"Table 14 | Exposure to 123,120 known anomaly addres",714,"| Exposure to 123,120 known anomaly addresses outside","123,120",123120,b,data/models/v7/ablation_counterparty.json,verified-from-stored-log,
+"Table 14 | Exposure to 123,120 known anomaly addres",714,known anomaly addresses outside the dataset | +0.002 AP | too small,+0.002,0.00155641,b,data/models/v7/ablation_counterparty.json,verified-from-stored-log,
+Table 14 | Family balancing in the networks (weight,715,the networks (weight $n^{-1/4}$) | SAGE+AE AP −0.007 ; ensemble with both,−0.007,-0.00943762,a,data/models/v5/sage_autoencoder/v_8_2,changed,v_8_2 - v_8_0 (seed 42) = -0.0094; against the 3-seed mean of v_8_0 (0.8104) it is -0.0074: the paper used the seed mean - say so
+Table 14 | Family balancing in the networks (weight,715,SAGE+AE AP −0.007; ensemble with both balanced −0.0015 AP | kept for,−0.0015,-0.00180978,a,data/models/v5/ensemble/e_4_4,changed,e_4_4 (both GNNs balanced) - e_4_0 = -0.0018 (seed 42); against the S2 seed mean -0.0013; e_4_3 (SAGE+AE only) -0.0005
+Table 14 | Larger graphs extending beyond the count,716,"graphs extending beyond the counterparties (pilot on 17,250 graphs, earlier dataset version)","17,250",,d,data/models/pilot,verified-from-stored-log,pilot graphs (index/pilot.py selection; W1 11b)
+Table 14 | Larger graphs extending beyond the count,716,"17,250 graphs, earlier dataset version) | AP 0.701 for our graph, 0.686",0.701,0.701484,d,data/models/pilot/sage_autoencoder/pilot_hop1,verified-from-stored-log,
+Table 14 | Larger graphs extending beyond the count,716,"version) | AP 0.701 for our graph, 0.686 and 0.707 for two",0.686,0.685834,d,data/models/pilot/sage_autoencoder/pilot_hop15,verified-from-stored-log,"hop15 is the same graph + per-node chain context, not larger (W1 11b)"
+Table 14 | Larger graphs extending beyond the count,716,"AP 0.701 for our graph, 0.686 and 0.707 for two larger variants",0.707,0.706595,d,data/models/pilot/sage_autoencoder/pilot_hop2,verified-from-stored-log,
+Table 14 | Era-balanced training,718,| Era-balanced training | +0.003 ROC AUC | not,+0.003,,d,,not-recomputable,"no run, script or log found (W5 audit)"
+"Table 14 | Strong family balancing ($n^{-1/2}$, sel",719,"by macro family AP), dataset | AP −0.03 to −0.04 for GraphSAGE,",−0.03,-0.0282764,d,"data/models/{sage,sage_autoencoder,gat,gcn}/v_4_0[_fb]",verified-from-stored-log,"D1 fb - plain AP: GraphSAGE -0.028, SAGE+AE -0.034, GAT -0.041, GCN -0.013 (GCN AP did not improve)"
+"Table 14 | Strong family balancing ($n^{-1/2}$, sel",719,"family AP), dataset | AP −0.03 to −0.04 for GraphSAGE, SAGE+AE and",−0.04,-0.0413477,d,data/models/gat/v_4_0_fb,verified-from-stored-log,GAT
+"Table 14 | Strong family balancing ($n^{-1/2}$, sel",719,SAGE+AE and GAT (GCN improved); false alarms 1.2% → 2.2% | replaced,1.2%,,d,,not-recomputable,false-alarm rates of the D1 fb runs not located in test.jsonl
+"Table 14 | Strong family balancing ($n^{-1/2}$, sel",719,GAT (GCN improved); false alarms 1.2% → 2.2% | replaced by $n^{-1/4}$,2.2%,,d,,not-recomputable,see 1.2%
+Table 14 | Chain degree as graph-level input of the,720,input of the networks | each network +0.007 –0.008 AP alone; no,+0.007,0.00759754,a,,rounding,v_10_0 - v_8_0 per network (exact 0.0076 / 0.0078)
+Table 14 | Chain degree as graph-level input of the,720,of the networks | each network +0.007– 0.008 AP alone; no ensemble,0.008,0.00782209,a,,same,
+Table 14 | Chain degree as graph-level input of the,720,+0.007–0.008 AP alone; no ensemble gain ( 0.843 and 0.848 unchanged) |,0.843,0.842751,a,data/models/v7/ensemble/e_6_3,same,"e_6_3 (f4 GNNs replace f3), S3 0.843"
+Table 14 | Chain degree as graph-level input of the,720,AP alone; no ensemble gain (0.843 and 0.848 unchanged) | not used,0.848,0.847794,a,data/models/v7/ensemble/e_7_6,same,"e_7_6, S4 0.848"
+"Table 14 | Other combiners: other regularisation, p",721,trees on the scores | test AP 0.8612 –0.8620 | logistic regression,0.8612,,a,,not-recomputable,headroom script lost (scratchpad); recomputable on CPU from stored member logits
+"Table 14 | Other combiners: other regularisation, p",721,on the scores | test AP 0.8612– 0.8620 | logistic regression kept,0.8620,,a,,not-recomputable,see 0.8612
+^x18,724,"CoinJoin-like transactions and seeds with more than 200 co-spenders, the existing model",200,200,e,,same,co-spender cap (setting)
+^x18,724,"than 200 co-spenders, the existing model scored 71% of them below 0.5",71%,70.1408,b,data/models/v6/ablation_tabular.json,rounding,n-weighted share of co-spend labels scored < 0.5 by the v5 model
+^x18,724,"existing model scored 71% of them below 0.5 (median 0.24), against 11–23%",0.5,0.5,e,,same,
+^x18,724,"scored 71% of them below 0.5 (median 0.24 ), against 11–23% for",0.24,0.154812,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,per-category medians 0.15-0.27; pooled median not stored
+^x18,724,"of them below 0.5 (median 0.24), against 11 –23% for reported anomalies",11,10.8432,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+^x18,724,"them below 0.5 (median 0.24), against 11– 23% for reported anomalies of",23%,23.3607,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+^s1,733,rows. On the best network reached AP 0.976 . An audit showed,0.976,0.976205,d,data/models/sage/v_4_0,verified-from-stored-log,
+^s1,733,"ransomware families, Cerber and Locky, which were 84 –87% of the test",84,,d,,not-recomputable,D1 audit (Cerber+Locky share) not located
+^s1,733,"families, Cerber and Locky, which were 84– 87% of the test anomalies;",87%,,d,,not-recomputable,see 84
+^s1,733,which were 84–87% of the test anomalies; 90% of their addresses have,90%,,d,,not-recomputable,D1 audit (two-transaction share) not located
+^s1,733,model on graph-level features alone reached AP 0.95 –0.96. Without these two,0.95,0.956053,d,data/models/tabular/v_4_0,rounding,
+^s1,733,on graph-level features alone reached AP 0.95– 0.96 . Without these two,0.96,0.960435,d,data/models/tabular/v_4_0_fb,verified-from-stored-log,
+^s1,733,"Without these two families, AP was between 0.30 and 0.58.",0.30,,d,,not-recomputable,D1 AP without Cerber/Locky range: per-run test.jsonl not parsed for this field
+^s1,733,"two families, AP was between 0.30 and 0.58 .",0.58,,d,,not-recomputable,see 0.30
+Table 15 | D1,739,"| | 79,298 | 17,411 | 16,658","79,298",79298,d,data/models/sage/train-gat_v_4_0_fb.log,verified-from-stored-log,W1 8: split_all sizes
+Table 15 | D1,739,"| | 79,298 | 17,411 | 16,658 | 15.1%","17,411",17411,d,data/models/sage/train-gat_v_4_0_fb.log,verified-from-stored-log,W1 8: split_all sizes
+Table 15 | D1,739,"| | 79,298 | 17,411 | 16,658 | 15.1% | first","16,658",16658,d,data/models/sage/train-gat_v_4_0_fb.log,verified-from-stored-log,W1 8: split_all sizes
+Table 15 | D1,739,"| 79,298 | 17,411 | 16,658 | 15.1% | first community-aware split",15.1%,,d,,not-recomputable,D1 test anomaly share not located
+Table 15 | D1,739,| 15.1% | first community-aware split | 0.976 (GraphSAGE) |,0.976,0.976205,d,data/models/sage/v_4_0,verified-from-stored-log,
+Table 15 | D2,740,"| | 181,323 | 39,647 | 37,053","181,323",181323,d,data/models/audit/split_v2_audit.json,verified-from-stored-log,
+Table 15 | D2,740,"| | 181,323 | 39,647 | 37,053 | 15.7%","39,647",39647,d,data/models/audit/split_v2_audit.json,verified-from-stored-log,
+Table 15 | D2,740,"| | 181,323 | 39,647 | 37,053 | 15.7% | harder","37,053",37053,d,data/models/audit/split_v2_audit.json,verified-from-stored-log,
+Table 15 | D2,740,"| 181,323 | 39,647 | 37,053 | 15.7% | harder families; whites",15.7%,15.69,d,data/models/audit/split_v2_audit.json,verified-from-stored-log,
+Table 15 | D2,740,"the same years as the anomalies | 0.677 (tree model, set )",0.677,0.677221,d,data/models/v2/tabular/v_5_0,verified-from-stored-log,
+Table 15 | D3,741,"| | 188,191 | 35,163 | 34,523","188,191",188191,d,data/models/audit/split_v3_audit.json,verified-from-stored-log,
+Table 15 | D3,741,"| | 188,191 | 35,163 | 34,523 | 17.3%","35,163",35163,d,data/models/audit/split_v3_audit.json,verified-from-stored-log,
+Table 15 | D3,741,"| | 188,191 | 35,163 | 34,523 | 17.3% | matched","34,523",34523,d,data/models/audit/split_v3_audit.json,verified-from-stored-log,
+Table 15 | D3,741,"| 188,191 | 35,163 | 34,523 | 17.3% | matched graph sizes",17.3%,17.3,d,data/models/audit/split_v3_audit.json,verified-from-stored-log,
+Table 15 | D3,741,between parts; pruning of shared transactions | 0.842 (ensemble) |,0.842,0.842377,d,data/models/v3/ensemble/e_2_0,verified-from-stored-log,
+Table 15 | D4,742,"| | 263,219 | 44,482 | 43,800","263,219",263219,e,split_v4/split_report.json,same,
+Table 15 | D4,742,"| | 263,219 | 44,482 | 43,800 | 14.5%","44,482",44482,e,split_v4/split_report.json,same,
+Table 15 | D4,742,"| | 263,219 | 44,482 | 43,800 | 14.5% | service-related","43,800",43800,e,split_v4/split_report.json,same,
+Table 15 | D4,742,"| 263,219 | 44,482 | 43,800 | 14.5% | service-related whites and",14.5%,14.5251,e,split_v4/split_report.json,same,
+Table 15 | D4,742,service-related whites and new anomaly families | 0.862 (ensemble ) |,0.862,0.861711,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^s2,745,"( ), every model fell to AP 0.65 –0.68. On , whose",0.65,0.645651,d,data/models/v2,verified-from-stored-log,
+^s2,745,"), every model fell to AP 0.65– 0.68 . On , whose",0.68,0.677221,d,data/models/v2,verified-from-stored-log,
+^s2,745,"graph size, the same tree model reached 0.791 ; part of this",0.791,0.791154,d,data/models/v3/tabular/v_6_0,verified-from-stored-log,
+^s2,745,features and stacking brought the ensemble to 0.842 . The gain did,0.842,0.842377,d,data/models/v3/ensemble/e_2_0,verified-from-stored-log,
+^s2,745,"at this step, scored below SAGE+AE ( 0.812 against 0.828). We read",0.812,0.812219,d,data/models/v3/gine/v_6_1,verified-from-stored-log,
+^s2,745,"this step, scored below SAGE+AE (0.812 against 0.828 ). We read this",0.828,0.827565,d,data/models/v3/sage_autoencoder/v_6_1,verified-from-stored-log,
+^s3,750,", GraphSAGE, GAT and SAGE+AE ended within 0.002 ROC AUC (0.870–0.872) and",0.002,0.00175623,d,,verified-from-stored-log,D2 layer spread (ROC AUC)
+^s3,750,SAGE+AE ended within 0.002 ROC AUC ( 0.870 –0.872) and 0.027 AP,0.870,0.870292,d,data/models/v2/*/v_5_0,verified-from-stored-log,
+^s3,750,SAGE+AE ended within 0.002 ROC AUC (0.870– 0.872 ) and 0.027 AP,0.872,0.872048,d,data/models/v2/*/v_5_0,verified-from-stored-log,
+^s3,750,ended within 0.002 ROC AUC (0.870–0.872) and 0.027 AP (0.646–0.673) of each,0.027,0.0277165,d,,rounding,exact spread 0.0277 (0.027 from rounded ends)
+^s3,750,"ROC AUC (0.870–0.872) and 0.027 AP ( 0.646 –0.673) of each other,",0.646,0.645651,d,data/models/v2/*/v_5_0,verified-from-stored-log,
+^s3,750,"ROC AUC (0.870–0.872) and 0.027 AP (0.646– 0.673 ) of each other,",0.673,0.673368,d,data/models/v2/*/v_5_0,verified-from-stored-log,
+^s3,750,"each other, and a tree model on 34 graph features reached 0.677",34,34,e,,same,
+^s3,750,tree model on 34 graph features reached 0.677 AP; attention cost about,0.677,0.677221,d,data/models/v2/tabular/v_5_0,verified-from-stored-log,
+^s3,750,model on hand-built graph features stayed within 0.006 AP of the best,0.006,0.00527862,a,,same,bound 'within 0.006' holds (0.0053)
+^s3,750,"as a graph-level input gave a network 0.007 –0.008 AP; degree, activity",0.007,0.00759754,a,,rounding,
+^s3,750,"a graph-level input gave a network 0.007– 0.008 AP; degree, activity rate,",0.008,0.00782209,a,,same,
+^s3,750,receive share on each node gave it 0.036 –0.041. Shuffling those values,0.036,0.0352826,a,,rounding,exact per-node gains 0.0353 (SAGE+AE) / 0.0415 (GINE); 0.036-0.041 come from rounded values
+^s3,750,share on each node gave it 0.036– 0.041 . Shuffling those values,0.041,0.0415692,a,,rounding,
+^s3,750,"of a graph at test time cost 0.08 –0.10 AP, more than",0.08,0.0801287,c,,verified-from-stored-log,
+^s3,750,"a graph at test time cost 0.08– 0.10 AP, more than the",0.10,0.10454,c,,verified-from-stored-log,
+^s4,759,by kind of white address. Exchanges ( 497 graphs) and Lightning nodes,497,497,a,runs/graph_meta.npz,same,
+^s4,759,Exchanges (497 graphs) and Lightning nodes ( 456 ) raise no false,456,456,a,runs/graph_meta.npz,same,
+^s4,759,"no false alarm, and exchange customers raise 0.30% ; miners (166 graphs)",0.30%,0.297273,a,data/models/v5/ensemble/e_4_0,same,
+^s4,759,and exchange customers raise 0.30%; miners ( 166 graphs) are too few,166,166,a,runs/graph_meta.npz,same,
+^s4,759,tell. Random addresses from the chain raise 256 of the 280 false,256,256,a,data/models/v5/ensemble/e_4_0,same,
+^s4,759,"from the chain raise 256 of the 280 false alarms, and those",280,280,a,data/models/v5/ensemble/e_4_0,same,
+^s4,759,"the 280 false alarms, and those from 2020 –2022 are the worst",2020,,e,,same,
+^s4,759,"280 false alarms, and those from 2020– 2022 are the worst (1.0–1.1%).",2022,,e,,same,
+^s4,759,"those from 2020–2022 are the worst ( 1.0 –1.1%). In that ensemble,",1.0,1,a,data/models/audit/origin_breakdown_e_4_0.json,same,by white sampling batch 2020_v2-2022_v2; by graph year (graph_meta) 0.95-1.21%
+^s4,759,"those from 2020–2022 are the worst (1.0– 1.1% ). In that ensemble,",1.1%,1.13,a,data/models/audit/origin_breakdown_e_4_0.json,same,see 1.0
+^s4,759,"AP of the set- tree model from 0.812 to 0.789, so they",0.812,0.811945,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+^s4,759,"the set- tree model from 0.812 to 0.789 , so they are",0.789,0.789181,b,data/models/v7/ablation_white_weights.json,verified-from-stored-log,
+^s4,759,"has learned them. Exchange customers alone are 25% of the training graphs,",25%,24.9215,e,runs/graph_meta.npz,same,
+Table 16 caption,761,"Exchange addresses are those with at most 1,000 transactions.","1,000",1000,e,,same,
+Table 16 | Random sample from the chain,765,"| Random sample from the chain | 28,559 | 256 | 0.90%","28,559",28559,a,runs/graph_meta.npz,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Random sample from the chain,765,"sample from the chain | 28,559 | 256 | 0.90% |",256,256,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Random sample from the chain,765,"the chain | 28,559 | 256 | 0.90% |",0.90%,0.89639,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Exchange customers,766,"| Exchange customers | 7,737 | 23 | 0.30%","7,737",7737,a,runs/graph_meta.npz,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Exchange customers,766,"| Exchange customers | 7,737 | 23 | 0.30% |",23,23,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Exchange customers,766,"Exchange customers | 7,737 | 23 | 0.30% |",0.30%,0.297273,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Exchanges,767,| Exchanges | 497 | 0 | 0%,497,497,a,runs/graph_meta.npz,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Exchanges,767,| Exchanges | 497 | 0 | 0% |,0,0,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Exchanges,767,| Exchanges | 497 | 0 | 0% |,0%,0,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Lightning nodes,768,| Lightning nodes | 456 | 0 | 0%,456,456,a,runs/graph_meta.npz,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Lightning nodes,768,| Lightning nodes | 456 | 0 | 0% |,0,0,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Lightning nodes,768,Lightning nodes | 456 | 0 | 0% |,0%,0,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Miners,769,| Miners | 166 | 0 | 0%,166,166,a,runs/graph_meta.npz,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Miners,769,| Miners | 166 | 0 | 0% |,0,0,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+Table 16 | Miners,769,| Miners | 166 | 0 | 0% |,0%,0,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+"Table 16 | Gambling, services, donations",770,"| Gambling, services, donations | 23 | 1 | 4%",23,23,a,runs/graph_meta.npz,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+"Table 16 | Gambling, services, donations",770,"| Gambling, services, donations | 23 | 1 | 4% |",1,1,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+"Table 16 | Gambling, services, donations",770,"services, donations | 23 | 1 | 4% |",4%,4.34783,a,data/models/v5/ensemble/e_4_0,same,e_4_0 at its threshold; white kinds from runs/graph_meta.npz (W4 check agrees)
+^s5,777,"extortion, reported ransomware and illicit services from 21 –29% to 83–86% recall,",21,21.0638,a,data/models/v5/ensemble/e_4_5,same,
+^s5,777,"reported ransomware and illicit services from 21– 29% to 83–86% recall, while",29%,29.2829,a,data/models/v5/ensemble/e_4_5,same,
+^s5,777,"ransomware and illicit services from 21–29% to 83 –86% recall, while theft",83,82.6693,a,data/models/v5/ensemble/e_4_5,same,
+^s5,777,"and illicit services from 21–29% to 83– 86% recall, while theft (255",86%,85.8586,a,data/models/v5/ensemble/e_4_5,same,
+^s5,777,"21–29% to 83–86% recall, while theft ( 255 graphs), terrorism financing (43)",255,255,e,test labels,same,
+^s5,777,"while theft (255 graphs), terrorism financing ( 43 ) and sanctions (34)",43,43,e,test labels,same,
+^s5,777,"graphs), terrorism financing (43) and sanctions ( 34 ) stayed below 70%",34,34,e,test labels,same,
+^s5,777,financing (43) and sanctions (34) stayed below 70% even with review. Within,70%,68.2353,a,data/models/v5/ensemble/e_4_5,same,bound 'below 70%' holds: max flag+review recall of theft/terrorism/sanctions (S2) = 68.2%
+^s5,777,"poorly. In the final ensemble ( ), 28.8% of the reviewed graphs",28.8%,28.8076,a,data/models/v8/ensemble/e_8_1,same,
+^s5,777,rate of the test set; at a 1% base rate only about,1%,1,e,,same,
+^s5,777,at a 1% base rate only about 2% would be. The band,2%,2.34874,a,data/models/v8/ensemble/e_8_1,same,
+^s5,777,"analyst's time; the flag tier, with precision 0.921 on the test set",0.921,0.920783,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^s5,777,0.921 on the test set and about 0.41 at a 1% base,0.41,0.408602,a,data/models/v8/ensemble/e_8_1,same,
+^s5,777,"test set and about 0.41 at a 1% base rate ( ),",1%,1,e,,same,
+^s6,782,family-balanced GraphSAGE trained without Cerber flagged only 2% of it at its,2%,2.00501,d,data/models/sage/v_4_0_fb_holdout_Cerber,verified-from-stored-log,
+^s6,782,still ranked it well above chance (AP 0.71 at a base rate,0.71,0.708698,d,data/models/sage/v_4_0_fb_holdout_Cerber,verified-from-stored-log,
+^s6,782,(AP 0.71 at a base rate of 0.39 ); without Locky it,0.39,0.393441,d,data/models/sage/v_4_0_fb_holdout_Cerber,verified-from-stored-log,
+^s6,782,"rate of 0.39); without Locky it flagged 87% , and without the",87%,86.7012,d,data/models/sage/v_4_0_fb_holdout_Locky,verified-from-stored-log,
+^s6,782,"flagged 87%, and without the CryptoWall group 32% . On , chain-wide",32%,32.3401,d,data/models/sage/v_4_0_fb_holdout_CryptoWall-CryptoLocker-CryptXXX,verified-from-stored-log,
+^s6,782,"malware, terrorism financing and sanctions, which have 22 –86 test graphs each,",22,22,a,data/models/v8/ensemble/e_8_1,same,"families Theft 86, RomanceScam 65, Clipper 59, Terrorism 24, OFAC 22 (e_8_1 per_family)"
+^s6,782,"terrorism financing and sanctions, which have 22– 86 test graphs each, the",86,86,e,,same,Theft family 86 test graphs (e_8_1 per_family)
+^l1,787,"fresh addresses the current result is AP 0.836 , and the as-of",0.836,0.83564,a,data/models/v7/ensemble/e_6_1,same,changes with W2
+^l2,790,three seeds (standard deviation of AP about 0.0006 ); for only the,0.0006,0.00059521,a,"data/models/v7/ensemble/e_6_0, data/models/v7/ensemble/e_6_8, data/models/v7/ensemble/e_6_9",same,S2-S4 SD 0.0006 each
+^l2,790,for only the networks were reseeded ( 0.0015 ). Results on –,0.0015,0.00153924,a,"data/models/v4/ensemble/e_3_0, data/models/v4/ensemble/e_3_1, data/models/v4/ensemble/e_3_2",same,
+^l2,790,"earlier networks, a single GNN varied by 0.002 –0.007 AP across seeds",0.002,0.00185416,a,"data/models/v5/{gine,sage_autoencoder}/v_8_0*, data/models/v4/*/v_7_1*",same,SD over seeds 42/43/44 of the f3 and f2 networks (ranges are 0.004-0.013)
+^l2,790,"networks, a single GNN varied by 0.002– 0.007 AP across seeds while",0.007,0.00649443,a,"data/models/v5/{gine,sage_autoencoder}/v_8_0*, data/models/v4/*/v_7_1*",rounding,
+^l2,790,"the ensemble built on them varied by 0.0003 , and averaging three",0.0003,0.000306856,a,"data/models/v5/ensemble/e_4_0, data/models/v5/ensemble/e_4_1, data/models/v5/ensemble/e_4_2",same,
+^l2,790,three seeds raised a single network by 0.005 –0.007 AP. Precision and,0.005,0.00456596,a,"data/models/v5/*/v_8_0*, data/models/v4/*/v_7_1*",same,AP of the 3-seed mean logit - mean single-seed AP (vs seed 42 alone: 0.0004-0.0045)
+^l2,790,seeds raised a single network by 0.005– 0.007 AP. Precision and recall,0.007,0.00723766,a,"data/models/v5/*/v_8_0*, data/models/v4/*/v_7_1*",same,
+^l3,793,categories.** Recall is high for anomalies from 2016 –2017 and between 0.31,2016,,e,,same,
+^l3,793,Recall is high for anomalies from 2016– 2017 and between 0.31 and,2017,,e,,same,
+^l3,793,high for anomalies from 2016–2017 and between 0.31 and 0.61 for every,0.31,0.312195,a,data/models/v8/ensemble/e_8_1,same,
+^l3,793,anomalies from 2016–2017 and between 0.31 and 0.61 for every later year,0.61,0.607254,a,data/models/v8/ensemble/e_8_1,same,
+^l3,793,carried partly by Cerber and Locky ( 31% of test anomalies): without,31%,31.0437,e,test labels,same,
+^l3,793,"of test anomalies): without them AP is 0.738 , and the macro",0.738,0.738052,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^l3,793,"0.738, and the macro family AP is 0.21 . Of the 2,503",0.21,0.209308,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^l3,793,"macro family AP is 0.21. Of the 2,503 anomalies the final ensemble","2,503",2503,a,data/models/v8/ensemble/e_8_1,same,
+^l3,793,"the final ensemble misses at its threshold, 73% lie outside the top",73%,73.352,a,data/models/v8/ensemble/e_8_1,same,
+^l3,793,"its threshold, 73% lie outside the top 4,191 graphs (the number the","4,191",4191,a,data/models/v8/ensemble/e_8_1,same,
+^l5,799,"**Coverage and overlap.** Addresses with more than 1,000 transactions have no graph,","1,000",1000,e,,same,
+^l5,799,"addresses are never scored as targets; adding 1,113 busier anomalies built from","1,113",1113,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,ablation_tabular train_counts capped
+^l5,799,"1,113 busier anomalies built from their first 1,000 transactions left tree-model AP","1,000",1000,e,,same,
+^l5,799,"1,000 transactions left tree-model AP unchanged ( 0.812 against 0.811). The split",0.812,0.811945,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+^l5,799,transactions left tree-model AP unchanged (0.812 against 0.811 ). The split shares,0.811,0.811154,b,data/models/v6/ablation_tabular.json,verified-from-stored-log,
+^l5,799,"no target address between its parts, but 82% of test graphs share",82%,81.8196,e,data/models/v7/test_shared_with_train.npz,same,
+^l5,799,"with a training graph; we report the 7,963 that share none. The","7,963",7963,e,data/models/v7/test_shared_with_train.npz,same,
+^l5,799,share none. The target-exposure check of ( 19% of test targets inside,19%,19.08,d,data/models/audit/test_exposure_flags.npz,verified-from-stored-log,
+^l5,799,targets inside a training graph; ROC AUC 0.938 against 0.937 on exposed,0.938,0.9384,d,data/models/audit/exposure_breakdown.json,verified-from-stored-log,
+^l5,799,a training graph; ROC AUC 0.938 against 0.937 on exposed and unexposed,0.937,0.9366,d,data/models/audit/exposure_breakdown.json,verified-from-stored-log,
+^l6,802,tip partly encode a graph's age (correlation 0.38 with the year among,0.38,0.376,b,data/models/v7/time_control_chain_degree.json,verified-from-stored-log,
+^l6,802,"a control, the chain-degree gain shrinks from +0.026 to +0.015 AP.",+0.026,0.0260913,a,,same,
+^l6,802,the chain-degree gain shrinks from +0.026 to +0.015 AP.,+0.015,0.0151161,b,data/models/v7/time_control_chain_degree.json,verified-from-stored-log,
+^c1,807,"We built a dataset of 351,501 Bitcoin address graphs from","351,501",351501,e,split_v4/split_report.json,same,
+^c1,807,and seven gradient-boosted tree models reaches AP 0.862 and ROC AUC 0.955,0.862,0.861711,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^c1,807,"models reaches AP 0.862 and ROC AUC 0.955 on 43,800 test graphs,",0.955,0.955476,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^c1,807,"AP 0.862 and ROC AUC 0.955 on 43,800 test graphs, with precision","43,800",43800,e,split_v4/split_report.json,same,
+^c1,807,"0.955 on 43,800 test graphs, with precision 0.921 at a false-alarm rate",0.921,0.920783,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^c1,807,"precision 0.921 at a false-alarm rate of 0.89% , when chain statistics",0.89%,0.8868,a,data/models/v8/ensemble/e_8_1,same,"headline e_8_1 (gate PASS, bit-exact)"
+^c1,807,the best result so far is AP 0.836 . ==Update with .==,0.836,0.83564,a,data/models/v7/ensemble/e_6_1,same,as-of result so far = e_6_1; changes when e_8_3..e_8_6 exist (W2)
+^c2,810,stricter split changed the measured scores (AP 0.98 to 0.68 between and,0.98,0.976205,d,data/models/sage/v_4_0,verified-from-stored-log,
+^c2,810,changed the measured scores (AP 0.98 to 0.68 between and ) far,0.68,0.677221,d,data/models/v2/tabular/v_5_0,verified-from-stored-log,D2 best (tree v1 0.677)
+^c2,810,change of network layer (a spread of 0.027 AP on one fixed,0.027,0.0277165,d,,rounding,exact 0.0277
+^c2,810,"context about counterparties moved the ensemble by 0.037 AP, while the two",0.037,0.0368798,a,,same,
+^c2,810,while the two final networks differ by 0.001 . That context lifts,0.001,0.000463434,a,,rounding,exact 0.00046; 0.001 from rounded 0.848 - 0.847
