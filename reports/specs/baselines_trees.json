@@ -1,0 +1,162 @@
+{
+ "models": [
+  {
+   "id": "tree_v1",
+   "kind": "single",
+   "hyperparams": "models/tabular/hyperparams_v4.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "tree_v5",
+   "kind": "single",
+   "hyperparams": "models/tabular/hyperparams_v7_f5.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "tree_v4a",
+   "kind": "single",
+   "hyperparams": "models/tabular/hyperparams_v7_f4a.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "tree_v4a_exact",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_paper_v4a_exact.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "tree_v5a_exact",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_paper_v5a_exact.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "lr_v1",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_w4_logreg_v1.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "lr_v5",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_w4_logreg_v5.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "lr_v4a",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_w4_logreg_v4a.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "rf_v1",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_w4_rf_v1.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "rf_v5",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_w4_rf_v5.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "rf_v4a",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_w4_rf_v4a.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "bh1_rf",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_w4_bh1_rf.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "bh1_hgb",
+   "kind": "single",
+   "hyperparams": "/home/sempai/Projects/vm-run-w2/models/tabular/hyperparams_w4_bh1_hgb.json",
+   "member_kind": "tabular"
+  },
+  {
+   "id": "e_6_0",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f4.json"
+  },
+  {
+   "id": "e_6_1",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f4a.json"
+  },
+  {
+   "id": "e_6_1x",
+   "kind": "ensemble",
+   "config": "/home/sempai/Projects/vm-run-w2/models/ensemble/ensemble_paper_e_6_1x.json"
+  },
+  {
+   "id": "e_7_0",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f5.json"
+  },
+  {
+   "id": "e_7_0a",
+   "kind": "ensemble",
+   "config": "/home/sempai/Projects/vm-run-w2/models/ensemble/ensemble_paper_e_7_0a.json"
+  },
+  {
+   "id": "e_8_1",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v8_nc_replace.json"
+  }
+ ],
+ "pairs": [
+  [
+   "e_6_1x",
+   "e_6_0"
+  ],
+  [
+   "e_6_1x",
+   "e_6_1"
+  ],
+  [
+   "e_7_0a",
+   "e_7_0"
+  ],
+  [
+   "e_7_0a",
+   "e_6_1x"
+  ],
+  [
+   "tree_v4a_exact",
+   "tree_v4a"
+  ],
+  [
+   "tree_v5a_exact",
+   "tree_v5"
+  ],
+  [
+   "e_8_1",
+   "rf_v5"
+  ],
+  [
+   "e_8_1",
+   "lr_v5"
+  ],
+  [
+   "e_8_1",
+   "bh1_hgb"
+  ],
+  [
+   "rf_v5",
+   "tree_v5"
+  ],
+  [
+   "lr_v1",
+   "tree_v1"
+  ],
+  [
+   "rf_v1",
+   "tree_v1"
+  ]
+ ]
+}
