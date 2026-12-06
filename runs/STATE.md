@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-06 ~10:20 (session 1, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-06 ~17:30 (session 1, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -81,6 +81,15 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - The author chose the full plan (about 7 days) over the minimum path.
 - The CPU batches died: W3 subsample is 1/4 done and W5 generalisation 20/33. Both agents were resumed to finish them.
 
+## Done on 2026-12-06 (evening)
+
+- **W5 round 4** (commit f40ab0b; scripts vm-dev d109a13): all 33 generalisation / LOSO tree jobs done.
+  - `reports/generalisation.json`, `reports/loso.json`, manifest `data/models/paper/generalisation/manifest.json`.
+  - Forward in time: pre-cut training (arm B) loses 0.24–0.31 AP on late test; the size-matched arm C nearly matches arm A, so the loss comes from time, not training-set size.
+  - LOSO: an unseen source costs 0.22–0.46 AP; Real-CATS recall at the held-out threshold falls to 0.004–0.011.
+  - Spot check: arm A v1 at the 2020 cut recomputed from stored scores = 0.6142200 (exact).
+- `runs/graph_meta.npz` is not in git (32 MB); its SHA-256 is in `runs/checks/graph_meta.sha256`.
+
 ## Running / queued
 
 - **GPU queue (runs/QUEUE.md), in order:**
@@ -91,8 +100,7 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   5. tip seeds: GINE / SAGE+AE s43, then s44
   6. placement (i) and (ii)
 - **CPU (agents):**
-  - W3: seeds s43/s44 for the exact trees and the export variants of the v4a pair; group-subsampled trees.
-  - W5: forward-in-time, leave-one-source-out, evasion, inference time.
+  - W3: last group-subsampled tree job (v5) in unit `w3-subsample-resume-20261206`; then write `reports/w3_subsample.json`. If the session ended first: check `runs/cpu_status.tsv` for `tab_subsample_v5_s42_20261206`, then summarise `data/models/paper/w3_subsample/{v3,v4a_exact,v5}`.
 
 ## Next
 

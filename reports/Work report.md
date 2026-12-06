@@ -84,6 +84,17 @@ Each step below gives the question, what was run (run ids, commit, wall time), t
 | Table 16 for e_8_1 | `data/models/audit/white_kind_breakdown.py` (W4, CPU) | Random whites 320 / 28,559 false alarms; exchange customers 12 / 7,737; every other kind 0; review band 4,191 / 6,290 / 33,319. The same script reproduces the paper's e_4_0 table exactly | Replaces Table 16 (TODO "Optional: Table 16 for e_8_1") |
 | Queue | `scripts/queue_batch2.py`: 13 jobs after the meta pass | Dev-code jobs are guarded on the C38 identity check (`runs/checks/identity_w2.ok`); frozen-code seed jobs are checked by config SHA-256 | Provenance: every run is tied to a tag and a checked code path |
 
+## Step 3: generalisation, leave-one-source-out, evasion, inference time (W5, 2026-12-06, CPU)
+
+| Step | What was run | Outcome | How it helps the paper |
+| --- | --- | --- | --- |
+| Forward in time | 33 tree jobs (`tab_fit_*`, `tab_loso_*`; vm-dev d109a13 scripts, configs `models/tabular/paper_gen/`); resumed after the outage in unit `w5-generalisation-20261206-r2` | Arm B (pre-cut training) loses 0.24–0.31 AP on late test at every cut (v3, 2020 cut: 0.452 vs 0.696); arm C (size-matched random) 0.684, so the loss is time. Unseen families (mostly Deadbolt) drop to 0.156 | §10 limitation: the random-in-time split hides a large temporal effect (reviewer temporal-leakage concern) |
+| Leave-one-source-out | Same batch | Held-out source AP falls 0.22–0.46 (Real-CATS precedence, v4a_exact 0.284 vs 0.592; recall 0.004–0.011) | §10 limitation: source shift; WatchYourBack is labelled "source + family shift" |
+| Exclusion-only rows | Stored predictions | e_8_1 0.929 without Real-CATS anomalies; 0.861 without the 15 ransomwhereConti graphs | Shows the headline is not carried by Conti; Real-CATS is the hardest source |
+| Evasion | `report/evasion.py` | Moving counterparty-degree features to white medians: v4a_exact 0.835 → 0.773, v5 0.842 → 0.790 (all chain columns 0.757), below v3 without chain features (0.812) | Robustness paragraph |
+| Inference time | `report/inference_time.py` | Tree ≈ 29 ms per address on CPU (record read 19 ms); GNN ≈ 1.9 ms per graph batched on GPU; graph building and counterparty lookups not measured | Deployment paragraph, with the unmeasured parts stated |
+| Check | Recomputed arm A v1 at the 2020 cut from stored scores | 0.6142200 = report | — |
+
 ## Still open after step 1
 - Author gates listed in `paper_run/Run plan (executed).md` §11.
 - See `runs/STATE.md` for the queue and the next steps.
