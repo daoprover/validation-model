@@ -1,0 +1,740 @@
+{
+ "definitions": {
+  "loso_precedence": "anomalies whose label (merge precedence) comes from source X are removed from train and validation",
+  "loso_membership": "anomalies named by source X in any label table (graph_meta source_set) are removed",
+  "loso_whites": "white graphs are never removed (Real-CATS exchange-customer whites stay)",
+  "loso_ransomwhere_excl_member": "identical to the precedence variant (not run)"
+ },
+ "runs": {
+  "loso_ransomwhere_excl_prec_v3": {
+   "source": "ransomwhere_excl",
+   "variant": "prec",
+   "set": "v3",
+   "label": "",
+   "removed_train_anomalies": 1190,
+   "held_out_test_anomalies": 191,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_ransomwhere_excl_prec_v3",
+    "held_out_vs_all_whites": {
+     "ap": 0.07105261687325717,
+     "roc_auc": 0.7962591694358757,
+     "recall_at_threshold": 0.15706806282722513,
+     "base_rate": 0.0050758723325095
+    },
+    "rest_of_test": {
+     "ap": 0.8089435469214422,
+     "roc_auc": 0.9340202279793242
+    }
+   },
+   "full_model": {
+    "run": "data/models/v5/tabular/v_8_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.4507496880133461,
+     "roc_auc": 0.9716770121015437,
+     "recall_at_threshold": 0.6178010471204188,
+     "base_rate": 0.0050758723325095
+    },
+    "rest_of_test": {
+     "ap": 0.8065649946113003,
+     "roc_auc": 0.9325416963998314
+    }
+   },
+   "ap_change_on_held_out": -0.3796970711400889,
+   "recall_change_on_held_out": -0.4607329842931937,
+   "held_out_families": {
+    "ransomwhereUnlabeled": 108,
+    "Locky": 44,
+    "Conti": 15,
+    "NetwalkerMailto": 4,
+    "Ryuk": 3,
+    "MedusaLocker": 3,
+    "Karakurt": 3,
+    "Qlocker": 2
+   }
+  },
+  "loso_ransomwhere_excl_prec_v4a_exact": {
+   "source": "ransomwhere_excl",
+   "variant": "prec",
+   "set": "v4a_exact",
+   "label": "",
+   "removed_train_anomalies": 1190,
+   "held_out_test_anomalies": 191,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_ransomwhere_excl_prec_v4a_exact",
+    "held_out_vs_all_whites": {
+     "ap": 0.10330341352755998,
+     "roc_auc": 0.8644727520180661,
+     "recall_at_threshold": 0.21465968586387435,
+     "base_rate": 0.0050758723325095
+    },
+    "rest_of_test": {
+     "ap": 0.8270633485909744,
+     "roc_auc": 0.9434249414766221
+    }
+   },
+   "full_model": {
+    "run": "data/models/paper/tabular/v_17_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.5584993764631598,
+     "roc_auc": 0.9780006259563806,
+     "recall_at_threshold": 0.6178010471204188,
+     "base_rate": 0.0050758723325095
+    },
+    "rest_of_test": {
+     "ap": 0.8295195869039352,
+     "roc_auc": 0.9437246819024263
+    }
+   },
+   "ap_change_on_held_out": -0.45519596293559983,
+   "recall_change_on_held_out": -0.4031413612565445,
+   "held_out_families": {
+    "ransomwhereUnlabeled": 108,
+    "Locky": 44,
+    "Conti": 15,
+    "NetwalkerMailto": 4,
+    "Ryuk": 3,
+    "MedusaLocker": 3,
+    "Karakurt": 3,
+    "Qlocker": 2
+   }
+  },
+  "loso_wyb_prec_v3": {
+   "source": "wyb",
+   "variant": "prec",
+   "set": "v3",
+   "label": "source + family shift (WatchYourBack: sextortion, clipper, Deadbolt, mixers, markets)",
+   "removed_train_anomalies": 3418,
+   "held_out_test_anomalies": 632,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_wyb_prec_v3",
+    "held_out_vs_all_whites": {
+     "ap": 0.3475846705144743,
+     "roc_auc": 0.9221329053063935,
+     "recall_at_threshold": 0.4098101265822785,
+     "base_rate": 0.016600998161281848
+    },
+    "rest_of_test": {
+     "ap": 0.7931157329122759,
+     "roc_auc": 0.9316827066823781
+    }
+   },
+   "full_model": {
+    "run": "data/models/v5/tabular/v_8_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.7072988146208384,
+     "roc_auc": 0.9426972848273703,
+     "recall_at_threshold": 0.6724683544303798,
+     "base_rate": 0.016600998161281848
+    },
+    "rest_of_test": {
+     "ap": 0.7957240529480408,
+     "roc_auc": 0.9327260791943903
+    }
+   },
+   "ap_change_on_held_out": -0.35971414410636415,
+   "recall_change_on_held_out": -0.2626582278481013,
+   "held_out_families": {
+    "Deadbolt": 373,
+    "Ransomware": 64,
+    "BlackmailScam": 59,
+    "Clipper": 55,
+    "BitcoinTumbler": 27,
+    "SextortionScam": 18,
+    "Terrorism": 16,
+    "DarknetMarket": 11
+   }
+  },
+  "loso_wyb_prec_v4a_exact": {
+   "source": "wyb",
+   "variant": "prec",
+   "set": "v4a_exact",
+   "label": "source + family shift (WatchYourBack: sextortion, clipper, Deadbolt, mixers, markets)",
+   "removed_train_anomalies": 3418,
+   "held_out_test_anomalies": 632,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_wyb_prec_v4a_exact",
+    "held_out_vs_all_whites": {
+     "ap": 0.3125574250026349,
+     "roc_auc": 0.9253996988100496,
+     "recall_at_threshold": 0.3813291139240506,
+     "base_rate": 0.016600998161281848
+    },
+    "rest_of_test": {
+     "ap": 0.8184299223603907,
+     "roc_auc": 0.9428097153203711
+    }
+   },
+   "full_model": {
+    "run": "data/models/paper/tabular/v_17_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.7311489725315329,
+     "roc_auc": 0.9517865317916339,
+     "recall_at_threshold": 0.6867088607594937,
+     "base_rate": 0.016600998161281848
+    },
+    "rest_of_test": {
+     "ap": 0.8202344197632508,
+     "roc_auc": 0.9439780180602493
+    }
+   },
+   "ap_change_on_held_out": -0.418591547528898,
+   "recall_change_on_held_out": -0.30537974683544306,
+   "held_out_families": {
+    "Deadbolt": 373,
+    "Ransomware": 64,
+    "BlackmailScam": 59,
+    "Clipper": 55,
+    "BitcoinTumbler": 27,
+    "SextortionScam": 18,
+    "Terrorism": 16,
+    "DarknetMarket": 11
+   }
+  },
+  "loso_wyb_member_v3": {
+   "source": "wyb",
+   "variant": "member",
+   "set": "v3",
+   "label": "source + family shift (WatchYourBack: sextortion, clipper, Deadbolt, mixers, markets)",
+   "removed_train_anomalies": 8355,
+   "held_out_test_anomalies": 1500,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_wyb_member_v3",
+    "held_out_vs_all_whites": {
+     "ap": 0.25549208946059093,
+     "roc_auc": 0.8739783286144203,
+     "recall_at_threshold": 0.098,
+     "base_rate": 0.03852277980379064
+    },
+    "rest_of_test": {
+     "ap": 0.800327970579557,
+     "roc_auc": 0.9378852866713581
+    }
+   },
+   "full_model": {
+    "run": "data/models/v5/tabular/v_8_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.5974563788341559,
+     "roc_auc": 0.9232887796712788,
+     "recall_at_threshold": 0.46,
+     "base_rate": 0.03852277980379064
+    },
+    "rest_of_test": {
+     "ap": 0.7972293647646242,
+     "roc_auc": 0.9369337614742567
+    }
+   },
+   "ap_change_on_held_out": -0.341964289373565,
+   "recall_change_on_held_out": -0.362,
+   "held_out_families": {
+    "BlackmailScam": 416,
+    "Deadbolt": 373,
+    "Ransomware": 272,
+    "BitcoinTumbler": 126,
+    "SextortionScam": 119,
+    "DarknetMarket": 74,
+    "Clipper": 55,
+    "AlQaedaForfeiture": 18
+   }
+  },
+  "loso_wyb_member_v4a_exact": {
+   "source": "wyb",
+   "variant": "member",
+   "set": "v4a_exact",
+   "label": "source + family shift (WatchYourBack: sextortion, clipper, Deadbolt, mixers, markets)",
+   "removed_train_anomalies": 8355,
+   "held_out_test_anomalies": 1500,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_wyb_member_v4a_exact",
+    "held_out_vs_all_whites": {
+     "ap": 0.2974835866778284,
+     "roc_auc": 0.8960072119237139,
+     "recall_at_threshold": 0.12733333333333333,
+     "base_rate": 0.03852277980379064
+    },
+    "rest_of_test": {
+     "ap": 0.8210708926706906,
+     "roc_auc": 0.9470672685902257
+    }
+   },
+   "full_model": {
+    "run": "data/models/paper/tabular/v_17_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.6445712771321317,
+     "roc_auc": 0.9387005359972932,
+     "recall_at_threshold": 0.476,
+     "base_rate": 0.03852277980379064
+    },
+    "rest_of_test": {
+     "ap": 0.8184784545720495,
+     "roc_auc": 0.946621210938215
+    }
+   },
+   "ap_change_on_held_out": -0.34708769045430327,
+   "recall_change_on_held_out": -0.3486666666666667,
+   "held_out_families": {
+    "BlackmailScam": 416,
+    "Deadbolt": 373,
+    "Ransomware": 272,
+    "BitcoinTumbler": 126,
+    "SextortionScam": 119,
+    "DarknetMarket": 74,
+    "Clipper": 55,
+    "AlQaedaForfeiture": 18
+   }
+  },
+  "loso_realcats_prec_v3": {
+   "source": "realcats",
+   "variant": "prec",
+   "set": "v3",
+   "label": "",
+   "removed_train_anomalies": 20323,
+   "held_out_test_anomalies": 3283,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_realcats_prec_v3",
+    "held_out_vs_all_whites": {
+     "ap": 0.26024791060712527,
+     "roc_auc": 0.7681600154208456,
+     "recall_at_threshold": 0.0042643923240938165,
+     "base_rate": 0.08062179219567299
+    },
+    "rest_of_test": {
+     "ap": 0.9275375317538885,
+     "roc_auc": 0.9792631319550847
+    }
+   },
+   "full_model": {
+    "run": "data/models/v5/tabular/v_8_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.5380255233876904,
+     "roc_auc": 0.8987805477540715,
+     "recall_at_threshold": 0.2692659153213524,
+     "base_rate": 0.08062179219567299
+    },
+    "rest_of_test": {
+     "ap": 0.9046174865419336,
+     "roc_auc": 0.9709673853582775
+    }
+   },
+   "ap_change_on_held_out": -0.2777776127805651,
+   "recall_change_on_held_out": -0.2650015229972586,
+   "held_out_families": {
+    "BlackmailScam": 774,
+    "Ransomware": 431,
+    "InvestmentScam": 357,
+    "BitcoinTumbler": 246,
+    "SextortionScam": 212,
+    "GiveawayScam": 209,
+    "ImpersonationScam": 189,
+    "DarknetMarket": 141
+   }
+  },
+  "loso_realcats_prec_v4a_exact": {
+   "source": "realcats",
+   "variant": "prec",
+   "set": "v4a_exact",
+   "label": "",
+   "removed_train_anomalies": 20323,
+   "held_out_test_anomalies": 3283,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_realcats_prec_v4a_exact",
+    "held_out_vs_all_whites": {
+     "ap": 0.2840769505821916,
+     "roc_auc": 0.7888827936815734,
+     "recall_at_threshold": 0.011270179713676515,
+     "base_rate": 0.08062179219567299
+    },
+    "rest_of_test": {
+     "ap": 0.9370999419437416,
+     "roc_auc": 0.9831791788579463
+    }
+   },
+   "full_model": {
+    "run": "data/models/paper/tabular/v_17_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.5920047231107662,
+     "roc_auc": 0.9155879806771442,
+     "recall_at_threshold": 0.2741395065488882,
+     "base_rate": 0.08062179219567299
+    },
+    "rest_of_test": {
+     "ap": 0.9158967540611244,
+     "roc_auc": 0.9758518320930424
+    }
+   },
+   "ap_change_on_held_out": -0.3079277725285746,
+   "recall_change_on_held_out": -0.2628693268352117,
+   "held_out_families": {
+    "BlackmailScam": 774,
+    "Ransomware": 431,
+    "InvestmentScam": 357,
+    "BitcoinTumbler": 246,
+    "SextortionScam": 212,
+    "GiveawayScam": 209,
+    "ImpersonationScam": 189,
+    "DarknetMarket": 141
+   }
+  },
+  "loso_realcats_member_v3": {
+   "source": "realcats",
+   "variant": "member",
+   "set": "v3",
+   "label": "",
+   "removed_train_anomalies": 25759,
+   "held_out_test_anomalies": 3850,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_realcats_member_v3",
+    "held_out_vs_all_whites": {
+     "ap": 0.42033843686902306,
+     "roc_auc": 0.8022120243130981,
+     "recall_at_threshold": 0.09740259740259741,
+     "base_rate": 0.09324743266808758
+    },
+    "rest_of_test": {
+     "ap": 0.9081056097945736,
+     "roc_auc": 0.9758225106273369
+    }
+   },
+   "full_model": {
+    "run": "data/models/v5/tabular/v_8_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.6444143973537717,
+     "roc_auc": 0.9125724331760979,
+     "recall_at_threshold": 0.3579220779220779,
+     "base_rate": 0.09324743266808758
+    },
+    "rest_of_test": {
+     "ap": 0.8861933888080012,
+     "roc_auc": 0.9661231091030164
+    }
+   },
+   "ap_change_on_held_out": -0.22407596048474865,
+   "recall_change_on_held_out": -0.2605194805194805,
+   "held_out_families": {
+    "BlackmailScam": 774,
+    "Locky": 535,
+    "Ransomware": 431,
+    "InvestmentScam": 357,
+    "BitcoinTumbler": 246,
+    "SextortionScam": 212,
+    "GiveawayScam": 209,
+    "ImpersonationScam": 189
+   }
+  },
+  "loso_realcats_member_v4a_exact": {
+   "source": "realcats",
+   "variant": "member",
+   "set": "v4a_exact",
+   "label": "",
+   "removed_train_anomalies": 25759,
+   "held_out_test_anomalies": 3850,
+   "held_out_model": {
+    "run": "./data/models/paper/loso/loso_realcats_member_v4a_exact",
+    "held_out_vs_all_whites": {
+     "ap": 0.4540852042187775,
+     "roc_auc": 0.8227174903199264,
+     "recall_at_threshold": 0.07896103896103897,
+     "base_rate": 0.09324743266808758
+    },
+    "rest_of_test": {
+     "ap": 0.9205531596356811,
+     "roc_auc": 0.9799825201445583
+    }
+   },
+   "full_model": {
+    "run": "data/models/paper/tabular/v_17_0",
+    "held_out_vs_all_whites": {
+     "ap": 0.6851461979759721,
+     "roc_auc": 0.9270991277006557,
+     "recall_at_threshold": 0.3625974025974026,
+     "base_rate": 0.09324743266808758
+    },
+    "rest_of_test": {
+     "ap": 0.8996019108588938,
+     "roc_auc": 0.9718118988574911
+    }
+   },
+   "ap_change_on_held_out": -0.23106099375719458,
+   "recall_change_on_held_out": -0.28363636363636363,
+   "held_out_families": {
+    "BlackmailScam": 774,
+    "Locky": 535,
+    "Ransomware": 431,
+    "InvestmentScam": 357,
+    "BitcoinTumbler": 246,
+    "SextortionScam": 212,
+    "GiveawayScam": 209,
+    "ImpersonationScam": 189
+   }
+  }
+ },
+ "exclusion_only": {
+  "e_8_1": {
+   "all": {
+    "graphs": 43800,
+    "anomalies": 6362,
+    "ap": 0.8617105530903495,
+    "roc_auc": 0.9554762438290724,
+    "era_neutral_ap": 0.8446443646016254,
+    "ap_without_cerber_locky": 0.7380523521965918,
+    "macro_family_ap": 0.2093078087446583,
+    "no_overlap_ap": 0.8665859599372285,
+    "precision": 0.9207826294440468,
+    "recall": 0.6065702609242377,
+    "false_alarm_rate": 0.008867995085207542
+   },
+   "without_realcats_anomalies (precedence)": {
+    "graphs": 40517,
+    "anomalies": 3079,
+    "ap": 0.9292525549528529,
+    "roc_auc": 0.9804430062488418,
+    "era_neutral_ap": 0.9249977109889377,
+    "ap_without_cerber_locky": 0.7210879738756595,
+    "macro_family_ap": 0.2717464936134273,
+    "no_overlap_ap": 0.9446162956902601,
+    "precision": 0.8890374331550802,
+    "recall": 0.8639168561221175,
+    "false_alarm_rate": 0.008867995085207542
+   },
+   "without_realcats_anomalies_and_whites": {
+    "graphs": 32780,
+    "anomalies": 3079,
+    "ap": 0.9306177702014047,
+    "roc_auc": 0.9769945403347133,
+    "era_neutral_ap": 0.930468310512467,
+    "ap_without_cerber_locky": 0.7240697501056147,
+    "macro_family_ap": 0.2721383978139153,
+    "no_overlap_ap": 0.9451697864720496,
+    "precision": 0.8926174496644296,
+    "recall": 0.8639168561221175,
+    "false_alarm_rate": 0.010774048011851453
+   },
+   "without_any_realcats_named_anomaly (membership)": {
+    "graphs": 39950,
+    "anomalies": 2512,
+    "ap": 0.9110074616578373,
+    "roc_auc": 0.976625983409343,
+    "era_neutral_ap": 0.9066107113277557,
+    "ap_without_cerber_locky": 0.7205381749867653,
+    "macro_family_ap": 0.26344476760201596,
+    "no_overlap_ap": 0.9417450828075992,
+    "precision": 0.8648208469055375,
+    "recall": 0.8455414012738853,
+    "false_alarm_rate": 0.008867995085207542
+   },
+   "without_ransomwhereConti (15)": {
+    "graphs": 43785,
+    "anomalies": 6347,
+    "ap": 0.861393976595767,
+    "roc_auc": 0.9554090766130954,
+    "era_neutral_ap": 0.8443260806206456,
+    "ap_without_cerber_locky": 0.7370452834031606,
+    "macro_family_ap": 0.2130199446718981,
+    "no_overlap_ap": 0.8659553524858106,
+    "precision": 0.9205741626794258,
+    "recall": 0.6062706790609736,
+    "false_alarm_rate": 0.008867995085207542
+   }
+  },
+  "e_6_1": {
+   "all": {
+    "graphs": 43800,
+    "anomalies": 6362,
+    "ap": 0.8356399533329225,
+    "roc_auc": 0.9462893856037516,
+    "era_neutral_ap": 0.8128202726360328,
+    "ap_without_cerber_locky": 0.6924143566141079,
+    "macro_family_ap": 0.18992191211049447,
+    "no_overlap_ap": 0.8514920188691248,
+    "precision": 0.919283675058396,
+    "recall": 0.5567431625275071,
+    "false_alarm_rate": 0.008307067685239596
+   },
+   "without_realcats_anomalies (precedence)": {
+    "graphs": 40517,
+    "anomalies": 3079,
+    "ap": 0.9178872876894815,
+    "roc_auc": 0.9778724945628846,
+    "era_neutral_ap": 0.9030614832722671,
+    "ap_without_cerber_locky": 0.6940979814719518,
+    "macro_family_ap": 0.25458209486977085,
+    "no_overlap_ap": 0.9355828225947699,
+    "precision": 0.8926475664480497,
+    "recall": 0.8398830789217279,
+    "false_alarm_rate": 0.008307067685239596
+   },
+   "without_realcats_anomalies_and_whites": {
+    "graphs": 32780,
+    "anomalies": 3079,
+    "ap": 0.9208031966422219,
+    "roc_auc": 0.9747950830808811,
+    "era_neutral_ap": 0.9116843887011784,
+    "ap_without_cerber_locky": 0.700431220660993,
+    "macro_family_ap": 0.25563620911463625,
+    "no_overlap_ap": 0.9362596095246247,
+    "precision": 0.9004178272980501,
+    "recall": 0.8398830789217279,
+    "false_alarm_rate": 0.009629305410592237
+   },
+   "without_any_realcats_named_anomaly (membership)": {
+    "graphs": 39950,
+    "anomalies": 2512,
+    "ap": 0.9015208272182188,
+    "roc_auc": 0.9742151822648265,
+    "era_neutral_ap": 0.8875976898429971,
+    "ap_without_cerber_locky": 0.6950126067398021,
+    "macro_family_ap": 0.24654241572771,
+    "no_overlap_ap": 0.9325082384165755,
+    "precision": 0.8702544847726325,
+    "recall": 0.8304140127388535,
+    "false_alarm_rate": 0.008307067685239596
+   },
+   "without_ransomwhereConti (15)": {
+    "graphs": 43785,
+    "anomalies": 6347,
+    "ap": 0.8352530086386842,
+    "roc_auc": 0.9461992275314228,
+    "era_neutral_ap": 0.8124140012834237,
+    "ap_without_cerber_locky": 0.6912452530889782,
+    "macro_family_ap": 0.19357526833887903,
+    "no_overlap_ap": 0.8507764774566171,
+    "precision": 0.9190736403851157,
+    "recall": 0.556483377973846,
+    "false_alarm_rate": 0.008307067685239596
+   }
+  },
+  "gine_v_12_0": {
+   "all": {
+    "graphs": 43800,
+    "anomalies": 6362,
+    "ap": 0.847243003510213,
+    "roc_auc": 0.948544124651384,
+    "era_neutral_ap": 0.8311177876776589,
+    "ap_without_cerber_locky": 0.7106182719344627,
+    "macro_family_ap": 0.18399913141953217,
+    "no_overlap_ap": 0.8550484447353008,
+    "precision": 0.9289925660087157,
+    "recall": 0.5696321911348633,
+    "false_alarm_rate": 0.00739889951386292
+   },
+   "without_realcats_anomalies (precedence)": {
+    "graphs": 40517,
+    "anomalies": 3079,
+    "ap": 0.9237107086777515,
+    "roc_auc": 0.9771973673099469,
+    "era_neutral_ap": 0.91930467911523,
+    "ap_without_cerber_locky": 0.705009496847647,
+    "macro_family_ap": 0.2530497363282455,
+    "no_overlap_ap": 0.9405737781940059,
+    "precision": 0.9049090284929626,
+    "recall": 0.8561221175706398,
+    "false_alarm_rate": 0.00739889951386292
+   },
+   "without_realcats_anomalies_and_whites": {
+    "graphs": 32780,
+    "anomalies": 3079,
+    "ap": 0.9250974464219176,
+    "roc_auc": 0.9732782220423827,
+    "era_neutral_ap": 0.9251670311367701,
+    "ap_without_cerber_locky": 0.7079475613720282,
+    "macro_family_ap": 0.25342999683236006,
+    "no_overlap_ap": 0.9411850198209798,
+    "precision": 0.9077134986225895,
+    "recall": 0.8561221175706398,
+    "false_alarm_rate": 0.009023265209925592
+   },
+   "without_any_realcats_named_anomaly (membership)": {
+    "graphs": 39950,
+    "anomalies": 2512,
+    "ap": 0.9046424239597664,
+    "roc_auc": 0.9728153944883142,
+    "era_neutral_ap": 0.9002496957162509,
+    "ap_without_cerber_locky": 0.7039513236207184,
+    "macro_family_ap": 0.24188313029721864,
+    "no_overlap_ap": 0.9378003620674371,
+    "precision": 0.8836134453781512,
+    "recall": 0.8371815286624203,
+    "false_alarm_rate": 0.00739889951386292
+   },
+   "without_ransomwhereConti (15)": {
+    "graphs": 43785,
+    "anomalies": 6347,
+    "ap": 0.8468931371940703,
+    "roc_auc": 0.9484685916469656,
+    "era_neutral_ap": 0.830765439920251,
+    "ap_without_cerber_locky": 0.7094929160142671,
+    "macro_family_ap": 0.18770825284723613,
+    "no_overlap_ap": 0.8544456241846731,
+    "precision": 0.9287917737789203,
+    "recall": 0.5692453127461793,
+    "false_alarm_rate": 0.00739889951386292
+   }
+  },
+  "sage_ae_v_12_0": {
+   "all": {
+    "graphs": 43800,
+    "anomalies": 6362,
+    "ap": 0.8477064370214975,
+    "roc_auc": 0.9490161971911764,
+    "era_neutral_ap": 0.831666777321713,
+    "ap_without_cerber_locky": 0.7159234237183539,
+    "macro_family_ap": 0.1950912759884755,
+    "no_overlap_ap": 0.8515796179602617,
+    "precision": 0.9200980392156862,
+    "recall": 0.5900660169757938,
+    "false_alarm_rate": 0.00870773011378813
+   },
+   "without_realcats_anomalies (precedence)": {
+    "graphs": 40517,
+    "anomalies": 3079,
+    "ap": 0.9192179981693268,
+    "roc_auc": 0.977858458148261,
+    "era_neutral_ap": 0.9139203859204503,
+    "ap_without_cerber_locky": 0.698803372733469,
+    "macro_family_ap": 0.25306185012231736,
+    "no_overlap_ap": 0.9333808640438974,
+    "precision": 0.8888888888888888,
+    "recall": 0.8470282559272491,
+    "false_alarm_rate": 0.00870773011378813
+   },
+   "without_realcats_anomalies_and_whites": {
+    "graphs": 32780,
+    "anomalies": 3079,
+    "ap": 0.9209017197160175,
+    "roc_auc": 0.9738833382345876,
+    "era_neutral_ap": 0.9202986139866958,
+    "ap_without_cerber_locky": 0.7023304469781267,
+    "macro_family_ap": 0.25744043844445347,
+    "no_overlap_ap": 0.9338970658960914,
+    "precision": 0.8919288645690835,
+    "recall": 0.8470282559272491,
+    "false_alarm_rate": 0.01063937241170331
+   },
+   "without_any_realcats_named_anomaly (membership)": {
+    "graphs": 39950,
+    "anomalies": 2512,
+    "ap": 0.9019888712277214,
+    "roc_auc": 0.9739914843921994,
+    "era_neutral_ap": 0.8968268464663504,
+    "ap_without_cerber_locky": 0.7010645438480936,
+    "macro_family_ap": 0.2448130759472694,
+    "no_overlap_ap": 0.9304988231799104,
+    "precision": 0.8654560462236897,
+    "recall": 0.8347929936305732,
+    "false_alarm_rate": 0.00870773011378813
+   },
+   "without_ransomwhereConti (15)": {
+    "graphs": 43785,
+    "anomalies": 6347,
+    "ap": 0.8475484482096254,
+    "roc_auc": 0.9489818397760522,
+    "era_neutral_ap": 0.831531482328686,
+    "ap_without_cerber_locky": 0.7152705897522853,
+    "macro_family_ap": 0.20022735137557185,
+    "no_overlap_ap": 0.8514978926327754,
+    "precision": 0.9199803632793323,
+    "recall": 0.5905152040334016,
+    "false_alarm_rate": 0.00870773011378813
+   }
+  }
+ }
+}
