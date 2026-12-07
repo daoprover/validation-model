@@ -100,6 +100,13 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - Clean system shutdown at 18:31, back at 22:42 (about 4 h 10 min lost).
 - The queue resumed GINE v_12_2 from its checkpoint at epoch 5; the best validation AP so far is 0.7948, at epoch 4.
 
+## 2026-12-07
+
+- **GINE as-of v_12_2** (exact table) is done at 11:36: 43 epochs, best epoch 32, validation AP 0.8406. Scored: `data/models/v8/gine_asof/v_12_2/scores_{valid,test}.npz`.
+- SAGE+AE v_12_2 started at 11:36 (epoch 18 at 17:47, about 20 min per epoch).
+- USB SSD (`sdb1`, NTFS, author's files kept) is mounted at `/mnt/ssd` but links at USB 2.0 (480 Mbit/s, 44 MB/s), so it is not used. If it reaches 10 Gbit/s: copy cache_v4 to a new folder in one disk slot, verify it against the HDD, point only later GNN configs at it, and run an identity re-score. The HDD cache is never changed.
+- Root disk: 5.5 GB free.
+
 ## Running / queued
 
 - **GPU queue (runs/QUEUE.md), in order:**
