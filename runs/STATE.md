@@ -156,6 +156,10 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 
 - 20:21: the backup verified each file with its own fsync, too slow on the busy HDD; it now syncs and reads back in batches (1,000 files or 2 GB), unit `ssd-backup2`. Even so the read-back crawls while training saturates the HDD, so at 20:27 `runs/queue.pause` was set and a shell watcher stops `paper-queue` once `gine2024_v_13_0_s42_20261206_hdd` has written its epoch-0 `last.pt` (it resumes from there). When `backup.json` passes, the watcher removes the pause and starts `paper-queue` again; if not, the queue stays stopped. **Do not format the SSD until `backup.json` says passed.**
 
+- **20:28: the SSD was formatted as ext4 (label "data") before the backup finished.** Backed up and verified: 3,000 files (2,999 from `validation-model/v2/cache`, an old graph cache of the v2/v3 configs, plus bootTel.dat) in `/mnt/mydrive/ssd_backup_20261208/files/`. **Not backed up:** `validation-model/pilot` (69,073 files, 131.2 GB: build_manifest.json, cache, extras, graphs.pkl, hop15, hop2, scan, selection.json, stats.pkl), the rest of `validation-model/v2` (~8,200 files), one $RECYCLE.BIN file. `backup.json` was never written (unit stopped).
+  - The USB bridge does not support discard (`lsblk -D`: DISC-GRAN 0), so mkfs did not TRIM; most NTFS data blocks are probably still on the device. Recovery (e.g. testdisk from the NTFS backup boot sector at the end of the partition, or photorec carving, copying out to the HDD) is the author's decision and needs sudo/installs. **Until the author decides: do not mount the ext4 SSD** (mounting starts ext4lazyinit, which zeroes the inode tables across the disk) and write nothing to it. The cache copy to the SSD is on hold.
+  - `runs/queue.pause` removed and the pause watcher stopped; `gine2024_v_13_0_s42_20261206_hdd` keeps training on the HDD.
+
 ## Running / queued (checked 2026-12-08 20:05; job names now carry `_hdd`, see above)
 
 - **GPU queue (runs/QUEUE.md), in order:**
