@@ -138,7 +138,15 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - Training times of jobs that share the GPU are not comparable with Paper ^e2 ("7–9 hours", "about 8 minutes per epoch"); the Work report must say which runs overlapped (runs/RUNLOG.csv start/end).
 - Root disk: 3.5 GB free (none of it is ours: ~/Downloads 147 GB, ~/.cache 6.3 GB). Watch it.
 
-## Running / queued (checked 2026-12-08 19:20; job names now carry `_ssd`, see above)
+### SSD copy failed (2026-12-08 19:50-19:59); back on the HDD
+
+- At 19:50 the kernel's ntfs3 driver logged a WARNING (fs/ntfs3/run.c:388, run_add_entry, during inode writeback updating the parent directory index) for the SSD directory `validation-model/cache_v4/v1_fanout100_seed42` (ino 0x6fff3). At 19:58:59 it logged `mi_enum_attr` / `ni_find_attr` errors on that directory and refused new files there (EINVAL on create). The copy stopped after 376,145 of 514,950 files, all verified by read-back (`/mnt/mydrive/validation-model/paper_run/cache_ssd/manifest.tsv`); `runs/checks/cache_ssd_copy.json` was never written, so `cache_ssd.ok` does not exist and nothing ever read the SSD copy.
+- Since 19:59 nothing writes to the SSD. The partial folder is left as it is (deleting it is the author's call; the volume should first be checked, e.g. Windows `chkdsk`, or `sudo ntfsfix -n /dev/sdc1` read-only). The author's folders `pilot/` and `v2/` are in other directories.
+- Queue: the `_ssd` jobs and `ident_ssd_gine_v_12_0_20261208` are skipped. The original HDD commands are re-queued as `<run_id>_hdd` in the same order, one lane (unlisted in lanes.tsv = lane A). `paper-queue-b` is disabled and stopped; `runs/queue.pause.B` stays. Lane A's runner was restarted with the lane code at 20:00 while idle. `gine2024_v_13_0_s42_20261206_hdd` started at 20:01.
+- `gine2024_v_13_1_s42_r3` finished at 19:45 (rc 0).
+- Timing is back to the HDD estimate: the queue ends around 2026-12-15/16.
+
+## Running / queued (checked 2026-12-08 20:05; job names now carry `_hdd`, see above)
 
 - **GPU queue (runs/QUEUE.md), in order:**
   1. `gine2024_v_13_1_s42_r3` (2024 GINE (b)), running since 03:42; on epoch 59 of 60 at 19:15 (about 16 min per epoch). Best validation AP 0.7282 at epoch 49; early stopping (patience 10) or the epoch cap ends it at about 19:30, then it is scored.
