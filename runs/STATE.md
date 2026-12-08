@@ -123,7 +123,17 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - 4 GPU jobs inserted after the tip seeds and before placement (queue backup `runs/gpu_queue.txt.bak-20261208-0840`).
 - **Draft Results report:** `reports/Results report.md` (provisional, seed 42).
 
-## Running / queued (checked 2026-12-08 19:20)
+## SSD cache copy (2026-12-08 evening)
+
+- **Why:** with the cache on the HDD the GNN jobs were disk-bound (GPU 10%, IO pressure ~60% full, about 16 MB/s of random reads). At 19:23 the author re-plugged the USB SSD; it now links at 5 Gbit/s (bus 2 port 3, UAS) and is auto-mounted at `/media/sempai/data` (ntfs3, uid 1000; `sdc1`, label "data"). The author's folders (`validation-model/pilot`, `validation-model/v2`) are untouched. `/mnt/ssd` is no longer mounted.
+- **Copy:** `scripts/copy_cache_ssd.py`, unit `cache-ssd-copy` (log `runs/logs/cache_ssd_copy.log`). It reads 514,950 files / 72.7 GB of `cache_v4/v1_fanout100_seed42` in inode order, hashes the bytes read from the HDD, writes to `/media/sempai/data/validation-model/cache_v4/v1_fanout100_seed42`, fsyncs, drops the page cache and re-reads the SSD file; the hashes must match. index.pkl is copied last. Listing and manifest: `/mnt/mydrive/validation-model/paper_run/cache_ssd/`. Report: `runs/checks/cache_ssd_copy.json`. Re-running resumes from the manifest. The HDD cache is only read.
+- **Configs:** tag `paper-run-2026-12-w3c` (vm-dev ece7f5b), worktree `../vm-run-w3c`: w3b plus `*_ssd.json` twins whose only change is `dataset.cache_dir` (`scripts/make_ssd_configs.py` asserts it). Code is identical to w3b (= w2 outside report/).
+- **Queue:** `scripts/queue_ssd.py --apply` skipped the 11 pending GNN jobs and appended `<run_id>_ssd` twins in the same order (backup `/mnt/mydrive/validation-model/paper_run/cache_ssd/gpu_queue.before_ssd_20261208.txt`). Every twin starts with a guard: the SSD is mounted, its index.pkl exists, and `runs/checks/cache_ssd.ok` exists. So after a reboot before the SSD is mounted (it auto-mounts only at the author's login) the jobs fail fast instead of building a cache on the root disk. Re-queue them after mounting.
+- **Identity (C38):** first job `ident_ssd_gine_v_12_0_20261208` re-scores GINE v_12_0 validation from the SSD with the w3c config and compares with the stored scores (atol 1e-5, |dAP| <= 1e-6, the stage-2 rule); only then does it write `runs/checks/cache_ssd.ok`.
+- **Pause:** `runs/queue.pause` was set at 19:26 so the copy has the HDD alone after `gine2024_v_13_1_s42_r3` ends. A shell watcher removes it when the copy report passes. If the copy fails, the queue stays paused: read the report, re-run the copy unit (it resumes), then remove the pause.
+- Root disk: 3.5 GB free (none of it is ours: ~/Downloads 147 GB, ~/.cache 6.3 GB). Watch it.
+
+## Running / queued (checked 2026-12-08 19:20; job names now carry `_ssd`, see above)
 
 - **GPU queue (runs/QUEUE.md), in order:**
   1. `gine2024_v_13_1_s42_r3` (2024 GINE (b)), running since 03:42; on epoch 59 of 60 at 19:15 (about 16 min per epoch). Best validation AP 0.7282 at epoch 49; early stopping (patience 10) or the epoch cap ends it at about 19:30, then it is scored.
