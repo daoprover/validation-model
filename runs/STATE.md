@@ -123,15 +123,16 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - 4 GPU jobs inserted after the tip seeds and before placement (queue backup `runs/gpu_queue.txt.bak-20261208-0840`).
 - **Draft Results report:** `reports/Results report.md` (provisional, seed 42).
 
-## Running / queued
+## Running / queued (checked 2026-12-08 19:20)
 
 - **GPU queue (runs/QUEUE.md), in order:**
-  1. `gine_v_12_2_s42` (GINE as-of, exact table), running since 16:17
-  2. `sage_ae_v_12_2_s42`
-  3. `gine2024_v_13_1_s42_r3` (resumes from epoch 6)
-  4. `gine2024_v_13_0_s42`
-  5. tip seeds: GINE / SAGE+AE s43, then s44
-  6. placement (i) and (ii)
+  1. `gine2024_v_13_1_s42_r3` (2024 GINE (b)), running since 03:42; on epoch 59 of 60 at 19:15 (about 16 min per epoch). Best validation AP 0.7282 at epoch 49; early stopping (patience 10) or the epoch cap ends it at about 19:30, then it is scored.
+  2. `gine2024_v_13_0_s42` (2024 GINE (a))
+  3. tip seeds: `gine_v_12_0_s43`, `sage_ae_v_12_0_s43`, `gine_v_12_0_s44`, `sage_ae_v_12_0_s44`
+  4. as-of seeds: `gine_asof_v_12_2_s43`, `sage_ae_asof_v_12_2_s43`, `gine_asof_v_12_2_s44`, `sage_ae_asof_v_12_2_s44` (`_20261208`)
+  5. placement (i) and (ii): `gine_v_14_0_s42`, `gine_v_14_1_s42`
+- **Timing:** the v_12_2 networks took 15 h (GINE) and 16 h (SAGE+AE) of GPU time. 8 seed networks ≈ 5 days, plus the 2024 GINE (a) and placement ≈ 2 days: the queue ends around 2026-12-15/16, not 12-13/14. Placement is the first item in the §10 cut order if time is short.
+- **Watchers:** in this shell `grep` is a wrapper function, so tab patterns never matched and the old shell watchers never fired. Use `command grep` or Python to read `runs/queue_status.tsv`. A few old status lines start with NUL bytes from the power cut; strip them when parsing.
 - **CPU (agents):**
   - None. W3 and W5 CPU work is done.
 
