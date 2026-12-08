@@ -116,6 +116,20 @@ The author asked for the meaning of seeds and the use of each data part to be ad
 | §7 new ^e1b | What a seed is and what it changes (weights, dropout, batch order; tree early-stopping holdout and feature subsets); data, cap and stacker folds fixed at 42 | `train_gat.py:109,125,210`; seed configs differ from seed 42 only in `training.seed` |
 | §7 ^e4 | Last sentence shortened to point to ^e1b | — |
 
+## Step 5: as-of networks, ladder and the fresh-address choice (2026-12-07 to 2026-12-08)
+
+| Step | What was run | Outcome | How it helps the paper |
+| --- | --- | --- | --- |
+| GINE as-of on the exact table | `gine_v_12_2_s42_20261206` (vm-run-w2@b50dd69); about 15 h of GPU, interrupted by a shutdown (18:31–22:42) and resumed from its checkpoint | Best epoch 32: validation AP 0.8406, test 0.8385 (tip GINE 0.8472) | Fills Table 13's pending GINE row; decision 0.4 carried out |
+| SAGE+AE as-of on the exact table | `sage_ae_v_12_2_s42_20261206`, 16 h | Best epoch 38: validation 0.8401, test 0.8435 (tip 0.8477) | Second as-of network for the ladder |
+| Ladder configs | `make_configs.py --gine-asof v12_2_exact --force` (only the 4 ensembles with the GINE as-of member changed; none had been evaluated); tag w3 | — | Provenance (C38) |
+| Ladder evaluation | `harness_ladder_group_oof_20261208` (47 min): 13 ensembles, 4 networks, 17 pre-registered pairs | Every as-of row is 0.003–0.007 below its tip mirror; published e_8_1 / e_7_0 / e_6_1 / e_6_0 reproduce exactly | Pre-registered comparison 0.5; stop rule 0.6 checked again |
+| Fresh-address choice | `report/select_fresh.py` (committed before the output) → `reports/decision_0_1.json` | e_8_6 best on validation (0.8562); e_8_4 and e_8_5 equivalent; **e_8_5 chosen** (fewest members). Test: 0.8545 [0.8386, 0.8691] vs e_8_1 0.8617 | The abstract's lead number (decision 0.1), chosen without test data (reviewer risk 2) |
+| As-of seeds queued | Seed configs (tag w3b, worktree vm-run-w3b); 4 GPU jobs after the tip seeds | — | Decision 0.2: n = 3 headline means |
+| Draft Results report | `reports/Results report.md` | Provisional seed-42 numbers; claims to change; contingencies | Lets the author start on §8.6, §10 and the abstract |
+
+**Deviation:** none. The ladder spec added descriptive pairs (each candidate vs e_8_1) besides the pre-registered ones; they do not enter the choice.
+
 ## Still open after step 1
 - Author gates listed in `paper_run/Run plan (executed).md` §11.
 - See `runs/STATE.md` for the queue and the next steps.

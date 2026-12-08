@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-06 ~17:30 (session 1, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-08 ~08:50 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -107,6 +107,22 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - USB SSD (`sdb1`, NTFS, author's files kept) is mounted at `/mnt/ssd` but links at USB 2.0 (480 Mbit/s, 44 MB/s), so it is not used. If it reaches 10 Gbit/s: copy cache_v4 to a new folder in one disk slot, verify it against the HDD, point only later GNN configs at it, and run an identity re-score. The HDD cache is never changed.
 - Root disk: 5.5 GB free.
 
+## Done on 2026-12-07/08
+
+- **GINE as-of v_12_2** (exact table): done 2026-12-07 11:36; best epoch 32; validation AP 0.8406, test 0.8385.
+- **SAGE+AE as-of v_12_2:** done 2026-12-08 03:42; best epoch 38; validation 0.8401, test 0.8435.
+- **Ladder configs:** GINE member = v_12_2. Tag `paper-run-2026-12-w3` (694240a), merged into main.
+- **Ladder harness run:** `harness_ladder_group_oof_20261208` (47 min) → `reports/results_ladder_group_oof*`, spec `reports/specs/ladder.json`.
+- **Decision 0.1:**
+  - rule committed before the output (vm-dev 0cc3945, `report/select_fresh.py`);
+  - output `reports/decision_0_1.json`;
+  - best out-of-fold validation AP: e_8_6 (0.8562); equivalent: e_8_4, e_8_5;
+  - **chosen: e_8_5** (7 members); same choice with components.
+  - Test, seed 42: e_8_5 0.8545 vs e_8_1 0.8617 (−0.0072 [−0.0097, −0.0048]).
+- **As-of seed configs:** tag `paper-run-2026-12-w3b` (dac857f), worktree `../vm-run-w3b`; code identical to w2 (only report scripts and configs differ).
+  - 4 GPU jobs inserted after the tip seeds and before placement (queue backup `runs/gpu_queue.txt.bak-20261208-0840`).
+- **Draft Results report:** `reports/Results report.md` (provisional, seed 42).
+
 ## Running / queued
 
 - **GPU queue (runs/QUEUE.md), in order:**
@@ -121,9 +137,8 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 
 ## Next
 
-- After v_12_2 and SAGE+AE v_12_2 are scored: run `make_configs.py --gine-asof v12_2_exact` (vm-dev), commit and tag, then evaluate the ladder e_8_3x, e_8_4, e_8_5, e_8_6 against mirrors e_9_3/4/5 and e_8_1 (harness, group_oof, Louvain).
-  - Select the fresh-address result (decisions 0.1 and 0.3).
-  - Then make seed configs for the selected as-of networks and queue them (as-of seeds rank equal to tip seeds).
+- When the 8 seed networks are scored: build e_8_1_s43/_s44 and e_8_5_s43/_s44 (`models/ensemble/ensemble_paper_e_8_5_s4?.json`), the seed-averaged rows and the n = 3 means.
+- Final harness run: ladder spec + seed ensembles + 2024 GINE + placement; add the pairs e_8_5 − e_6_1x and e_8_5 − e_6_1.
 - After the tip seeds: e_8_1_s43/_s44 (`models/ensemble/ensemble_v8_nc_replace_s43/44.json`), the seed-averaged row and n = 3 means.
 - At the end: Results report and Work report (§9).
 

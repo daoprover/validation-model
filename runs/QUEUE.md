@@ -1,4 +1,4 @@
-# GPU / disk-slot queue (updated 2026-12-06T16:17:33+02:00)
+# GPU / disk-slot queue (updated 2026-12-08T03:42:33+02:00)
 
 | # | run_id | class | workstream | purpose | status |
 | --- | --- | --- | --- | --- | --- |
@@ -14,9 +14,9 @@
 | 10 | score_gine_v_12_1_w2_r2_20261206 | gpu | W2.1/W2.2 | score v_12_1 (approx table) + reliance check (mean-replace rate/recv) (re-queued: the first attempt was blocked by the identity guard) | done |
 | 11 | score_exact_w2_20261206 | gpu | W2.3 | score v_12_1, GINE v_12_0, SAGE+AE v_12_0 on the exact table | done |
 | 12 | gine2024_v_13_1_s42_r2_20261206 | gpu | W4.1b | 2024 GINE (b): literal 2024 net, typed_chain tip, Adam 1e-4; train + score (re-queued: the first attempt was blocked by the identity guard) | failed |
-| 13 | gine_v_12_2_s42_20261206 | gpu | W2.3/0.4 | GINE as-of retrained on the exact table (decision 0.4 material: val AP 0.8469 -> 0.8405); train + score | **running** |
-| 14 | sage_ae_v_12_2_s42_20261206 | gpu | W2.4 | SAGE+AE as-of (exact table); train + score | queued |
-| 15 | gine2024_v_13_1_s42_r3_20261206 | gpu | W4.1b | 2024 GINE (b): literal 2024 net, typed_chain tip, Adam 1e-4; train + score (r3: preempted at epoch 6 so the as-of networks run first; resumes from last.pt) | queued |
+| 13 | gine_v_12_2_s42_20261206 | gpu | W2.3/0.4 | GINE as-of retrained on the exact table (decision 0.4 material: val AP 0.8469 -> 0.8405); train + score | done |
+| 14 | sage_ae_v_12_2_s42_20261206 | gpu | W2.4 | SAGE+AE as-of (exact table); train + score | done |
+| 15 | gine2024_v_13_1_s42_r3_20261206 | gpu | W4.1b | 2024 GINE (b): literal 2024 net, typed_chain tip, Adam 1e-4; train + score (r3: preempted at epoch 6 so the as-of networks run first; resumes from last.pt) | **running** |
 | 16 | gine2024_v_13_0_s42_20261206 | gpu | W4.1a | 2024 GINE (a): address projection, thesis features; train + score | queued |
 | 17 | gine_v_12_0_s43_20261206 | gpu | W3.1 | tip seed 43: gine v_12_0 (frozen code); train + score | queued |
 | 18 | sage_ae_v_12_0_s43_20261206 | gpu | W3.1 | tip seed 43: sage_ae v_12_0 (frozen code); train + score | queued |

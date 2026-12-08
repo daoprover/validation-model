@@ -1,0 +1,54 @@
+{
+  "rule": "(fixed 2026-12-08, before the ladder output existed):\n  1. Candidates: e_8_3x, e_8_4, e_8_5, e_8_6 (decision 0.1; e_8_3 on the approximate table is not eligible,\n     because the exact pass succeeded and C32 requires every headline as-of network on the exact table).\n  2. best = the candidate with the highest out-of-fold validation AP.\n  3. A candidate c is equivalent to best if the cluster-bootstrap 95% interval of AP(best) - AP(c) on validation\n     contains 0, or |AP(best) - AP(c)| <= 0.003 (C28).\n  4. Among best and its equivalents, keep the one with the fewest members; a tie on member count goes to the\n     higher out-of-fold validation AP.",
+  "source": "reports/results_ladder_group_oof.json",
+  "cluster": "louvain_id",
+  "best_by_oof": "e_8_6",
+  "equivalent_pool": [
+    "e_8_4",
+    "e_8_5",
+    "e_8_6"
+  ],
+  "chosen": "e_8_5",
+  "candidates": {
+    "e_8_3x": {
+      "valid_oof_ap": 0.852640575774688,
+      "members": 8,
+      "delta_vs_best": 0.0035830661747475734,
+      "ci95_vs_best": [
+        0.0016831315315289088,
+        0.005642511494087023
+      ],
+      "equivalent_to_best": false
+    },
+    "e_8_4": {
+      "valid_oof_ap": 0.8554023700616423,
+      "members": 9,
+      "delta_vs_best": 0.0008212718877932401,
+      "ci95_vs_best": [
+        -0.0005756900524585827,
+        0.00245350093468385
+      ],
+      "equivalent_to_best": true
+    },
+    "e_8_5": {
+      "valid_oof_ap": 0.8548042880112736,
+      "members": 7,
+      "delta_vs_best": 0.001419353938161949,
+      "ci95_vs_best": [
+        0.0005523572752304593,
+        0.0023680707620924446
+      ],
+      "equivalent_to_best": true
+    },
+    "e_8_6": {
+      "valid_oof_ap": 0.8562236419494356,
+      "members": 9,
+      "delta_vs_best": 0.0,
+      "ci95_vs_best": [
+        0.0,
+        0.0
+      ],
+      "equivalent_to_best": true
+    }
+  }
+}
