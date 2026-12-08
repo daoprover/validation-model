@@ -16,7 +16,7 @@
     {
       "name": "gine_nc_asof",
       "kind": "gnn",
-      "hyperparams": "models/gnn/gine/hyperparams_paper_v12_1_exact.json"
+      "hyperparams": "models/gnn/gine/hyperparams_paper_v12_2_exact.json"
     },
     {
       "name": "tabular_f3",
