@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-08 ~08:50 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-09 ~00:50 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -174,6 +174,11 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - 22:25 author chose to copy the old v2 cache too (332,390 files, 47.2 GB, ~3 h after pilot). Training paused at 22:01 (epoch-3 checkpoint) and restarts when `ntfs-extract` ends (watcher). Then: check the 2,999 backed-up v2 files against the recovered copies, rename `_orphans/27` -> `validation-model`, `_orphans/30` -> `validation-model/v2/cache/v1_fanout100_seed42`, report.
 
 - 22:36 **overnight chain** `scripts/ssd_overnight.sh` (unit `ssd-overnight`, log `runs/logs/ssd_overnight.log`), on the author's go-ahead ("recover the files, then mount the disk"): waits for `ntfs-extract`; checks the recovery report (0 errors, 0 read-back mismatches) and that the recovered v2 files equal the 2,999 pre-format backups (`runs/checks/ssd_recovery_v2_check.json`); renames `_orphans/27/pilot` -> `recovered/validation-model/pilot` and `_orphans/30` -> `recovered/validation-model/v2/cache/v1_fanout100_seed42`; needs the SSD writable (author: `sudo blockdev --setrw /dev/sdb /dev/sdb1`), mounts it (must be ext4 at /media/sempai/data), copies the HDD cache with read-back check (`paper_run/cache_ssd/manifest_ext4.tsv`, `runs/checks/cache_ssd_copy.json`), runs `scripts/queue_ssd2.py --apply` (12 `_ssd2` jobs, identity first; the `_hdd` twins skipped; `gine2024_v_13_0` resumes from its epoch-3 last.pt), removes both pauses, starts `paper-queue` and enables/starts `paper-queue-b` (two jobs at once). Any failed check: training resumes on the HDD, the SSD is left alone. The earlier pause watcher was replaced by this chain; `paper-queue` stays stopped until the chain ends.
+
+- **2026-12-09 00:32: the overnight chain stopped at check 2; training resumed on the HDD** (lane A: `gine2024_v_13_0_s42_20261206_hdd` from its epoch-3 last.pt; lane B off, `runs/queue.pause.B` kept). The SSD is **not mounted** and untouched (writable since the author's `blockdev --setrw`).
+  - Recovery finished 00:30: 418,321 files, 182.3 GB, 0 errors, 0 read-back mismatches, 85 flagged damaged (`recovery/recovered_report.json`). Nothing renamed yet (still `recovered/_orphans/27`, `_orphans/30`).
+  - Check 2 failed because its premise was wrong, not because data differ: of the 2,999 pre-format backup files, 56 are identical in the recovery, 0 differ, 2,943 were not recovered. Index check (`runs/checks/ssd_recovery_index_check.json`): the v2 cache index lists 369,640 graphs; 331,394 recovered, **38,246 lost** (their MFT records 4-37,471 were overwritten by mkfs, plus small inode-table ranges). The cache was written in name order and the backup copied the first names of the listing, so 2,943 of the lost are in the backup: **35,303 v2 graphs lost for good** (list `recovery/v2_lost_files.txt`). The pilot cache is complete (34,500/34,500 indexed).
+  - **Waiting for the author:** mounting the SSD and copying the training cache overwrites what is left of the NTFS data, so the lost v2 files could no longer be carved from it. Options: (a) accept the loss, then run steps 3-6 of `scripts/ssd_overnight.sh` (rename, mount, copy, `queue_ssd2.py --apply`, two lanes); (b) try carving the lost v2 `.pt` files first (unnamed data; matching them to index keys is uncertain). The v2 cache is an old v2/v3-config cache, not used by the paper run.
 
 ## Running / queued (checked 2026-12-08 20:05; job names now carry `_hdd`, see above)
 
