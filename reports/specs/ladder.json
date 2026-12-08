@@ -1,0 +1,163 @@
+{
+ "models": [
+  {
+   "id": "e_8_3x",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_8_3x.json"
+  },
+  {
+   "id": "e_8_4",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_8_4.json"
+  },
+  {
+   "id": "e_8_5",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_8_5.json"
+  },
+  {
+   "id": "e_8_6",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_8_6.json"
+  },
+  {
+   "id": "e_9_3",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_9_3.json"
+  },
+  {
+   "id": "e_9_4",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_9_4.json"
+  },
+  {
+   "id": "e_9_5",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_9_5.json"
+  },
+  {
+   "id": "e_6_1x",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_6_1x.json"
+  },
+  {
+   "id": "e_7_0a",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_paper_e_7_0a.json"
+  },
+  {
+   "id": "e_8_1",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v8_nc_replace.json"
+  },
+  {
+   "id": "e_7_0",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f5.json"
+  },
+  {
+   "id": "e_6_0",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f4.json"
+  },
+  {
+   "id": "e_6_1",
+   "kind": "ensemble",
+   "config": "models/ensemble/ensemble_v7_f4a.json"
+  },
+  {
+   "id": "gine_v_12_2",
+   "kind": "single",
+   "hyperparams": "models/gnn/gine/hyperparams_paper_v12_2_exact.json",
+   "member_kind": "gnn"
+  },
+  {
+   "id": "sage_ae_v_12_2",
+   "kind": "single",
+   "hyperparams": "models/gnn/encoder/hyperparams_v8_nc_asof_exact.json",
+   "member_kind": "gnn"
+  },
+  {
+   "id": "gine_v_12_0",
+   "kind": "single",
+   "hyperparams": "models/gnn/gine/hyperparams_v8_nc.json",
+   "member_kind": "gnn"
+  },
+  {
+   "id": "sage_ae_v_12_0",
+   "kind": "single",
+   "hyperparams": "models/gnn/encoder/hyperparams_v8_nc.json",
+   "member_kind": "gnn"
+  }
+ ],
+ "pairs": [
+  [
+   "e_8_3x",
+   "e_8_4"
+  ],
+  [
+   "e_8_3x",
+   "e_8_5"
+  ],
+  [
+   "e_8_3x",
+   "e_8_6"
+  ],
+  [
+   "e_8_4",
+   "e_8_5"
+  ],
+  [
+   "e_8_4",
+   "e_8_6"
+  ],
+  [
+   "e_8_5",
+   "e_8_6"
+  ],
+  [
+   "e_8_3x",
+   "e_9_3"
+  ],
+  [
+   "e_8_4",
+   "e_9_4"
+  ],
+  [
+   "e_8_5",
+   "e_9_5"
+  ],
+  [
+   "e_8_6",
+   "e_8_1"
+  ],
+  [
+   "e_6_1x",
+   "e_6_0"
+  ],
+  [
+   "e_7_0a",
+   "e_7_0"
+  ],
+  [
+   "e_8_3x",
+   "e_8_1"
+  ],
+  [
+   "e_8_4",
+   "e_8_1"
+  ],
+  [
+   "e_8_5",
+   "e_8_1"
+  ],
+  [
+   "gine_v_12_2",
+   "gine_v_12_0"
+  ],
+  [
+   "sage_ae_v_12_2",
+   "sage_ae_v_12_0"
+  ]
+ ]
+}
