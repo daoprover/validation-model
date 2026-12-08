@@ -154,6 +154,8 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - Backup: `scripts/backup_ssd.py copy`, unit `ssd-backup`, to `/mnt/mydrive/ssd_backup_20261208/files/` with a read-back hash check; manifest and `backup.json` beside it. Re-running resumes.
 - Format plan (author runs it, needs sudo), only after the backup passes and the author decides about `pilot/extras`: unmount, `mkfs.ext4 -L data -m 0 -E root_owner=1000:1000 /dev/sdc1`. The label "data" keeps the mount point `/media/sempai/data`, so the w3c `_ssd` configs work unchanged; then copy the cache again, identity check, re-queue the `_ssd` twins under new ids.
 
+- 20:21: the backup verified each file with its own fsync, too slow on the busy HDD; it now syncs and reads back in batches (1,000 files or 2 GB), unit `ssd-backup2`. Even so the read-back crawls while training saturates the HDD, so at 20:27 `runs/queue.pause` was set and a shell watcher stops `paper-queue` once `gine2024_v_13_0_s42_20261206_hdd` has written its epoch-0 `last.pt` (it resumes from there). When `backup.json` passes, the watcher removes the pause and starts `paper-queue` again; if not, the queue stays stopped. **Do not format the SSD until `backup.json` says passed.**
+
 ## Running / queued (checked 2026-12-08 20:05; job names now carry `_hdd`, see above)
 
 - **GPU queue (runs/QUEUE.md), in order:**

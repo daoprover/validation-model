@@ -66,7 +66,7 @@ def hash_file(path, drop=False):
     return digest.hexdigest()
 
 
-def copy_one(src, dst, mtime_ns):
+def copy_one(src, dst, mtime_ns, fsync=True):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     digest = hashlib.blake2b(digest_size=16)
     part = dst + ".part"
@@ -77,7 +77,8 @@ def copy_one(src, dst, mtime_ns):
             out.write(block)
             size += len(block)
         out.flush()
-        os.fsync(out.fileno())
+        if fsync:
+            os.fsync(out.fileno())
     os.utime(part, ns=(mtime_ns, mtime_ns))
     os.replace(part, dst)
     return size, digest.hexdigest()
@@ -109,27 +110,44 @@ def main(argv=None):
                 rel, size, digest = line.rstrip("\n").split("\t")
                 done[rel] = int(size)
         copied = failed = mismatches = 0
+        pending, pending_bytes = [], 0
+
+        def settle():
+            # One sync for the batch (dirty pages written), then each file is dropped from the page cache and
+            # read back from the disk; only matching files enter the manifest.
+            nonlocal copied, mismatches, pending_bytes
+            os.sync()
+            for rel_, dst_, written_, digest_, size_ in pending:
+                if hash_file(dst_, drop=True) != digest_ or written_ != size_:
+                    mismatches += 1
+                    problems.append({"path": rel_, "problem": "read-back hash or size differs"})
+                    os.replace(dst_, dst_ + ".bad")
+                    continue
+                manifest.write(f"{rel_}\t{written_}\t{digest_}\n")
+                copied += 1
+            manifest.flush()
+            pending.clear()
+            pending_bytes = 0
+
         with open(args.manifest, "a") as manifest:
             for n, (rel, size, mtime_ns) in enumerate(files, 1):
                 dst = os.path.join(args.dst, rel)
                 if done.get(rel) == size and os.path.exists(dst) and os.path.getsize(dst) == size:
                     continue
                 try:
-                    written, digest = copy_one(os.path.join(args.src, rel), dst, mtime_ns)
+                    written, digest = copy_one(os.path.join(args.src, rel), dst, mtime_ns, fsync=False)
                 except OSError as error:
                     failed += 1
                     problems.append({"path": rel, "problem": f"copy: {error.strerror}"})
                     continue
-                if hash_file(dst, drop=True) != digest or written != size:
-                    mismatches += 1
-                    problems.append({"path": rel, "problem": "read-back hash or size differs"})
-                    os.replace(dst, dst + ".bad")
-                    continue
-                manifest.write(f"{rel}\t{written}\t{digest}\n")
-                copied += 1
+                pending.append((rel, dst, written, digest, size))
+                pending_bytes += written
+                if len(pending) >= 1000 or pending_bytes >= 2 << 30:
+                    settle()
                 if n % 2000 == 0:
                     manifest.flush()
                     print(f"{n}/{len(files)} files, {failed} failed, {mismatches} mismatches, {time.time() - started:.0f} s", flush=True)
+            settle()
         in_manifest = set()
         for line in open(args.manifest):
             in_manifest.add(line.split("\t", 1)[0])
