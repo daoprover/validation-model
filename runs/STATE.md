@@ -146,6 +146,14 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - `gine2024_v_13_1_s42_r3` finished at 19:45 (rc 0).
 - Timing is back to the HDD estimate: the queue ends around 2026-12-15/16.
 
+### SSD reformat as ext4 (author's choice, 2026-12-08 ~20:10)
+
+- Before formatting, the author's files are backed up. A `du` on the SSD looped on `validation-model/pilot/extras` and filled the root disk with its output for a moment (output file removed at once; training unaffected). The SSD is now mounted **read-only** (`udisksctl`, 20:12).
+- `pilot/extras` (NTFS ino 0x3f3ed) has a damaged index: ntfs3 lists 13,762 entries it cannot stat (`ni_find_attr`), and scandir now fails with EINVAL. Unknown whether the damage predates today (the volume was "dirty" on 2026-12-07 morning) or came from ntfs3. Windows chkdsk may recover it; ask the author before formatting.
+- Inventory `/mnt/mydrive/ssd_backup_20261208/inventory.json`: 80,313 readable files, 132.2 GB (pilot 69,073 files / 131.2 GB, v2 11,238 / 0.97 GB, bootTel.dat, one $RECYCLE.BIN file); our cache copy and System Volume Information skipped.
+- Backup: `scripts/backup_ssd.py copy`, unit `ssd-backup`, to `/mnt/mydrive/ssd_backup_20261208/files/` with a read-back hash check; manifest and `backup.json` beside it. Re-running resumes.
+- Format plan (author runs it, needs sudo), only after the backup passes and the author decides about `pilot/extras`: unmount, `mkfs.ext4 -L data -m 0 -E root_owner=1000:1000 /dev/sdc1`. The label "data" keeps the mount point `/media/sempai/data`, so the w3c `_ssd` configs work unchanged; then copy the cache again, identity check, re-queue the `_ssd` twins under new ids.
+
 ## Running / queued (checked 2026-12-08 20:05; job names now carry `_hdd`, see above)
 
 - **GPU queue (runs/QUEUE.md), in order:**
