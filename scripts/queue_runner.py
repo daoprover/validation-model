@@ -14,6 +14,11 @@ The last status of a run_id wins. Terminal: done, failed, skipped. A job whose l
 (GNN training resumes from last.pt; scripts skip finished outputs).
 
 Control files: runs/queue.pause (do not start new jobs), runs/queue.skip.<run_id> (mark skipped).
+
+Lanes (2026-12-08): one runner per lane (env QUEUE_LANE, default A; unit paper-queue = A, paper-queue-b = B).
+runs/lanes.tsv maps run_id -> lane (tab-separated); unlisted jobs are lane A. A runner only starts or resumes
+jobs of its own lane, so two GNN jobs can share the GPU. Assign a job before it starts and never move a job
+while it is running. runs/queue.pause stops every lane; runs/queue.pause.<lane> stops one lane.
 Every start/end is appended to runs/RUNLOG.csv; runs/QUEUE.md shows the live queue.
 """
 import csv
@@ -37,6 +42,8 @@ DRIVE = "/mnt/mydrive"
 FIELDS = ["run_id", "class", "workstream", "purpose", "config", "seed", "outputs", "command"]
 RUNLOG_FIELDS = ["run_id", "workstream", "purpose", "config", "seed", "commit", "start", "end", "status", "outputs"]
 TERMINAL = {"done", "failed", "skipped"}
+LANE = os.environ.get("QUEUE_LANE", "A")
+LANES = RUNS / "lanes.tsv"
 
 child = None
 stopping = False
@@ -71,6 +78,20 @@ def read_status():
     return last
 
 
+def read_lanes():
+    lanes = {}
+    if LANES.exists():
+        for line in LANES.read_text().splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 2 and not line.startswith("#"):
+                lanes[parts[0].strip()] = parts[1].strip()
+    return lanes
+
+
+def paused():
+    return (RUNS / "queue.pause").exists() or (RUNS / f"queue.pause.{LANE}").exists()
+
+
 def set_status(run_id, status, detail=""):
     with STATUS.open("a") as f:
         f.write(f"{run_id}\t{status}\t{now()}\t{detail}\n")
@@ -103,16 +124,21 @@ def commit_of(job):
 
 
 def write_view(jobs, status, current=None):
-    lines = [f"# GPU / disk-slot queue (updated {now()})", "",
-             "| # | run_id | class | workstream | purpose | status |", "| --- | --- | --- | --- | --- | --- |"]
+    lanes = read_lanes()
+    lines = [f"# GPU / disk-slot queue (updated {now()} by lane {LANE})", "",
+             "| # | run_id | lane | class | workstream | purpose | status |",
+             "| --- | --- | --- | --- | --- | --- | --- |"]
     for i, j in enumerate(jobs, 1):
         s = status.get(j["run_id"], "queued")
-        if current and j["run_id"] == current:
+        if (current and j["run_id"] == current) or s == "running":
             s = "**running**"
-        lines.append(f"| {i} | {j['run_id']} | {j['class']} | {j['workstream']} | {j['purpose']} | {s} |")
+        lines.append(f"| {i} | {j['run_id']} | {lanes.get(j['run_id'], 'A')} | {j['class']} | {j['workstream']} | "
+                     f"{j['purpose']} | {s} |")
     if (RUNS / "queue.pause").exists():
         lines += ["", "**Paused** (runs/queue.pause exists): no new job starts."]
-    VIEW.write_text("\n".join(lines) + "\n")
+    temporary = VIEW.with_suffix(f".{LANE}.tmp")
+    temporary.write_text("\n".join(lines) + "\n")
+    os.replace(temporary, VIEW)
 
 
 def mounted():
@@ -134,7 +160,7 @@ def main():
     signal.signal(signal.SIGTERM, on_term)
     signal.signal(signal.SIGINT, on_term)
     LOGS.mkdir(parents=True, exist_ok=True)
-    print(f"[{now()}] queue runner started (pid {os.getpid()})", flush=True)
+    print(f"[{now()}] queue runner started (pid {os.getpid()}, lane {LANE})", flush=True)
     while not stopping:
         jobs, status = read_queue(), read_status()
         for j in jobs:
@@ -143,8 +169,9 @@ def main():
                 set_status(j["run_id"], "skipped", "skip file")
                 status[j["run_id"]] = "skipped"
         write_view(jobs, status)
-        pending = [j for j in jobs if status.get(j["run_id"]) not in TERMINAL]
-        if not pending or (RUNS / "queue.pause").exists() or not mounted():
+        lanes = read_lanes()
+        pending = [j for j in jobs if status.get(j["run_id"]) not in TERMINAL and lanes.get(j["run_id"], "A") == LANE]
+        if not pending or paused() or not mounted():
             if pending and not mounted():
                 print(f"[{now()}] {DRIVE} not mounted; waiting", flush=True)
             for _ in range(30):
