@@ -171,6 +171,8 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - Overwrite map `recovery/overwritten_clusters.txt` (503 ranges, 1.55 GiB): sb+gdt copies, group-0 reserved GDT and used blocks, initialised bitmaps, zeroed inode tables, the zeroed journal (checked). Backup reserved-GDT areas still hold NTFS records, so they are excluded (the first, conservative map is kept as `_v1_conservative`).
 - 21:38 extraction (unit `ntfs-extract`, log `recovery/extract.log`) to `/mnt/mydrive/ssd_backup_20261208/recovered/` (orphan dirs `_orphans/27`, `_orphans/30`; rename after checking), skipping files created after 2026-12-08 19:00 (our cache copy). Manifest `recovery/recovered_manifest.tsv`, report `recovery/recovered_report.json` (damaged = overlaps the map). With training on the HDD it ran at ~0.25 MB/s, so at ~21:50 `runs/queue.pause` was set and a shell watcher stops `paper-queue` after the next epoch checkpoint of `gine2024_v_13_0_s42_20261206_hdd` and starts it again (removing the pause) when the extraction ends.
 
+- 22:25 author chose to copy the old v2 cache too (332,390 files, 47.2 GB, ~3 h after pilot). Training paused at 22:01 (epoch-3 checkpoint) and restarts when `ntfs-extract` ends (watcher). Then: check the 2,999 backed-up v2 files against the recovered copies, rename `_orphans/27` -> `validation-model`, `_orphans/30` -> `validation-model/v2/cache/v1_fanout100_seed42`, report.
+
 ## Running / queued (checked 2026-12-08 20:05; job names now carry `_hdd`, see above)
 
 - **GPU queue (runs/QUEUE.md), in order:**
