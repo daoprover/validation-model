@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-09 ~10:25 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-09 ~19:50 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -186,6 +186,9 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - Cleanup still needing sudo (ask the author): stale `/dev/mapper/ssd_ntfs_ro` and its loop device.
 
 ## Running / queued (2026-12-09 10:20, two lanes, cache on the SSD)
+
+- **19:45 update.** Done on the SSD: `gine2024_v_13_0_s42_20261206_ssd2` (10:50, best val AP 0.5981), `gine_asof_v_12_2_s43` (val AP 0.8422), `sage_ae_asof_v_12_2_s43` (0.8479, epoch 55), `gine_asof_v_12_2_s44` (0.8435); scores in `/mnt/mydrive/validation-model/paper_run/rescore/`. Running: `sage_ae_asof_v_12_2_s44_20261208_ssd2` (lane B, epoch 36 at 19:42).
+- **The four tip seeds `_ssd2` failed with CUDA OOM** (10:50-11:34): an as-of network holds ~7.8-8.4 GB, a tip network ~2 GB, the desktop ~1.3 GB, on 11.6 GB. Re-queued as `_ssd3` in lane A (`scripts/queue_ssd3.py`), held by `runs/queue.pause.A`; unit `unpause-a` removes it when `sage_ae_asof_v_12_2_s44` ends. Then lane A runs the tip seeds and lane B the two placement networks (~2 GB each). **Do not pair an as-of network with any other job.**
 
 - Units `paper-queue` (lane A) and `paper-queue-b` (lane B, `QUEUE_LANE=B`, waits for `runs/checks/cache_ssd.ok`); `runs/lanes.tsv` maps jobs to lane B; `runs/queue.pause` stops both, `runs/queue.pause.B` only lane B. Job ids end in `_ssd2`; their `_hdd` and `_ssd` twins are skipped.
 - Lane A: `gine2024_v_13_0_s42_20261206_ssd2` (resumed at epoch 28) -> tip seeds `gine_v_12_0_s43`, `sage_ae_v_12_0_s43`, `gine_v_12_0_s44`, `sage_ae_v_12_0_s44`.
