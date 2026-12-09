@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-09 ~00:50 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-09 ~10:25 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -180,7 +180,19 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - Check 2 failed because its premise was wrong, not because data differ: of the 2,999 pre-format backup files, 56 are identical in the recovery, 0 differ, 2,943 were not recovered. Index check (`runs/checks/ssd_recovery_index_check.json`): the v2 cache index lists 369,640 graphs; 331,394 recovered, **38,246 lost** (their MFT records 4-37,471 were overwritten by mkfs, plus small inode-table ranges). The cache was written in name order and the backup copied the first names of the listing, so 2,943 of the lost are in the backup: **35,303 v2 graphs lost for good** (list `recovery/v2_lost_files.txt`). The pilot cache is complete (34,500/34,500 indexed).
   - **Waiting for the author:** mounting the SSD and copying the training cache overwrites what is left of the NTFS data, so the lost v2 files could no longer be carved from it. Options: (a) accept the loss, then run steps 3-6 of `scripts/ssd_overnight.sh` (rename, mount, copy, `queue_ssd2.py --apply`, two lanes); (b) try carving the lost v2 `.pt` files first (unnamed data; matching them to index keys is uncertain). The v2 cache is an old v2/v3-config cache, not used by the paper run.
 
-## Running / queued (checked 2026-12-08 20:05; job names now carry `_hdd`, see above)
+- **2026-12-09 morning, author: "Yes, use the SSD"** (accepts the v2 loss). `scripts/ssd_resume.sh` (steps 3-6 of the overnight chain, unit `ssd-resume`, log `runs/logs/ssd_resume.log`): lane A stopped after the 09:08 epoch-27 checkpoint; folders renamed to `recovered/validation-model/pilot` and `recovered/validation-model/v2/cache/v1_fanout100_seed42` (`_orphans/11`, `_orphans/27` remain: $RmMetadata and the empty rest of #27); SSD mounted (ext4, `/media/sempai/data`); cache copied 514,950 files, 0 missing, 0 read-back mismatches, 3,871 s (`runs/checks/cache_ssd_copy.json`; slowed until ~10:00 by a Nautilus zip of `/mnt/mydrive/validation-model`, which the author stopped; the partial `/mnt/mydrive/validation-model.zip`, 132 GB, is the author's and was left alone); `queue_ssd2.py --apply`; both lanes started 10:13.
+  - Identity check `ident_ssd2_gine_v_12_0_20261208`: WITHIN_TOLERANCE, max |diff| 1.16e-6, |dAP| 7.7e-8; `runs/checks/cache_ssd.ok` 10:15.
+  - Speed from the SSD with two jobs at once: GINE 2024 (a) 49 steps/s (HDD 7.2), as-of GINE s43 17.6 steps/s; GPU ~55 %, 9.1 GB used; SSD ~36 % busy, HDD idle.
+  - Cleanup still needing sudo (ask the author): stale `/dev/mapper/ssd_ntfs_ro` and its loop device.
+
+## Running / queued (2026-12-09 10:20, two lanes, cache on the SSD)
+
+- Units `paper-queue` (lane A) and `paper-queue-b` (lane B, `QUEUE_LANE=B`, waits for `runs/checks/cache_ssd.ok`); `runs/lanes.tsv` maps jobs to lane B; `runs/queue.pause` stops both, `runs/queue.pause.B` only lane B. Job ids end in `_ssd2`; their `_hdd` and `_ssd` twins are skipped.
+- Lane A: `gine2024_v_13_0_s42_20261206_ssd2` (resumed at epoch 28) -> tip seeds `gine_v_12_0_s43`, `sage_ae_v_12_0_s43`, `gine_v_12_0_s44`, `sage_ae_v_12_0_s44`.
+- Lane B: as-of seeds `gine_asof_v_12_2_s43`, `sage_ae_asof_v_12_2_s43`, `gine_asof_v_12_2_s44`, `sage_ae_asof_v_12_2_s44` -> placement `gine_v_14_0_s42`, `gine_v_14_1_s42`.
+- The SSD must stay plugged in and mounted; the jobs' guard fails (job marked failed) if `/media/sempai/data` is missing. After a reboot udisks does not mount it by itself: `udisksctl mount -b /dev/sdX1` first (check the model is "USB4 SSD DEVICE").
+
+## Superseded queue notes (2026-12-08 20:05, HDD)
 
 - **GPU queue (runs/QUEUE.md), in order:**
   1. `gine2024_v_13_1_s42_r3` (2024 GINE (b)), running since 03:42; on epoch 59 of 60 at 19:15 (about 16 min per epoch). Best validation AP 0.7282 at epoch 49; early stopping (patience 10) or the epoch cap ends it at about 19:30, then it is scored.
