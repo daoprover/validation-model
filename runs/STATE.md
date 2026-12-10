@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-10 ~08:55 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-10 ~10:30 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -17,6 +17,7 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 | `../vm-frozen` | tag `paper-baseline-2026-12` (531a763) | published training code |
 | `../vm-run-w1b` | tag `paper-run-2026-12-w1b` (275f281) | harness + meta pass |
 | `../vm-run-w2` | tag `paper-run-2026-12-w2` (b50dd69) | batch 2: as-of transforms and exact pass, 2024 GINE, LR/RF, seed tools |
+| `../vm-dev` tag `paper-run-2026-12-w3d` | eea2670 | `report/seed_means.py` (n = 3 means) |
 | `../vm-dev` | branch `paper-run-dev` | development; commit and tag before any run uses it (C38) |
 
    Jobs run with the main repo as working directory and call a tree's files by absolute path.
@@ -185,6 +186,14 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - Speed from the SSD with two jobs at once: GINE 2024 (a) 49 steps/s (HDD 7.2), as-of GINE s43 17.6 steps/s; GPU ~55 %, 9.1 GB used; SSD ~36 % busy, HDD idle.
   - Cleanup still needing sudo (ask the author): stale `/dev/mapper/ssd_ntfs_ro` and its loop device.
 
+## Final harness run (2026-12-10, done)
+
+- `harness_final_group_oof_20261210` (08:50-10:25, vm-run-w3c, spec `reports/specs/final.json`, 35 models, 35 pairs, group-OOF stacker, Louvain cluster bootstrap n_boot 1000 seed 20261205): `reports/results_final_group_oof{.json,_metrics.csv,_bootstrap.csv}`, artifacts `/mnt/mydrive/validation-model/paper_run/revalidate/final_group_oof`.
+- **Headline check passed:** all 17 models shared with the 8 December ladder run are identical (largest absolute difference 0). e_8_1 test AP 0.86171 / AUC 0.95548, e_8_5 test AP 0.85448 / AUC 0.95360, as before.
+- n = 3 means (`reports/seed_means.json`, vm-dev tag w3d), test AP mean ± SD: e_8_1 0.8624 ± 0.0011 (AUC 0.9556 ± 0.0005); e_8_5 0.8537 ± 0.0020 (AUC 0.9527 ± 0.0013); GINE v_12_0 0.8445 ± 0.0048; SAGE+AE v_12_0 0.8511 ± 0.0030; GINE v_12_2 0.8384 ± 0.0001; SAGE+AE v_12_2 0.8410 ± 0.0064. Paired e_8_5 − e_8_1: test −0.0086 ± 0.0016, valid −0.0089 ± 0.0011.
+- Seed-averaged rows (secondary): e_8_1 test AP 0.8641 / AUC 0.9563; e_8_5 0.8559 / 0.9536.
+- Other rows (test AP): placement (i) 0.8149, (ii) 0.8255 (vs GINE v_12_0 −0.0323 / −0.0217); 2024 GINE (a) 0.5954, (b) 0.7158; e_8_5 − e_6_1x +0.0150 [+0.0127, +0.0175], e_8_5 − e_6_1 +0.0188.
+
 ## Running / queued (2026-12-09 10:20, two lanes, cache on the SSD)
 
 - **2026-12-10 08:43: the GPU queue is empty; every queued network is done and scored** (scores_valid/test.npz in each run dir). Best val AP (epoch): tip seeds GINE s43 0.8486 (44), SAGE+AE s43 0.8503 (45), GINE s44 0.8494 (28), SAGE+AE s44 0.8527 (54); as-of SAGE+AE s44 0.8394 (28); placement (i) `v_14_0` 0.8142 (32), placement (ii) `v_14_1` 0.8270 (32). No further OOM. Next: the CPU steps under "Next" (seed ensembles, n = 3 means, final harness run), then the data-release gate and the reports.
@@ -212,10 +221,10 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 
 ## Next
 
-- When the 8 seed networks are scored: build e_8_1_s43/_s44 and e_8_5_s43/_s44 (`models/ensemble/ensemble_paper_e_8_5_s4?.json`), the seed-averaged rows and the n = 3 means.
-- Final harness run: ladder spec + seed ensembles + 2024 GINE + placement; add the pairs e_8_5 − e_6_1x and e_8_5 − e_6_1.
-- After the tip seeds: e_8_1_s43/_s44 (`models/ensemble/ensemble_v8_nc_replace_s43/44.json`), the seed-averaged row and n = 3 means.
-- At the end: Results report and Work report (§9).
+- Training and scoring are finished; the GPU queue is empty.
+- Ask the author for the data-release decision (§11 gate), then write the Results report and the Work report (§9). The Work report must cover the overlapped runs, the SSD format and recovery (35,303 v2 graphs lost), and the OOM re-queue.
+- Kaggle upload: undecided (author).
+- Sudo cleanup (ask the author): stale `/dev/mapper/ssd_ntfs_ro` and its loop device.
 
 ## Blocked / waiting
 
