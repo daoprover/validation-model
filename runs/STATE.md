@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-09 ~19:50 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-10 ~08:55 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -186,6 +186,8 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
   - Cleanup still needing sudo (ask the author): stale `/dev/mapper/ssd_ntfs_ro` and its loop device.
 
 ## Running / queued (2026-12-09 10:20, two lanes, cache on the SSD)
+
+- **2026-12-10 08:43: the GPU queue is empty; every queued network is done and scored** (scores_valid/test.npz in each run dir). Best val AP (epoch): tip seeds GINE s43 0.8486 (44), SAGE+AE s43 0.8503 (45), GINE s44 0.8494 (28), SAGE+AE s44 0.8527 (54); as-of SAGE+AE s44 0.8394 (28); placement (i) `v_14_0` 0.8142 (32), placement (ii) `v_14_1` 0.8270 (32). No further OOM. Next: the CPU steps under "Next" (seed ensembles, n = 3 means, final harness run), then the data-release gate and the reports.
 
 - **19:45 update.** Done on the SSD: `gine2024_v_13_0_s42_20261206_ssd2` (10:50, best val AP 0.5981), `gine_asof_v_12_2_s43` (val AP 0.8422), `sage_ae_asof_v_12_2_s43` (0.8479, epoch 55), `gine_asof_v_12_2_s44` (0.8435); scores in `/mnt/mydrive/validation-model/paper_run/rescore/`. Running: `sage_ae_asof_v_12_2_s44_20261208_ssd2` (lane B, epoch 36 at 19:42).
 - **The four tip seeds `_ssd2` failed with CUDA OOM** (10:50-11:34): an as-of network holds ~7.8-8.4 GB, a tip network ~2 GB, the desktop ~1.3 GB, on 11.6 GB. Re-queued as `_ssd3` in lane A (`scripts/queue_ssd3.py`), held by `runs/queue.pause.A`; unit `unpause-a` removes it when `sage_ae_asof_v_12_2_s44` ends. Then lane A runs the tip seeds and lane B the two placement networks (~2 GB each). **Do not pair an as-of network with any other job.**
