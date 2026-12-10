@@ -222,6 +222,7 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 ## Next
 
 - Training and scoring are finished; the GPU queue is empty.
+- Final reports written as new files: `reports/Results report (final).md`, `reports/Work report (final).md` (drafts kept). Open: data release, and whether to retrain cleanly the three tip seeds that resumed from checkpoints written while out-of-memory batches were skipped (GINE s43/s44, SAGE+AE s44; Work report deviation 3).
 - Ask the author for the data-release decision (§11 gate), then write the Results report and the Work report (§9). The Work report must cover the overlapped runs, the SSD format and recovery (35,303 v2 graphs lost), and the OOM re-queue.
 - Kaggle upload: undecided (author).
 - Sudo cleanup (ask the author): stale `/dev/mapper/ssd_ntfs_ro` and its loop device.
