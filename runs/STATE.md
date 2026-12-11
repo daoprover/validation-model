@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-10 ~10:30 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-11 ~10:40 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -194,6 +194,14 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - Seed-averaged rows (secondary): e_8_1 test AP 0.8641 / AUC 0.9563; e_8_5 0.8559 / 0.9536.
 - Other rows (test AP): placement (i) 0.8149, (ii) 0.8255 (vs GINE v_12_0 −0.0323 / −0.0217); 2024 GINE (a) 0.5954, (b) 0.7158; e_8_5 − e_6_1x +0.0150 [+0.0127, +0.0175], e_8_5 − e_6_1 +0.0188.
 
+## Clean tip-seed retrains (2026-12-11, running)
+
+- **Why:** the `_ssd3` tip seeds GINE v_12_0 s43/s44 and SAGE+AE v_12_0 s44 resumed from last.pt files written by the `_ssd2` attempts while CUDA-OOM batches were skipped (GINE s43 epochs 0-1, GINE s44 epochs 0-4, SAGE+AE s44 epoch 0; Work report (final) deviation 3). Author, 2026-12-11: "Yes, retrain them".
+- **Configs:** vm-dev fe32648, tag `paper-run-2026-12-w3e`, worktree `/home/sempai/Projects/vm-run-w3e`, merged into this branch (a6388de). New run dirs `data/models/v8/gine/v_12_0_s43c`, `.../gine/v_12_0_s44c`, `.../sage_autoencoder/v_12_0_s44c`; only `meta.version` and `testing.model_path` differ from the `_ssd` configs. The old run dirs are untouched.
+- **GPU jobs** (`scripts/queue_clean.py`): `gine_v_12_0_s43c_20261211` (lane A) and `gine_v_12_0_s44c_20261211` (lane B) started 10:10; `sage_ae_v_12_0_s44c_20261211` follows in lane A. Each job fails before scoring unless every epoch has `skipped_batches == 0` (`scripts/check_no_skipped.py`). Two GINE tip networks together peak at ~11.4 GB of 12.3 GB reserved; watch the logs for "out of memory".
+- **After them:** unit `after-clean` (`scripts/after_clean.sh`, log `runs/logs/after_clean.log`) waits for all three to be done, then runs `runs/cpu_jobs/final_clean_20261211.tsv`: `seedmean_e_8_1c` (-> `data/models/v8/seedmean/ensemble_e_8_1c_seedmean.json`), `harness_final_clean_group_oof` (spec `reports/specs/final_clean.json` = final.json with the clean seeds; out `reports/results_final_clean_group_oof*`), `seed_means_final_clean` (-> `reports/seed_means_clean.json`). It runs nothing if a retrain fails. If the unit is gone (reboot), run `scripts/cpu_batch.py runs/cpu_jobs/final_clean_20261211.tsv` by hand once the three are done.
+- **Then:** check that every model not touched by the retrain is identical to `reports/results_final_group_oof.json`, and update both final reports (e_8_1 seed rows and means, tip-network means, seed-averaged e_8_1, paired differences; drop the caveat).
+
 ## Running / queued (2026-12-09 10:20, two lanes, cache on the SSD)
 
 - **2026-12-10 08:43: the GPU queue is empty; every queued network is done and scored** (scores_valid/test.npz in each run dir). Best val AP (epoch): tip seeds GINE s43 0.8486 (44), SAGE+AE s43 0.8503 (45), GINE s44 0.8494 (28), SAGE+AE s44 0.8527 (54); as-of SAGE+AE s44 0.8394 (28); placement (i) `v_14_0` 0.8142 (32), placement (ii) `v_14_1` 0.8270 (32). No further OOM. Next: the CPU steps under "Next" (seed ensembles, n = 3 means, final harness run), then the data-release gate and the reports.
@@ -221,7 +229,7 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 
 ## Next
 
-- Training and scoring are finished; the GPU queue is empty.
+- Clean retrains of three tip seeds running (section above); then the clean harness run and the report update.
 - Final reports written as new files: `reports/Results report (final).md`, `reports/Work report (final).md` (drafts kept). Open: data release, and whether to retrain cleanly the three tip seeds that resumed from checkpoints written while out-of-memory batches were skipped (GINE s43/s44, SAGE+AE s44; Work report deviation 3).
 - Ask the author for the data-release decision (§11 gate), then write the Results report and the Work report (§9). The Work report must cover the overlapped runs, the SSD format and recovery (35,303 v2 graphs lost), and the OOM re-queue.
 - Kaggle upload: undecided (author).
