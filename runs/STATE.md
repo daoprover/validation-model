@@ -1,6 +1,6 @@
 # Run state — paper re-validation
 
-Updated: 2026-12-11 ~10:40 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
+Updated: 2026-12-12 ~01:20 (session 2, orchestrator). Plan: `paper_run/Run plan (executed).md` (v1.1, C1–C40).
 Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept all defaults", 2026-12-05). Live queue: `runs/QUEUE.md`.
 
 ## How to continue (any new session)
@@ -194,12 +194,14 @@ Decisions: `runs/DECISIONS.md`, including the author's clarifications ("Accept a
 - Seed-averaged rows (secondary): e_8_1 test AP 0.8641 / AUC 0.9563; e_8_5 0.8559 / 0.9536.
 - Other rows (test AP): placement (i) 0.8149, (ii) 0.8255 (vs GINE v_12_0 −0.0323 / −0.0217); 2024 GINE (a) 0.5954, (b) 0.7158; e_8_5 − e_6_1x +0.0150 [+0.0127, +0.0175], e_8_5 − e_6_1 +0.0188.
 
-## Clean tip-seed retrains (2026-12-11, running)
+## Clean tip-seed retrains (2026-12-11, networks done; harness running)
 
 - **Why:** the `_ssd3` tip seeds GINE v_12_0 s43/s44 and SAGE+AE v_12_0 s44 resumed from last.pt files written by the `_ssd2` attempts while CUDA-OOM batches were skipped (GINE s43 epochs 0-1, GINE s44 epochs 0-4, SAGE+AE s44 epoch 0; Work report (final) deviation 3). Author, 2026-12-11: "Yes, retrain them".
 - **Configs:** vm-dev fe32648, tag `paper-run-2026-12-w3e`, worktree `/home/sempai/Projects/vm-run-w3e`, merged into this branch (a6388de). New run dirs `data/models/v8/gine/v_12_0_s43c`, `.../gine/v_12_0_s44c`, `.../sage_autoencoder/v_12_0_s44c`; only `meta.version` and `testing.model_path` differ from the `_ssd` configs. The old run dirs are untouched.
 - **GPU jobs** (`scripts/queue_clean.py`): `gine_v_12_0_s43c_20261211` (lane A) and `gine_v_12_0_s44c_20261211` (lane B) started 10:10; `sage_ae_v_12_0_s44c_20261211` follows in lane A. Each job fails before scoring unless every epoch has `skipped_batches == 0` (`scripts/check_no_skipped.py`). Two GINE tip networks together peak at ~11.4 GB of 12.3 GB reserved; watch the logs for "out of memory".
 - **After them:** unit `after-clean` (`scripts/after_clean.sh`, log `runs/logs/after_clean.log`) waits for all three to be done, then runs `runs/cpu_jobs/final_clean_20261211.tsv`: `seedmean_e_8_1c` (-> `data/models/v8/seedmean/ensemble_e_8_1c_seedmean.json`), `harness_final_clean_group_oof` (spec `reports/specs/final_clean.json` = final.json with the clean seeds; out `reports/results_final_clean_group_oof*`), `seed_means_final_clean` (-> `reports/seed_means_clean.json`). It runs nothing if a retrain fails. If the unit is gone (reboot), run `scripts/cpu_batch.py runs/cpu_jobs/final_clean_20261211.tsv` by hand once the three are done.
+- **2026-12-11 results:** all three retrains done, every epoch with 0 skipped batches: GINE s43c done 14:19 (47 epochs, best epoch 36), GINE s44c 14:57 (55, best 44), SAGE+AE s44c 17:11 (57, best 46). `seedmean_e_8_1c` done 17:12. The harness job failed at once (rc 2): its command had `--artifact` without a folder because I built the job line from a truncated printout; seed means failed after it (no input).
+- **2026-12-12 01:17, r2:** unit `after-clean-r2` (`scripts/after_clean_r2.sh`, log `runs/logs/after_clean_r2.log`) runs `runs/cpu_jobs/final_clean_r2_20261212.tsv` (harness with `--artifacts .../paper_run/revalidate/final_clean_group_oof`, then seed means), then refreshes the Hugging Face backup (`upload_checkpoints.sh`) and verifies it (`runs/checks/hf_upload_20261212/`). Ends with `HF_VERIFIED` in the log.
 - **Then:** check that every model not touched by the retrain is identical to `reports/results_final_group_oof.json`, and update both final reports (e_8_1 seed rows and means, tip-network means, seed-averaged e_8_1, paired differences; drop the caveat).
 
 ## Running / queued (2026-12-09 10:20, two lanes, cache on the SSD)
