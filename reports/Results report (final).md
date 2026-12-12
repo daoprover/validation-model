@@ -1,17 +1,18 @@
 # Results report: paper re-validation run (final)
 
-**Final, 2026-12-10.** This replaces the provisional seed-42 draft (`reports/Results report.md`, 2026-12-08, kept as it was). All training and scoring of the plan is done. One author gate is still open: the **data-release decision** (section 10). Everything in this report is final except the wording that depends on that decision.
+**Final, 2026-12-10; seed numbers updated 2026-12-12 with clean retrains of three tip-seed networks.** This replaces the provisional seed-42 draft (`reports/Results report.md`, 2026-12-08, kept as it was). All training and scoring of the plan is done. One author gate is still open: the **data-release decision** (section 10). Everything in this report is final except the wording that depends on that decision.
 
 - Paper text these numbers refer to: `reports/paper_snapshot.md` (SHA-256 `e24f885d…3b48`).
 - Decisions: `runs/DECISIONS.md`. Run log: `runs/RUNLOG.csv`. Step-by-step account: `reports/Work report (final).md`.
 - Final harness run: `harness_final_group_oof_20261210` (code tag `paper-run-2026-12-w3c`), spec `reports/specs/final.json` (35 models, 35 pairs), output `reports/results_final_group_oof{.json,_metrics.csv,_bootstrap.csv}`.
-- Seed means: `reports/seed_means.json` (`report/seed_means.py`, tag `paper-run-2026-12-w3d`).
+- Clean-seed harness run (the numbers in this report wherever seeds 43/44 of e_8_1 or of the tip networks enter): `harness_final_clean_group_oof_r2_20261212` (tag `paper-run-2026-12-w3e`), spec `reports/specs/final_clean.json` (final.json with the three retrained networks), output `reports/results_final_clean_group_oof{.json,_metrics.csv,_bootstrap.csv}`.
+- Seed means: `reports/seed_means_clean.json` (`report/seed_means.py`). The superseded means with the three resumed networks: `reports/seed_means.json`.
 
 Every metric is on the 43,800 test graphs (6,362 anomalies) of split_v4, unless a row says validation.
 
 **Seeds (decision 0.2).** Headline numbers are means ± sample SD over seeds 42/43/44 (n = 3). A seed changes network weights, dropout and batch order, and the trees' early-stopping holdout and feature subsets; data, split, cap and stacker folds stay fixed. The seed-averaged ensemble (member logits averaged over the three seeds) is a secondary row and does not replace the mean.
 
-**Caveat on three tip-seed networks.** GINE tip s43 and s44 and SAGE+AE tip s44 resumed from checkpoints of a failed first attempt in which 21–76% of the batches of their first 1–5 epochs had been skipped (out of GPU memory; Work report, deviation 3). All later epochs used every batch, and their scores sit inside the range of the clean runs, but they are not clean seed replicates. They enter the n = 3 means of e_8_1 and of the tip networks; the fresh-address result (e_8_5) and all as-of networks are unaffected. A clean retrain is an author decision (section 10).
+**Three tip-seed networks retrained.** GINE tip s43 and s44 and SAGE+AE tip s44 had first resumed from checkpoints of a failed attempt in which 21–76% of the batches of their first 1–5 epochs had been skipped (out of GPU memory; Work report, deviation 3). They were retrained from scratch on 2026-12-11 (every epoch used every batch) and replace the resumed runs everywhere in this report. This moved the e_8_1 mean by +0.0004 test AP and the tip-network means by +0.0042 (GINE) and −0.0016 (SAGE+AE). The fresh-address result (e_8_5), the as-of networks and every seed-42 number are unchanged.
 
 **Intervals.** 95% intervals from a paired bootstrap with 1,000 draws, the same draws for every model.
 - **Primary:** Louvain groups recomputed per split ("Louvain").
@@ -29,40 +30,40 @@ Intervals belong to single runs (one seed). The seed means carry an SD over thre
 | Result | Ensemble | Members | Test AP | ROC AUC | Era-neutral AP | AP without Cerber/Locky | Macro family AP | No-overlap AP |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Fresh-address** (as-of statistics) | **e_8_5** | 7 | **0.8537 ± 0.0020** | **0.9527 ± 0.0013** | 0.8333 ± 0.0029 | 0.7239 ± 0.0033 | 0.2021 ± 0.0007 | 0.8599 ± 0.0023 |
-| **Retrospective** (tip statistics) | e_8_1 | 9 | **0.8624 ± 0.0011** | **0.9556 ± 0.0005** | 0.8450 ± 0.0004 | 0.7399 ± 0.0021 | 0.2155 ± 0.0071 | 0.8660 ± 0.0022 |
+| **Retrospective** (tip statistics) | e_8_1 | 9 | **0.8628 ± 0.0012** | **0.9559 ± 0.0005** | 0.8453 ± 0.0012 | 0.7405 ± 0.0025 | 0.2152 ± 0.0064 | 0.8672 ± 0.0012 |
 
 Per seed (test AP / ROC AUC; validation AP out of fold):
 
 | Result | Seed 42 | Seed 43 | Seed 44 | Validation AP (42 / 43 / 44) |
 | --- | --- | --- | --- | --- |
 | e_8_5 | 0.8545 / 0.9536 | 0.8552 / 0.9534 | 0.8514 / 0.9513 | 0.8548 / 0.8571 / 0.8554 |
-| e_8_1 | 0.8617 / 0.9555 | 0.8636 / 0.9562 | 0.8617 / 0.9552 | 0.8646 / 0.8647 / 0.8646 |
+| e_8_1 | 0.8617 / 0.9555 | 0.8627 / 0.9558 | 0.8640 / 0.9565 | 0.8646 / 0.8664 / 0.8646 |
 
 Operating point (mean ± SD over seeds):
 
 | Result | Precision | Recall | False-alarm rate | Anomalies caught at 300 false alarms | Brier | ECE |
 | --- | --- | --- | --- | --- | --- | --- |
 | e_8_5 | 0.912 ± 0.016 | 0.604 ± 0.018 | 1.00% ± 0.22 | 3,738 ± 27 | 0.0486 | 0.0027 |
-| e_8_1 | 0.927 ± 0.014 | 0.603 ± 0.015 | 0.82% ± 0.19 | 3,834 ± 30 | 0.0469 | 0.0036 |
+| e_8_1 | 0.913 ± 0.003 | 0.621 ± 0.005 | 1.00% ± 0.04 | 3,835 ± 26 | 0.0468 | 0.0031 |
 
-The threshold moves more between seeds than AP does: precision and recall at threshold vary by about ±0.015, AP by ±0.001–0.002. Anomalies at a fixed 300 false alarms is the steadier operating-point number.
+The threshold moves more between seeds than AP does: for e_8_5 precision and recall at threshold vary by about ±0.017, AP by ±0.002 (e_8_1's three thresholds happen to land close together). Anomalies at a fixed 300 false alarms is the steadier operating-point number.
 
 **Seed-averaged ensembles (secondary row):**
 
 | Result | Test AP | ROC AUC | Era-neutral AP | Validation AP | Gain over the seed-42 run [Louvain] |
 | --- | --- | --- | --- | --- | --- |
 | e_8_5 seed-averaged | 0.8559 | 0.9536 | 0.8355 | 0.8582 | +0.0014 [+0.0006, +0.0023] |
-| e_8_1 seed-averaged | 0.8641 | 0.9563 | 0.8466 | 0.8674 | +0.0024 [+0.0012, +0.0035] |
+| e_8_1 seed-averaged | 0.8648 | 0.9566 | 0.8473 | 0.8678 | +0.0030 [+0.0018, +0.0042] |
 
 ### Fresh − retrospective (pre-registered comparison 0.5)
 
 | Pair | Test ΔAP [Louvain] | Components | Validation ΔAP [Louvain] |
 | --- | --- | --- | --- |
 | Seed 42 | −0.0072 [−0.0097, −0.0048] | [−0.0096, −0.0046] | −0.0098 [−0.0128, −0.0071] |
-| Seed 43 | −0.0084 [−0.0107, −0.0062] | [−0.0107, −0.0061] | −0.0076 [−0.0098, −0.0056] |
-| Seed 44 | −0.0103 [−0.0129, −0.0079] | [−0.0129, −0.0075] | −0.0092 [−0.0121, −0.0065] |
-| **Mean ± SD over seeds** | **−0.0086 ± 0.0016** | | −0.0089 ± 0.0011 |
-| Seed-averaged ensembles | −0.0082 [−0.0103, −0.0060] | [−0.0103, −0.0059] | −0.0092 [−0.0118, −0.0069] |
+| Seed 43 | −0.0075 [−0.0100, −0.0052] | [−0.0097, −0.0052] | −0.0093 [−0.0123, −0.0066] |
+| Seed 44 | −0.0126 [−0.0152, −0.0102] | [−0.0153, −0.0097] | −0.0092 [−0.0118, −0.0065] |
+| **Mean ± SD over seeds** | **−0.0091 ± 0.0031** | | −0.0094 ± 0.0003 |
+| Seed-averaged ensembles | −0.0088 [−0.0110, −0.0067] | [−0.0112, −0.0066] | −0.0096 [−0.0123, −0.0073] |
 
 ROC AUC, seed 42: −0.0019 [−0.0032, −0.0004].
 
@@ -76,7 +77,7 @@ ROC AUC, seed 42: −0.0019 [−0.0032, −0.0004].
 
 Every input is counted as of each graph's last block: exact per-address counters at that height (`reports/decision_0_4.json`; the exact pass is Work report step 2).
 
-**Stop rule (decision 0.6) not triggered.** All 17 models shared with the 8 December ladder run give identical numbers in the final run (largest absolute difference 0). The published ensembles reproduce their published test AP exactly: e_8_1 0.8617, e_7_0 0.8476, e_6_1 0.8356, e_6_0 0.8426.
+**Stop rule (decision 0.6) not triggered.** All 17 models shared with the 8 December ladder run give identical numbers in the final run (largest absolute difference 0). In the clean-seed run, all 29 models not touched by the retrain are identical to the final run (only the artifact folder differs). The published ensembles reproduce their published test AP exactly: e_8_1 0.8617, e_7_0 0.8476, e_6_1 0.8356, e_6_0 0.8426.
 
 ## 2. Choosing the fresh-address result (decisions 0.1 and 0.3, clarification C28)
 
@@ -122,21 +123,21 @@ Seed 42; the ensembles of the ladder have no seed repeats except e_8_5 and e_8_1
 
 | Network | Test AP, mean ± SD | ROC AUC | Validation AP | Per seed (test AP 42 / 43 / 44) |
 | --- | --- | --- | --- | --- |
-| GINE tip (v_12_0) | 0.8445 ± 0.0048 | 0.9472 ± 0.0016 | 0.8504 ± 0.0025 | 0.8472 / 0.8474 / 0.8390 |
-| SAGE+AE tip (v_12_0) | 0.8511 ± 0.0030 | 0.9500 ± 0.0009 | 0.8496 ± 0.0035 | 0.8477 / 0.8521 / 0.8535 |
+| GINE tip (v_12_0) | 0.8487 ± 0.0023 | 0.9491 ± 0.0007 | 0.8528 ± 0.0028 | 0.8472 / 0.8476 / 0.8514 |
+| SAGE+AE tip (v_12_0) | 0.8495 ± 0.0023 | 0.9497 ± 0.0007 | 0.8488 ± 0.0026 | 0.8477 / 0.8521 / 0.8488 |
 | GINE as-of, exact table (v_12_2) | 0.8384 ± 0.0001 | 0.9452 ± 0.0007 | 0.8421 ± 0.0014 | 0.8385 / 0.8384 / 0.8383 |
 | SAGE+AE as-of, exact table (v_12_2) | 0.8410 ± 0.0064 | 0.9468 ± 0.0028 | 0.8425 ± 0.0047 | 0.8435 / 0.8458 / 0.8337 |
 
 | As-of − tip, per seed | Seed 42 [Louvain] | Seed 43 | Seed 44 | Mean ± SD |
 | --- | --- | --- | --- | --- |
-| GINE | −0.0087 [−0.0133, −0.0040] | −0.0090 [−0.0138, −0.0049] | −0.0007 [−0.0044, +0.0031] | −0.0061 ± 0.0047 |
-| SAGE+AE | −0.0042 [−0.0077, −0.0009] | −0.0063 [−0.0100, −0.0026] | −0.0198 [−0.0242, −0.0158] | −0.0101 ± 0.0084 |
+| GINE | −0.0087 [−0.0133, −0.0040] | −0.0092 [−0.0138, −0.0053] | −0.0131 [−0.0172, −0.0090] | −0.0103 ± 0.0024 |
+| SAGE+AE | −0.0042 [−0.0077, −0.0009] | −0.0063 [−0.0100, −0.0026] | −0.0151 [−0.0187, −0.0117] | −0.0086 ± 0.0058 |
 
 **Reading.**
-1. Every as-of ensemble is below its tip mirror, by 0.003–0.007 test AP; for the named pair the n = 3 mean is −0.0086.
+1. Every as-of ensemble is below its tip mirror, by 0.003–0.007 test AP; for the named pair the n = 3 mean is −0.0091.
 2. Node-level statistics carry more future information than graph-level ones: −0.006 to −0.007 for ensembles with per-node statistics, against −0.003 to −0.004 for tree-only ones.
 3. The per-node signal survives the exact as-of pass. The as-of networks lift the fresh-address result by +0.015 over trees alone (e_6_1x), and by +0.019 over the paper's current number (e_6_1, 0.836). Both intervals are far from 0.
-4. Single networks mostly vary more between seeds (SD up to 0.006; the GINE as-of seeds happen to agree to 0.0001) than the ensembles (SD 0.001–0.002), and the per-seed as-of − tip differences range from −0.0007 to −0.0198. Network-level as-of vs tip comparisons should be stated as means with their SD, not from one seed.
+4. Single networks mostly vary more between seeds (SD up to 0.006; the GINE as-of seeds happen to agree to 0.0001) than the ensembles (SD 0.001–0.003). Every per-seed as-of − tip difference of a single network is negative with an interval that excludes 0 (−0.0042 to −0.0151). Before the clean retrain, the resumed GINE tip s44 (0.8390) made its difference look like −0.0007 [−0.0044, +0.0031]; that outlier came from the skipped batches. Network-level as-of vs tip comparisons should still be stated as means with their SD, not from one seed.
 
 ## 4. Controls and baselines (pre-registered comparisons 0.5)
 
@@ -154,7 +155,7 @@ Does it matter that the chain statistics sit on the nodes where they belong? Bot
 
 ROC AUC differences: (i) −0.0130 [−0.0156, −0.0106], (ii) −0.0103 [−0.0129, −0.0078].
 
-**Reading.** Placement matters. Shuffling the same statistics within each graph costs 0.032 AP, and giving the network the same information as graph-level summaries costs 0.022. Both losses are 4–7 times the single-network seed SD (about 0.005) and their intervals are far from 0. This supports the paper's abstract-level claim that the statistics help *because they are attached to the right nodes*, not only because they are present.
+**Reading.** Placement matters. Shuffling the same statistics within each graph costs 0.032 AP, and giving the network the same information as graph-level summaries costs 0.022. Both losses are 9–14 times the GINE tip seed SD (0.0023) and their intervals are far from 0. This supports the paper's abstract-level claim that the statistics help *because they are attached to the right nodes*, not only because they are present.
 
 ### 2024 GINE (W4.1, C6, C7, C30)
 
@@ -246,21 +247,21 @@ For Real-CATS, recall at the held-out model's own threshold is 0.004–0.011.
 | --- | --- |
 | e_8_3 ≤ e_6_1 (as-of GNNs add nothing) | **No.** e_8_3x 0.8500 vs e_6_1x 0.8395; e_8_5 − e_6_1x +0.0150 [+0.0127, +0.0175]. |
 | The exact as-of pass removes the as-of gain | **No, it shrinks it.** Approximate → exact: v4a tree 0.829 → 0.835 (higher); GINE as-of validation AP 0.8469 (approximate table) → 0.8406 (exact table, retrained). The exact-table e_8_5 is still +0.019 above the paper's e_6_1. |
-| The seed SD absorbs the e_8_1 gain | **No for the gain over e_7_0; yes for the gain over e_8_0.** e_8_1 seed SD 0.0011. Its gain over e_7_0 (+0.0141 [+0.0116, +0.0166], seed 42; +0.0148 with the n = 3 mean) is 13 times that. Its gain over e_8_0 (+0.0008 [+0.0001, +0.0015]; the component interval crosses 0) is smaller than the seed SD, so e_8_1 and e_8_0 should be called equivalent, as decision 0.3 does on validation. |
+| The seed SD absorbs the e_8_1 gain | **No for the gain over e_7_0; yes for the gain over e_8_0.** e_8_1 seed SD 0.0012. Its gain over e_7_0 (+0.0141 [+0.0116, +0.0166], seed 42; +0.0152 with the n = 3 mean) is about 12 times that. Its gain over e_8_0 (+0.0008 [+0.0001, +0.0015]; the component interval crosses 0) is smaller than the seed SD, so e_8_1 and e_8_0 should be called equivalent, as decision 0.3 does on validation. |
 
 ## 8. Claims that must change
 
 | Where | Current text (snapshot) | Change |
 | --- | --- | --- |
-| Abstract | "with the statistics approximated at each graph's own time, the best ensemble so far reaches AP 0.836 (update with e_8_3)" | Lead with the fresh-address result (decision 0.1): "With chain statistics counted exactly as of each graph's own time, the ensemble reaches AP 0.854 ± 0.002 and ROC AUC 0.953 ± 0.001 (mean ± SD over three seeds); with statistics counted to the end of the chain, AP 0.862 ± 0.001." |
+| Abstract | "with the statistics approximated at each graph's own time, the best ensemble so far reaches AP 0.836 (update with e_8_3)" | Lead with the fresh-address result (decision 0.1): "With chain statistics counted exactly as of each graph's own time, the ensemble reaches AP 0.854 ± 0.002 and ROC AUC 0.953 ± 0.001 (mean ± SD over three seeds); with statistics counted to the end of the chain, AP 0.863 ± 0.001." |
 | Abstract (placement claim) | Statistics on the nodes help | Now measured: shuffling them within each graph costs 0.032 AP, and giving them as graph-level summaries costs 0.022 (section 4). |
 | §8.6 ^x14 | As-of statistics "estimated … under the assumption of uniform activity … approximates, but does not guarantee" | Describe the exact pass: per-address counters replayed block by block to each graph's last block; all 351,501 graphs; equal to the tip tables at the end; 0 mismatches in 2.8M sampled rows. |
 | Table 13, two pending rows | "GINE trained on as-of statistics: pending"; "Ensemble … as of the graph: pending (e_8_3)" | GINE as-of (exact) 0.8384 ± 0.0001 / 0.945 (n = 3; seed 42 era-neutral 0.816). Ensemble e_8_5 0.854 ± 0.002 / 0.953 ± 0.001 / era-neutral 0.833 ± 0.003. Replace the v4a row with exact v4a 0.834 ± 0.001 / 0.945, and add SAGE+AE as-of 0.841 ± 0.006 / 0.947. |
 | ^x15, ^x16 | "as-of … approximately"; 0.836 is "an upper bound for a strictly no-future setting" | No longer an estimate. The approximate table leaked: a GINE trained on it lost 0.0064 validation AP when scored on exact statistics (decision 0.4, material). Drop "upper bound" (claim 30 in `reports/claims_to_recheck.md`). |
-| Headline tables (e_8_1 rows) | Single-seed numbers | Add mean ± SD over three seeds (e_8_1 0.8624 ± 0.0011 / 0.9556 ± 0.0005) and the seed-averaged row (0.864 / 0.956) as secondary. |
-| e_8_1 vs e_8_0 | e_8_1 chosen as the better ensemble | The difference (+0.0008) is below the e_8_1 seed SD (0.0011); state them as equivalent and give the decision-0.3 reason for keeping e_8_1. |
+| Headline tables (e_8_1 rows) | Single-seed numbers | Add mean ± SD over three seeds (e_8_1 0.8628 ± 0.0012 / 0.9559 ± 0.0005) and the seed-averaged row (0.865 / 0.957) as secondary. |
+| e_8_1 vs e_8_0 | e_8_1 chosen as the better ensemble | The difference (+0.0008) is below the e_8_1 seed SD (0.0012); state them as equivalent and give the decision-0.3 reason for keeping e_8_1. |
 | Baselines section / Table 8 | 2024 GINE row missing or unmeasured | 2024 GINE (a) 0.595 / 0.812; (b) 0.716 / 0.892. The fresh-address result is +0.259 [+0.235, +0.282] above (a). |
-| §10 L1 (future information) | "as-of networks are still being measured … exact counts … would need a further chain pass" | Done: the fresh-address result uses exact as-of counts and costs 0.009 ± 0.002 AP against the retrospective one. What remains: the target's own graph still covers its whole history up to its end block. |
+| §10 L1 (future information) | "as-of networks are still being measured … exact counts … would need a further chain pass" | Done: the fresh-address result uses exact as-of counts and costs 0.009 ± 0.003 AP against the retrospective one. What remains: the target's own graph still covers its whole history up to its end block. |
 | §10 (new limitations) | — | Forward in time and leave-one-source-out (section 6): pre-cut training costs 0.24–0.31 AP; an unseen source costs 0.22–0.46 AP. Precision at a realistic base rate (section 5). |
 | §11 Conclusion | "The networks need as-of statistics and more seeds" | Both done: as-of networks on exact counts, three seeds for both named results and all four networks. |
 
@@ -281,8 +282,8 @@ All Tier 1 items are done, and every seed pair is complete. Not run:
 ## 10. Decisions needed from the author
 
 1. **Data release (open, needed before these reports are final).** What is released, where, and under which licence. Evidence per source is in `paper_run/Run plan (executed).md` §11; Real-CATS is kept for research use and its licence wording is an author item; Conti adds no labels.
-2. **Headline wording.** Decision 0.1 makes the abstract lead with e_8_5, AP 0.854 ± 0.002 (n = 3), with e_8_1 0.862 ± 0.001 beside it. Confirm the sentence in section 8.
+2. **Headline wording.** Decision 0.1 makes the abstract lead with e_8_5, AP 0.854 ± 0.002 (n = 3), with e_8_1 0.863 ± 0.001 beside it. Confirm the sentence in section 8.
 3. **Framing of the new limitations.** The temporal and source-shift losses (section 6) are large. How strongly should §10 state them, and should the abstract mention them?
 4. **e_8_1 vs e_8_0.** Accept stating them as equivalent (section 7)?
-5. **Clean retrain of three tip-seed networks** (caveat at the top): about 9 GPU hours on the SSD, then the seed ensembles and the harness again (about 2 hours). Without it, the e_8_1 mean and the tip-network means carry the caveat.
+5. ~~Clean retrain of three tip-seed networks~~ **Done** (author, 2026-12-11: "Yes, retrain them"); numbers updated, see the note at the top.
 6. **Kaggle upload** of models or data: undecided; it depends on item 1.

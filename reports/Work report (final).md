@@ -1,6 +1,6 @@
 # Work report: paper re-validation run (final)
 
-**Final, 2026-12-10.** Steps 0–5 are carried over from the draft of 2026-12-08 (`reports/Work report.md`, kept as it was); steps 6–8, the overlapped runs, the deviations, the cut list and the open items are new. Results: `reports/Results report (final).md`.
+**Final, 2026-12-10; step 9 (clean retrain of three tip seeds) added 2026-12-12.** Steps 0–5 are carried over from the draft of 2026-12-08 (`reports/Work report.md`, kept as it was); steps 6–8, the overlapped runs, the deviations, the cut list and the open items are new. Results: `reports/Results report (final).md`.
 
 Run plan: `paper_run/Run plan.md` (v1) → `paper_run/Run plan (executed).md` (v1.1, changes C1–C40).
 Each step below gives the question, what was run (run ids, commit, wall time), the outcome, and how it helps the paper. Steps are listed in execution order.
@@ -179,9 +179,24 @@ Earlier runs on the HDD (GINE and SAGE+AE as-of v_12_2, about 15 and 16 h, and 2
 | Seed ensembles | e_8_1_s43/_s44, e_8_5_s43/_s44 (configs of tags w3b/w3c, stacker refit on each seed's members) | Scored in the final harness run | n = 3 for both named results |
 | Seed-averaged ensembles | `seedmean_e_8_1_20261210`, `seedmean_e_8_5_20261210` (`scripts/seed_average.py`, vm-run-w3c@ece7f5b; 2 s each) | e_8_1 0.8641, e_8_5 0.8559 test AP | Secondary row of decision 0.2 |
 | Final harness run | `harness_final_group_oof_20261210` (vm-run-w3c@ece7f5b, 08:50–10:25), spec `reports/specs/final.json`: 35 models, 35 pairs, group-OOF stacker, Louvain cluster bootstrap (1,000 draws, seed 20261205) | **All 17 models shared with the ladder run are identical (largest difference 0)**; published e_8_1 / e_7_0 / e_6_1 / e_6_0 reproduce; new pairs e_8_5 − e_6_1x +0.0150 [+0.0127, +0.0175], placement, 2024 GINE | Stop rule 0.6 checked a third time; all intervals of the Results report |
-| n = 3 means | `seed_means_final_20261210` (`report/seed_means.py`, tag `paper-run-2026-12-w3d`, vm-dev eea2670) → `reports/seed_means.json` | e_8_5 0.8537 ± 0.0020, e_8_1 0.8624 ± 0.0011; paired e_8_5 − e_8_1 −0.0086 ± 0.0016 | The headline numbers (decision 0.2) |
+| n = 3 means | `seed_means_final_20261210` (`report/seed_means.py`, tag `paper-run-2026-12-w3d`, vm-dev eea2670) → `reports/seed_means.json` | e_8_5 0.8537 ± 0.0020, e_8_1 0.8624 ± 0.0011; paired e_8_5 − e_8_1 −0.0086 ± 0.0016 | Superseded for e_8_1 and the tip networks by step 9 |
 | Off-machine backup | Private Hugging Face repo `7mpa1/validation-model-checkpoints` (unit `hf-upload-20261210`) | 1,721 files, 13.0 GB; every file checked against the repo (LFS SHA-256 or git blob id), 0 missing, 0 mismatches (`runs/checks/hf_upload_20261210_verify.json`); `SHA256SUMS.txt` refreshed | Models and scores survive a disk failure |
 | Code | Branches `fix/dataset-processing` (063018a) and `paper-run-dev` (eea2670), tag `paper-run-2026-12-w3d` pushed to GitHub | — | Code availability; every run's tag is public |
+
+## Step 9: clean retrain of three tip seeds (2026-12-11 to 2026-12-12)
+
+Author, 2026-12-11: "Yes, retrain them" (deviation 3).
+
+| Step | What was run | Outcome | How it helps the paper |
+| --- | --- | --- | --- |
+| Configs | vm-dev fe32648, tag `paper-run-2026-12-w3e` (merged into the main branch, a6388de): `hyperparams_v8_nc_s43c/_s44c` (GINE), `hyperparams_v8_nc_s44c` (SAGE+AE), ensembles `e_8_1_s43c/_s44c`; only `meta.version` and `testing.model_path` differ from the `_ssd` configs. New `scripts/check_no_skipped.py` fails a job unless every epoch logged 0 skipped batches | New run directories `v_12_0_s43c` / `v_12_0_s44c`; the resumed runs are kept | Clean seed replicates |
+| Retrains | `gine_v_12_0_s43c_20261211` (lane A, 10:10–14:19), `gine_v_12_0_s44c_20261211` (lane B, 10:10–14:57), `sage_ae_v_12_0_s44c_20261211` (lane A, 14:19–17:11) | **0 skipped batches in every epoch.** Best validation AP (epoch): GINE s43c 0.8553 (36), GINE s44c 0.8498 (44), SAGE+AE s44c 0.8504 (46) | — |
+| Seed-averaged e_8_1 | `seedmean_e_8_1c_20261211` (new version `e_8_1c_seedmean`; the old one is kept) | 0.8648 test AP | Secondary row |
+| Clean harness run | `harness_final_clean_group_oof_r2_20261212` (vm-run-w3e@fe32648, 01:17–02:52), spec `reports/specs/final_clean.json` = final.json with the three retrained networks, artifacts `paper_run/revalidate/final_clean_group_oof` | **All 29 models not touched by the retrain are identical to the final run** (only the artifact path differs) | Stop rule 0.6 checked a fourth time |
+| n = 3 means | `seed_means_final_clean_r2_20261212` → `reports/seed_means_clean.json` | e_8_1 0.8628 ± 0.0012 (was 0.8624 ± 0.0011); GINE tip 0.8487 ± 0.0023 (was 0.8445 ± 0.0048); SAGE+AE tip 0.8495 ± 0.0023 (was 0.8511 ± 0.0030); paired e_8_5 − e_8_1 −0.0091 ± 0.0031 (was −0.0086 ± 0.0016); e_8_5 unchanged | Replaces the step-8 means in the Results report |
+| Backup | Unit `after-clean-r2` re-ran the Hugging Face upload and the check | 1,800 files, 14.4 GB, 0 missing, 0 mismatches (`runs/checks/hf_upload_20261212/`); `SHA256SUMS.txt` refreshed on the repo | New networks and harness artifacts off the machine |
+
+The two GINE retrains shared the GPU (10:10–14:19, about 310 s per epoch each, peak about 11.4 GB of 12.3 GB reserved), then GINE s44c and SAGE+AE s44c (14:19–14:57). None skipped a batch, but their epoch times are not comparable with the paper's either.
 
 ## Deviations from the plan
 
@@ -196,8 +211,9 @@ Earlier runs on the HDD (GINE and SAGE+AE as-of v_12_2, about 15 and 16 h, and 2
    | SAGE+AE tip s44 | 0 | 76% | epoch 1 | 54 |
    | SAGE+AE tip s43 | — | failed in epoch 0 before any checkpoint | trained from scratch | 45 |
 
-   Every epoch after the resume point used all batches, and no other network of this run skipped a batch (all seed-42, as-of and placement logs: 0). The affected networks enter the n = 3 means of e_8_1 and of the tip networks. Their numbers sit inside the range of the clean runs (GINE tip 0.8474 / 0.8390 vs seed 42 0.8472; SAGE+AE tip s44 0.8535), but they are not clean seed replicates. A clean retrain of the three networks (new run directories, about 9 GPU hours on the SSD, then the seed ensembles and the harness again) is the author's choice.
+   Every epoch after the resume point used all batches, and no other network of this run skipped a batch (all seed-42, as-of and placement logs: 0). The affected networks enter the n = 3 means of e_8_1 and of the tip networks. Their numbers sit inside the range of the clean runs (GINE tip 0.8474 / 0.8390 vs seed 42 0.8472; SAGE+AE tip s44 0.8535), but they were not clean seed replicates. **Resolved (step 9):** the three networks were retrained from scratch in new run directories and replace the resumed ones in the Results report. The resumed GINE tip s44 (0.8390) turned out to be an outlier: the clean s44c scores 0.8514.
 4. **`report/seed_means.py` ran once before it was committed** (rule C38). It was then committed, tagged w3d and run again from the tag; the output is byte-identical, and the logged run is the tagged one.
+5. **The first clean harness job failed** (`harness_final_clean_group_oof_20261211`, rc 2, 2026-12-11 17:12): its command had `--artifact` without a folder because the orchestrator built the job line from a truncated printout of the 10 December command. Nothing was written. It was re-run as `_r2_20261212` with the fixed argument; the seed-means job behind it failed for lack of input and was re-run the same way.
 
 ## What was cut, and why
 
@@ -206,7 +222,6 @@ All Tier 1 items are done and every seed pair is complete. Not run: BitcoinHeist
 ## Still open
 
 - **Data release** (author gate §11): needed before the reports are final.
-- **Clean retrain of the three tip seeds** (deviation 3): author's choice.
 - Headline wording, the framing of the new limitations, e_8_1 vs e_8_0 (Results report section 10).
 - Kaggle upload: undecided.
 - Sudo cleanup on this machine: the stale `/dev/mapper/ssd_ntfs_ro` view and its loop device.

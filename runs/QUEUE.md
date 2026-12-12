@@ -1,4 +1,4 @@
-# GPU / disk-slot queue (updated 2026-12-11T10:10:18+02:00 by lane A)
+# GPU / disk-slot queue (updated 2026-12-12T02:56:35+02:00 by lane B)
 
 | # | run_id | lane | class | workstream | purpose | status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -67,6 +67,6 @@
 | 63 | sage_ae_v_12_0_s43_20261206_ssd3 | A | gpu | W3.1 | tip seed 43: sage_ae v_12_0 (frozen code); train + score [SSD cache copy, tag w3c] [r2: cache on the ext4 SSD] [r3: after CUDA OOM next to an as-of network] | done |
 | 64 | gine_v_12_0_s44_20261206_ssd3 | A | gpu | W3.1 | tip seed 44: gine v_12_0 (frozen code); train + score [SSD cache copy, tag w3c] [r2: cache on the ext4 SSD] [r3: after CUDA OOM next to an as-of network] | done |
 | 65 | sage_ae_v_12_0_s44_20261206_ssd3 | A | gpu | W3.1 | tip seed 44: sage_ae v_12_0 (frozen code); train + score [SSD cache copy, tag w3c] [r2: cache on the ext4 SSD] [r3: after CUDA OOM next to an as-of network] | done |
-| 66 | gine_v_12_0_s43c_20261211 | A | gpu | W3.1 | tip seed 43: gine v_12_0 (frozen code, configs w3e); train + score [clean retrain from scratch, new run dir; fails if any epoch skipped batches] | **running** |
-| 67 | gine_v_12_0_s44c_20261211 | B | gpu | W3.1 | tip seed 44: gine v_12_0 (frozen code, configs w3e); train + score [clean retrain from scratch, new run dir; fails if any epoch skipped batches] | **running** |
-| 68 | sage_ae_v_12_0_s44c_20261211 | A | gpu | W3.1 | tip seed 44: sage_ae v_12_0 (frozen code, configs w3e); train + score [clean retrain from scratch, new run dir; fails if any epoch skipped batches] | queued |
+| 66 | gine_v_12_0_s43c_20261211 | A | gpu | W3.1 | tip seed 43: gine v_12_0 (frozen code, configs w3e); train + score [clean retrain from scratch, new run dir; fails if any epoch skipped batches] | done |
+| 67 | gine_v_12_0_s44c_20261211 | B | gpu | W3.1 | tip seed 44: gine v_12_0 (frozen code, configs w3e); train + score [clean retrain from scratch, new run dir; fails if any epoch skipped batches] | done |
+| 68 | sage_ae_v_12_0_s44c_20261211 | A | gpu | W3.1 | tip seed 44: sage_ae v_12_0 (frozen code, configs w3e); train + score [clean retrain from scratch, new run dir; fails if any epoch skipped batches] | done |
